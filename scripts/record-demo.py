@@ -94,9 +94,10 @@ def resolve_demo_style_ids(page: Any) -> dict[str, str]:
 
     return {
         "boot": pick(["ballpoint-doodle"], "ballpoint-doodle"),
-        "drop1": pick(["delft-porcelain", "delft-mug"], "delft-porcelain"),
-        "drop2": pick(["comic-halftone", "comic-panel"], "comic-halftone"),
-        "drop3": pick(["felt-patch", "stitched-felt"], "felt-patch"),
+        "delft": pick(["delft-porcelain", "delft-mug"], "delft-porcelain"),
+        "comic": pick(["comic-halftone", "comic-panel"], "comic-halftone"),
+        "felt": pick(["felt-patch", "stitched-felt"], "felt-patch"),
+        "desk": pick(["desk-platformer"], "desk-platformer"),
     }
 
 
@@ -112,15 +113,20 @@ def choreography_for_frame(
     goal_reached: bool,
 ) -> dict[str, Any]:
     """
-    Position-aware + beat-timed choreography for DEFAULT_LEVEL (width=7580, goal x=7060).
-    Runs continuously rightward (~22-23 s total) with clean edge-triggered full-height jumps:
-      - 0.00-0.95 s: Live play in ballpoint-doodle; leaps toward p-arc-0 (x=350)
-        and slams Delft Porcelain Mug MID-JUMP inside < 1.0 s (well under < 2 s hook!).
-      - 1.00-8.40 s: Delft Porcelain showcase vaulting cleanly over hz-1, hz-2, hz-3 & elevated arcs.
-      - ~8.40 s: Slams Comic Halftone MID-AIR over p-delft-hi-4 -> comic synth & high-energy physics.
-      - 8.40-15.60 s: Comic Halftone sprint vaulting cleanly over hz-4, hz-5, hz-6.
-      - ~15.60 s: Slams Felt Patch MID-JUMP over p-comic-hi-4 -> plush felt marimba & floaty hops.
-      - 15.60-22.60 s: Felt Patch finale vaulting over hz-7, hz-8 -> p-felt-step -> Goal Pedestal (x=7060)!
+    Position-aware + beat-timed rapid style-swap choreography for DEFAULT_LEVEL (width=7580, goal x=7060).
+    Runs continuously rightward (~22-23 s total) and showcases ALL 5 NB3 styles twice with
+    10 rapid mid-jump swaps (~every 1.9-2.2 s, zero physics pause):
+      - 0.00 s: Boot live in Ballpoint Doodle
+      - Swap #1 (~0.85 s, mid-jump): Delft Porcelain
+      - Swap #2 (~2.7 s, mid-jump):  Comic Halftone
+      - Swap #3 (~4.6 s, mid-jump):  Stitched Felt
+      - Swap #4 (~6.6 s, mid-jump):  Desk Platformer  (all 5 styles shown inside 7 s!)
+      - Swap #5 (~8.7 s, mid-jump):  Ballpoint Doodle
+      - Swap #6 (~11.0 s, mid-jump): Delft Porcelain
+      - Swap #7 (~13.2 s, mid-jump): Comic Halftone
+      - Swap #8 (~15.5 s, mid-jump): Stitched Felt
+      - Swap #9 (~17.3 s, mid-jump): Desk Platformer
+      - Swap #10 (~19.8 s, mid-jump): Delft Porcelain -> Goal Pedestal hit-stop!
     """
     if goal_reached:
         return {"input": {"left": False, "right": False, "jump": False}, "trigger_drop": None}
@@ -131,26 +137,23 @@ def choreography_for_frame(
     # Position-aware jump initiation windows aligned strictly ahead of DEFAULT_LEVEL arcs,
     # patrolling hazards (hz-1..hz-8), and the final p-felt-step -> p-goal climb.
     jump_trigger_zones = [
-        (240, 315),    # Act 0: leap onto p-arc-0 (mid-jump swap #1!)
-        (760, 835),    # Act 1: over hz-1 (876..964) onto p-delft-hi-1
-        (1310, 1385),  # Act 1: over hz-2 (1424..1516) onto p-delft-hi-2
-        (1900, 1975),  # Act 1: over hz-3 (2016..2104) onto p-delft-hi-3
-        (2535, 2625),  # Act 1->2: leap onto p-delft-hi-4 (mid-jump swap #2!)
-        (3205, 3295),  # Act 2: over hz-4 (3354..3446) onto p-comic-hi-1
-        (3850, 3940),  # Act 2: over hz-5 (3994..4086) onto p-comic-hi-2
-        (4500, 4590),  # Act 2: over hz-6 (4646..4734) onto p-comic-hi-3
-        (4970, 5060),  # Act 2->3: leap onto p-comic-hi-4 (mid-jump swap #3!)
-        (5705, 5795),  # Act 3: over hz-7 (5848..5932) onto p-felt-hi-1
-        (6280, 6370),  # Act 3: over hz-8 (6416..6504) onto p-felt-hi-2
+        (240, 315),    # Leap onto p-arc-0 (mid-jump swap #1 -> Delft!)
+        (760, 835),    # Over hz-1 onto p-delft-hi-1 (mid-jump swap #2 -> Comic!)
+        (1310, 1385),  # Over hz-2 onto p-delft-hi-2 (mid-jump swap #3 -> Felt!)
+        (1900, 1975),  # Over hz-3 onto p-delft-hi-3 (mid-jump swap #4 -> Desk!)
+        (2535, 2625),  # Onto p-delft-hi-4 (mid-jump swap #5 -> Ballpoint!)
+        (3205, 3295),  # Over hz-4 onto p-comic-hi-1 (mid-jump swap #6 -> Delft!)
+        (3850, 3940),  # Over hz-5 onto p-comic-hi-2 (mid-jump swap #7 -> Comic!)
+        (4500, 4590),  # Over hz-6 onto p-comic-hi-3 (mid-jump swap #8 -> Felt!)
+        (4970, 5060),  # Onto p-comic-hi-4 (mid-jump swap #9 -> Desk!)
+        (5705, 5795),  # Over hz-7 onto p-felt-hi-1 (mid-jump swap #10 -> Delft!)
+        (6280, 6370),  # Over hz-8 onto p-felt-hi-2
         (6665, 6765),  # Finale: climb onto p-felt-step (6780..7000, y=408) -> p-goal (x=7000)
         (6870, 6975),  # Safety leap onto p-goal if still below y=408
     ]
     in_trigger_zone = any(lo <= hero_x <= hi for lo, hi in jump_trigger_zones)
 
-    # Edge-triggered jump with full arc hold:
-    # - Press jump when grounded inside a trigger zone (only if prev_jump was False so edge fires cleanly)
-    # - Keep holding jump while ascending (hero_vy < -140) to preserve full jump height
-    # - Release jump near apex so prev_jump resets cleanly before the next landing
+    # Edge-triggered jump with full arc hold
     if grounded:
         jumping = in_trigger_zone and not prev_jump
     else:
@@ -160,23 +163,28 @@ def choreography_for_frame(
     if grounded and hero_x >= 6860 and hero_y > 380 and not prev_jump:
         jumping = True
 
-    # Trigger 3 style swaps MID-JUMP (not grounded), with guaranteed frame fallbacks
+    # Rapid mid-jump style swap schedule across ALL 5 styles (10 swaps total, ~every 2 s)
+    swap_schedule: list[tuple[str, str, float, int, int]] = [
+        # (slot, style_key, min_x, min_frame, fallback_frame)
+        ("drop1",  "delft",  280.0,   38,   64),
+        ("drop2",  "comic",  800.0,  140,  195),
+        ("drop3",  "felt",  1345.0,  245,  325),
+        ("drop4",  "desk",  1935.0,  360,  465),
+        ("drop5",  "boot",  2570.0,  480,  605),
+        ("drop6",  "delft", 3240.0,  615,  745),
+        ("drop7",  "comic", 3885.0,  750,  890),
+        ("drop8",  "felt",  4535.0,  885, 1035),
+        ("drop9",  "desk",  5005.0, 1005, 1165),
+        ("drop10", "delft", 5740.0, 1140, 1320),
+    ]
+
     trigger_drop = None
-    if "drop1" not in swaps_done and (
-        (not grounded and frame >= 40 and hero_x >= 285) or frame >= 66
-    ):
-        trigger_drop = ("drop1", styles["drop1"])
-        swaps_done.add("drop1")
-    elif "drop2" not in swaps_done and (
-        (not grounded and frame >= 460 and hero_x >= 2540) or frame >= 530
-    ):
-        trigger_drop = ("drop2", styles["drop2"])
-        swaps_done.add("drop2")
-    elif "drop3" not in swaps_done and (
-        (not grounded and frame >= 890 and hero_x >= 4970) or frame >= 980
-    ):
-        trigger_drop = ("drop3", styles["drop3"])
-        swaps_done.add("drop3")
+    for slot, style_key, min_x, min_frame, fallback_frame in swap_schedule:
+        if slot not in swaps_done:
+            if (not grounded and frame >= min_frame and hero_x >= min_x) or frame >= fallback_frame:
+                trigger_drop = (slot, styles[style_key])
+                swaps_done.add(slot)
+            break
 
     return {
         "input": {"left": moving_left, "right": moving_right, "jump": jumping},
@@ -213,17 +221,18 @@ def finish_ffmpeg(proc: subprocess.Popen[bytes], label: str) -> None:
 
 def capture_gameplay(page: Any, out_video: Path, out_wav: Path) -> dict[str, Any]:
     page.wait_for_function("() => Boolean(window.__STYLE_SWAP__)", timeout=20000)
-    # Wait for /assets/styles/index.json & UI manifest hydration + images to finish decoding
+    # Wait for /assets/styles/index.json & UI manifest hydration + images + web fonts
     page.wait_for_function(
         """() => {
             const b = window.__STYLE_SWAP__;
             if (!b || !b.listStyles) return false;
             const ids = b.listStyles();
             const imgs = Array.from(document.querySelectorAll('img'));
-            return ids.length >= 4 && imgs.every((img) => img.complete);
+            return ids.length >= 5 && imgs.every((img) => img.complete);
         }""",
         timeout=15000,
     )
+    page.evaluate("() => document.fonts ? document.fonts.ready : Promise.resolve()")
     styles = resolve_demo_style_ids(page)
     print(f"[record-demo] Resolved demo styles: {styles}")
 
@@ -404,22 +413,61 @@ def capture_gameplay(page: Any, out_video: Path, out_wav: Path) -> dict[str, Any
 
 
 def build_synced_overlay_cues(capture_meta: dict[str, Any]) -> list[dict[str, Any]]:
-    swaps = {s["slot"]: float(s["timeSec"]) for s in capture_meta.get("swaps", [])}
-    s1 = swaps.get("drop1", 0.90)
-    s2 = swaps.get("drop2", 8.40)
-    s3 = swaps.get("drop3", 15.60)
+    swaps_list: list[dict[str, Any]] = capture_meta.get("swaps", [])
     gameplay_sec = float(capture_meta.get("gameplayDurationSec", 24.0))
     goal_t = capture_meta.get("goalTimeSec")
-    goal_start = float(goal_t) if goal_t is not None else max(0.0, gameplay_sec - 1.6)
+    goal_start = float(goal_t) if goal_t is not None else max(0.0, gameplay_sec - 1.4)
 
-    return [
-        {"start": 0.04, "end": max(0.35, s1 - 0.05), "tag": "01 · LIVE PLAY", "text": "BALLPOINT DOODLE · ALREADY RUNNING", "accent": "#60A5FA"},
-        {"start": s1, "end": min(s2 - 0.3, s1 + 2.70), "tag": "DROP #1 · MID-JUMP", "text": "DELFT PORCELAIN MUG → ZERO PAUSE", "accent": "#F8D258"},
-        {"start": s1 + 3.40, "end": min(s2 - 0.25, s1 + 6.30), "tag": "2–3 NB3 SHEETS", "text": "LAB MATTE KEY + DIE-CUT STICKER BORDER", "accent": "#34D399"},
-        {"start": s2, "end": min(s3 - 0.3, s2 + 2.85), "tag": "DROP #2 · MID-AIR", "text": "HALFTONE COMIC → SYNTH TIMBRE SWAP", "accent": "#FB7185"},
-        {"start": s3, "end": min(goal_start - 0.25, s3 + 2.95), "tag": "DROP #3 · LIVE SWAP", "text": "STITCHED FELT → PHYSICS + AUDIO RESKIN", "accent": "#F59E0B"},
-        {"start": goal_start, "end": max(goal_start + 0.5, gameplay_sec - 0.06), "tag": "GOAL HIT-STOP", "text": "3 STYLES · 1 CONTINUOUS RUN", "accent": "#F8D258"},
+    style_meta = {
+        "ballpoint-doodle": ("Ballpoint", "#1D4ED8", "Notebook ink + lo-fi click"),
+        "delft-porcelain":  ("Delft Mug", "#1B4793", "Mid-jump porcelain + ceramic bell"),
+        "comic-halftone":   ("Comic Ink", "#E11D48", "Halftone pop + arcade synth"),
+        "felt-patch":       ("Craft Felt", "#D97706", "Stitched plush + warm marimba"),
+        "desk-platformer":  ("Desk Photo", "#B45309", "Real desk repainted live"),
+    }
+
+    first_swap_t = float(swaps_list[0]["timeSec"]) if swaps_list else 0.90
+    cues: list[dict[str, Any]] = [
+        {
+            "start": 0.04,
+            "end": max(0.32, first_swap_t - 0.06),
+            "tag": "01 · Ballpoint",
+            "text": "Live play — zero pause",
+            "accent": "#1D4ED8",
+        }
     ]
+
+    for idx, sw in enumerate(swaps_list):
+        t_start = float(sw["timeSec"])
+        next_t = float(swaps_list[idx + 1]["timeSec"]) if idx + 1 < len(swaps_list) else goal_start
+        t_end = min(next_t - 0.14, t_start + 1.55)
+        if t_end <= t_start + 0.25:
+            t_end = min(next_t - 0.04, t_start + 0.85)
+        sid = str(sw.get("styleId", ""))
+        label, accent, desc = style_meta.get(sid, (sid, "#1D4ED8", "Mid-jump live swap"))
+        num = idx + 2
+        if num <= 5:
+            tag = f"0{num} · {label}"
+            text = desc
+        else:
+            tag = f"Swap #{idx + 1} · {label}"
+            text = "Mid-jump reskin · 60 fps"
+        cues.append({
+            "start": round(t_start, 3),
+            "end": round(t_end, 3),
+            "tag": tag,
+            "text": text,
+            "accent": accent,
+        })
+
+    cues.append({
+        "start": round(goal_start, 3),
+        "end": round(max(goal_start + 0.45, gameplay_sec - 0.05), 3),
+        "tag": "Stage clear",
+        "text": f"5 styles · {len(swaps_list)} live swaps · 1 run",
+        "accent": "#18181B",
+    })
+    return cues
 
 
 def capture_hyperframes(
@@ -435,6 +483,7 @@ def capture_hyperframes(
     page.add_init_script("window.__HF_DETERMINISTIC__ = true;")
     page.goto(url, wait_until="networkidle")
     page.wait_for_function("() => typeof window.__hyperframesSeek === 'function'", timeout=15000)
+    page.evaluate("() => document.fonts ? document.fonts.ready : Promise.resolve()")
 
     if verify_images:
         page.wait_for_function(

@@ -13,8 +13,9 @@
       width: 1920px;
       height: 1080px;
       overflow: hidden;
-      background: #101218;
+      background: #18181B;
       font-family: "Bricolage Grotesque", -apple-system, BlinkMacSystemFont, sans-serif;
+      font-variant-numeric: tabular-nums;
       color: #FAF6EE;
       -webkit-font-smoothing: antialiased;
     }
@@ -35,19 +36,19 @@
       height: 100%;
       object-fit: cover;
       display: block;
-      filter: contrast(1.06) saturate(1.08);
+      filter: contrast(1.04) saturate(1.06);
     }
     #scrim {
       position: absolute;
       inset: 0;
       background:
-        radial-gradient(ellipse at 50% 42%, rgba(12, 14, 22, 0.25) 0%, rgba(10, 12, 18, 0.78) 78%),
-        linear-gradient(180deg, rgba(10,12,18,0.42) 0%, rgba(10,12,18,0.18) 45%, rgba(10,12,18,0.82) 100%);
+        radial-gradient(ellipse at 50% 42%, rgba(24, 24, 27, 0.34) 0%, rgba(16, 16, 20, 0.84) 80%),
+        linear-gradient(180deg, rgba(16, 16, 20, 0.44) 0%, rgba(16, 16, 20, 0.22) 45%, rgba(16, 16, 20, 0.86) 100%);
     }
     #flash {
       position: absolute;
       inset: 0;
-      background: #FBF8F1;
+      background: #FAF6EE;
       opacity: 0;
       pointer-events: none;
     }
@@ -60,112 +61,103 @@
       flex-direction: column;
       align-items: center;
       justify-content: center;
-      padding: 64px 96px;
-      gap: 34px;
-    }
-    .eyebrow {
-      font-size: 22px;
-      font-weight: 800;
-      letter-spacing: 0.28em;
-      text-transform: uppercase;
-      color: #F8D258;
-      background: rgba(15, 18, 28, 0.84);
-      border: 2px solid rgba(248, 210, 88, 0.6);
-      padding: 10px 24px;
-      border-radius: 999px;
-      opacity: 0;
-      transform: translateY(-20px) scale(0.92);
+      padding: 64px 80px;
+      gap: 36px;
     }
     .headline {
       display: flex;
       flex-direction: column;
       align-items: center;
-      gap: 6px;
+      gap: 4px;
       text-align: center;
-      text-transform: uppercase;
-      font-weight: 900;
-      line-height: 0.94;
-      letter-spacing: -0.03em;
-      text-shadow: 0 12px 38px rgba(0, 0, 0, 0.65);
+      font-weight: 800;
+      line-height: 0.96;
+      letter-spacing: -0.035em;
+      text-shadow: 0 12px 36px rgba(0, 0, 0, 0.58);
     }
     .line-mask {
       overflow: hidden;
-      padding: 4px 16px;
+      padding: 4px 18px;
     }
     .line-1 {
       font-size: 112px;
-      color: #FBF8F1;
+      color: #FAF6EE;
       transform: translateY(115%);
     }
     .line-2 {
-      font-size: 124px;
-      color: #F8D258;
+      font-size: 118px;
+      color: #F4C44E;
       transform: translateY(115%);
     }
     .swatches {
       display: flex;
       align-items: center;
       justify-content: center;
-      gap: 28px;
-      margin-top: 8px;
+      gap: 22px;
+      margin-top: 4px;
     }
     .swatch-card {
-      width: 248px;
-      background: #FBF8F1;
-      color: #141722;
+      width: 244px;
+      background: #FAF6EE;
+      color: #18181B;
       padding: 10px 10px 14px;
       border-radius: 14px;
-      box-shadow: 0 20px 44px rgba(0, 0, 0, 0.55);
+      border: 2.5px solid #18181B;
+      box-shadow: 0 6px 0 #18181B, 0 20px 40px rgba(0, 0, 0, 0.48);
       opacity: 0;
-      transform: translateY(48px) scale(0.84) rotate(-3deg);
+      transform: translateY(48px) scale(0.84) rotate(-2deg);
     }
     .swatch-card img {
       width: 100%;
-      height: 152px;
+      height: 148px;
       object-fit: cover;
       border-radius: 8px;
+      border: 1.5px solid #18181B;
       display: block;
-      background: #222634;
+      background: #E5DFD2;
     }
     .swatch-label {
       margin-top: 10px;
-      font-size: 17px;
-      font-weight: 900;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
+      padding: 0 2px;
+      font-size: 18px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
       display: flex;
       justify-content: space-between;
       align-items: center;
     }
+    .swatch-num {
+      color: #71717A;
+      font-weight: 700;
+      margin-right: 6px;
+    }
     .swatch-dot {
-      width: 12px;
-      height: 12px;
+      width: 11px;
+      height: 11px;
       border-radius: 50%;
+      border: 1.5px solid #18181B;
       display: inline-block;
     }
-    .spec-bar {
-      display: flex;
+    .spec-strip {
+      display: inline-flex;
       align-items: center;
       gap: 18px;
-      margin-top: 10px;
-      opacity: 0;
-      transform: translateY(24px);
-    }
-    .pill {
-      font-size: 20px;
+      padding: 11px 24px;
+      border-radius: 13px;
+      background: #FAF6EE;
+      color: #18181B;
+      border: 2.5px solid #18181B;
+      box-shadow: 0 5px 0 #18181B, 0 14px 30px rgba(0, 0, 0, 0.36);
+      font-size: 19px;
       font-weight: 800;
-      letter-spacing: 0.14em;
-      text-transform: uppercase;
-      padding: 12px 24px;
-      border-radius: 10px;
-      background: rgba(14, 17, 26, 0.88);
-      border: 2px solid rgba(251, 248, 241, 0.28);
-      color: #FBF8F1;
+      letter-spacing: -0.015em;
+      opacity: 0;
+      transform: translateY(22px);
     }
-    .pill.accent {
-      background: #F8D258;
-      color: #12141E;
-      border-color: #F8D258;
+    .spec-sep {
+      width: 1.5px;
+      height: 18px;
+      background: rgba(24, 24, 27, 0.22);
     }
   </style>
 </head>
@@ -183,34 +175,38 @@
     </div>
     <div id="scrim"></div>
     <div class="content">
-      <div class="eyebrow" id="eyebrow">STYLE-LOCKED MICRO-GAME · ZERO-PAUSE PHYSICS</div>
       <div class="headline">
-        <div class="line-mask"><div class="line-1" id="line1">YOUR MUG IS</div></div>
-        <div class="line-mask"><div class="line-2" id="line2">NOW A GAME.</div></div>
+        <div class="line-mask"><div class="line-1" id="line1">Your mug is</div></div>
+        <div class="line-mask"><div class="line-2" id="line2">now a game.</div></div>
       </div>
       <div class="swatches">
-        <div class="swatch-card" id="card0" data-rot="-3.2">
+        <div class="swatch-card" id="card0" data-rot="-2.6">
           <img src="/assets/references/ballpoint-doodle.png" alt="Ballpoint Doodle" />
-          <div class="swatch-label"><span>01 BALLPOINT</span><span class="swatch-dot" style="background:#1C3A7A"></span></div>
+          <div class="swatch-label"><span><span class="swatch-num">01</span>Ballpoint</span><span class="swatch-dot" style="background:#1D4ED8"></span></div>
         </div>
-        <div class="swatch-card" id="card1" data-rot="2.1">
+        <div class="swatch-card" id="card1" data-rot="1.8">
           <img src="/assets/references/delft-porcelain.png" alt="Delft Porcelain" />
-          <div class="swatch-label"><span>02 DELFT MUG</span><span class="swatch-dot" style="background:#1D56B8"></span></div>
+          <div class="swatch-label"><span><span class="swatch-num">02</span>Delft</span><span class="swatch-dot" style="background:#1B4793"></span></div>
         </div>
-        <div class="swatch-card" id="card2" data-rot="-1.8">
+        <div class="swatch-card" id="card2" data-rot="-1.5">
           <img src="/assets/references/comic-halftone.png" alt="Halftone Comic" />
-          <div class="swatch-label"><span>03 COMIC INK</span><span class="swatch-dot" style="background:#E63946"></span></div>
+          <div class="swatch-label"><span><span class="swatch-num">03</span>Comic</span><span class="swatch-dot" style="background:#E11D48"></span></div>
         </div>
-        <div class="swatch-card" id="card3" data-rot="2.8">
+        <div class="swatch-card" id="card3" data-rot="2.1">
           <img src="/assets/references/felt-patch.png" alt="Stitched Felt" />
-          <div class="swatch-label"><span>04 CRAFT FELT</span><span class="swatch-dot" style="background:#E07A5F"></span></div>
+          <div class="swatch-label"><span><span class="swatch-num">04</span>Felt</span><span class="swatch-dot" style="background:#D97706"></span></div>
+        </div>
+        <div class="swatch-card" id="card4" data-rot="-2.2">
+          <img src="/assets/references/desk-platformer.png" alt="Desk Platformer" />
+          <div class="swatch-label"><span><span class="swatch-num">05</span>Desk</span><span class="swatch-dot" style="background:#B45309"></span></div>
         </div>
       </div>
-      <div class="spec-bar" id="specBar">
-        <div class="pill accent">GEMINI 4 NEON</div>
-        <div class="pill accent">NANO BANANA 3</div>
-        <div class="pill">2–3 SHEETS / STYLE</div>
-        <div class="pill">60 FPS LIVE SWAP</div>
+      <div class="spec-strip" id="specBar">
+        <span>Gemini 4 Neon</span>
+        <span class="spec-sep"></span>
+        <span>Nano Banana 3</span>
+        <span class="spec-sep"></span>
+        <span>5 live styles · 60 fps · zero pause</span>
       </div>
     </div>
     <div id="flash"></div>
@@ -228,60 +224,52 @@
 
     const bgWrap = document.getElementById("bg-wrap");
     const flash = document.getElementById("flash");
-    const eyebrow = document.getElementById("eyebrow");
     const line1 = document.getElementById("line1");
     const line2 = document.getElementById("line2");
     const specBar = document.getElementById("specBar");
-    const cards = [0, 1, 2, 3].map((i) => document.getElementById("card" + i));
+    const cards = [0, 1, 2, 3, 4].map((i) => document.getElementById("card" + i));
 
     function renderAt(t) {
-      // Impact white flash on hard cut (0.00 -> 0.14s)
-      const flashAlpha = t < 0.14 ? Math.pow(1 - t / 0.14, 2) * 0.85 : 0;
+      // Impact cream flash on hard cut (0.00 -> 0.14s)
+      const flashAlpha = t < 0.14 ? Math.pow(1 - t / 0.14, 2) * 0.8 : 0;
       flash.style.opacity = flashAlpha.toFixed(4);
 
       // Punchy zoom-out settle + subtle 128 BPM beat pulse
       const zoomP = easeOutExpo(prog(t, 0.0, 0.55));
       const beatPhase = (t * (128 / 60)) % 1;
-      const beatBump = t > 0.6 ? Math.exp(-beatPhase * 8) * 0.008 : 0;
-      const bgScale = 1.12 - 0.08 * zoomP + beatBump;
+      const beatBump = t > 0.6 ? Math.exp(-beatPhase * 8) * 0.007 : 0;
+      const bgScale = 1.11 - 0.07 * zoomP + beatBump;
       bgWrap.style.transform = `scale(${bgScale.toFixed(4)})`;
 
-      // Eyebrow snap
-      const eb = easeOutExpo(prog(t, 0.06, 0.24));
-      eyebrow.style.opacity = eb.toFixed(4);
-      eyebrow.style.transform = `translateY(${(-20 * (1 - eb)).toFixed(2)}px) scale(${(0.92 + 0.08 * eb).toFixed(4)})`;
-
       // Kinetic 2-line headline wipe
-      const l1 = easeOutExpo(prog(t, 0.10, 0.30));
+      const l1 = easeOutExpo(prog(t, 0.08, 0.28));
       line1.style.transform = `translateY(${(115 * (1 - l1)).toFixed(2)}%)`;
 
-      const l2 = easeOutExpo(prog(t, 0.20, 0.32));
+      const l2 = easeOutExpo(prog(t, 0.18, 0.30));
       line2.style.transform = `translateY(${(115 * (1 - l2)).toFixed(2)}%)`;
 
-      // 4 moodboard swatches slam in sequentially on half-beats
+      // All 5 moodboard swatches slam in sequentially on fast beats
       cards.forEach((card, idx) => {
-        const start = 0.44 + idx * 0.11;
-        const p = prog(t, start, 0.30);
+        const start = 0.38 + idx * 0.085;
+        const p = prog(t, start, 0.28);
         const e = p === 0 ? 0 : easeOutBack(p);
         const rot = parseFloat(card.dataset.rot || "0");
         card.style.opacity = clamp(p * 3.5, 0, 1).toFixed(4);
-        const y = 64 * (1 - e);
+        const y = 62 * (1 - e);
         const s = 0.78 + 0.22 * e;
         card.style.transform = `translateY(${y.toFixed(2)}px) scale(${s.toFixed(4)}) rotate(${rot}deg)`;
       });
 
-      // Spec bar pop
-      const sb = easeOutExpo(prog(t, 1.05, 0.28));
+      // Spec strip pop
+      const sb = easeOutExpo(prog(t, 0.96, 0.26));
       specBar.style.opacity = sb.toFixed(4);
-      specBar.style.transform = `translateY(${(26 * (1 - sb)).toFixed(2)}px)`;
+      specBar.style.transform = `translateY(${(22 * (1 - sb)).toFixed(2)}px)`;
     }
 
     window.__hyperframesSeek = renderAt;
     window.__HF_DURATION__ = 3.2;
     window.__HF_FPS__ = 60;
 
-    // Dynamically hydrate NB3 asset URLs from assets/ui/manifest.json & assets/styles/index.json
-    // so both .png and .jpg paths (and comic-halftone vs comic-panel IDs) resolve automatically.
     window.__HF_ASSETS_LOADED__ = false;
     window.__HF_READY__ = (async function hydrateAssets() {
       const originParam = new URLSearchParams(location.search).get("appOrigin") || "";
@@ -329,6 +317,7 @@
           findRef(["delft-porcelain", "delft-mug"]),
           findRef(["comic-halftone", "comic-panel"]),
           findRef(["felt-patch", "stitched-felt"]),
+          findRef(["desk-platformer"]),
         ];
         refs.forEach((url, i) => {
           if (url) {
@@ -339,7 +328,10 @@
         });
       }
 
-      // Wait for every image to finish loading & decoding before signaling ready
+      if (document.fonts && document.fonts.ready) {
+        await document.fonts.ready;
+      }
+
       const imgs = Array.from(document.querySelectorAll("img"));
       await Promise.all(
         imgs.map(
@@ -369,7 +361,6 @@
       window.__HF_ASSETS_LOADED__ = true;
     })();
 
-    // Live preview loop when opened interactively
     if (!window.__HF_DETERMINISTIC__) {
       const start = performance.now();
       const tick = (now) => {

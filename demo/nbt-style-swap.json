@@ -1,9 +1,9 @@
 {
   "path": "/home/artem/.t3/projects/nbt-style-swap/demo/nbt-style-swap.mp4",
-  "sizeBytes": 39561602,
-  "sizeMB": 37.73,
+  "sizeBytes": 40153513,
+  "sizeMB": 38.29,
   "crf": 20,
-  "durationSec": 26.12,
+  "durationSec": 26.92,
   "width": 1920,
   "height": 1080,
   "fps": "60/1",
@@ -12,95 +12,160 @@
   "vProfile": "High",
   "aCodec": "aac",
   "audioVolume": {
-    "meanVolumeDb": -29.5,
-    "maxVolumeDb": -3.7
+    "meanVolumeDb": -28.3,
+    "maxVolumeDb": -3.1
   },
   "captureMeta": {
     "styles": {
       "boot": "ballpoint-doodle",
-      "drop1": "delft-porcelain",
-      "drop2": "comic-halftone",
-      "drop3": "felt-patch"
+      "delft": "delft-porcelain",
+      "comic": "comic-halftone",
+      "felt": "felt-patch",
+      "desk": "desk-platformer"
     },
     "swaps": [
       {
         "slot": "drop1",
         "styleId": "delft-porcelain",
-        "frame": 40,
-        "timeSec": 0.667,
+        "frame": 38,
+        "timeSec": 0.633,
         "midJump": true,
-        "heroX": 300.1,
-        "heroY": 328.5
+        "heroX": 289.6,
+        "heroY": 340.2
       },
       {
         "slot": "drop2",
         "styleId": "comic-halftone",
-        "frame": 481,
-        "timeSec": 8.017,
+        "frame": 140,
+        "timeSec": 2.333,
         "midJump": true,
-        "heroX": 2541.9,
-        "heroY": 405.3
+        "heroX": 808.1,
+        "heroY": 167.3
       },
       {
         "slot": "drop3",
         "styleId": "felt-patch",
-        "frame": 905,
-        "timeSec": 15.083,
+        "frame": 245,
+        "timeSec": 4.083,
         "midJump": true,
-        "heroX": 4979.9,
-        "heroY": 404.9
+        "heroX": 1411.9,
+        "heroY": 296.7
+      },
+      {
+        "slot": "drop4",
+        "styleId": "desk-platformer",
+        "frame": 360,
+        "timeSec": 6.0,
+        "midJump": true,
+        "heroX": 1977.3,
+        "heroY": 100.8
+      },
+      {
+        "slot": "drop5",
+        "styleId": "ballpoint-doodle",
+        "frame": 494,
+        "timeSec": 8.233,
+        "midJump": true,
+        "heroX": 2571.5,
+        "heroY": 360.9
+      },
+      {
+        "slot": "drop6",
+        "styleId": "delft-porcelain",
+        "frame": 622,
+        "timeSec": 10.367,
+        "midJump": true,
+        "heroX": 3243.5,
+        "heroY": 353.8
+      },
+      {
+        "slot": "drop7",
+        "styleId": "comic-halftone",
+        "frame": 750,
+        "timeSec": 12.5,
+        "midJump": true,
+        "heroX": 3894.2,
+        "heroY": 68.6
+      },
+      {
+        "slot": "drop8",
+        "styleId": "felt-patch",
+        "frame": 885,
+        "timeSec": 14.75,
+        "midJump": true,
+        "heroX": 4670.4,
+        "heroY": 302.4
+      },
+      {
+        "slot": "drop9",
+        "styleId": "desk-platformer",
+        "frame": 1024,
+        "timeSec": 17.067,
+        "midJump": true,
+        "heroX": 5353.9,
+        "heroY": 292.4
+      },
+      {
+        "slot": "drop10",
+        "styleId": "delft-porcelain",
+        "frame": 1148,
+        "timeSec": 19.133,
+        "midJump": true,
+        "heroX": 6004.9,
+        "heroY": 308.5
       }
     ],
     "goalReached": true,
-    "goalFrame": 1318,
-    "goalTimeSec": 21.967,
-    "audioEventCount": 120,
-    "capturedFrames": 1375,
-    "gameplayDurationSec": 22.917,
+    "goalFrame": 1366,
+    "goalTimeSec": 22.767,
+    "audioEventCount": 167,
+    "capturedFrames": 1423,
+    "gameplayDurationSec": 23.717,
     "finalState": {
-      "elapsedMs": 22916.666666666904,
-      "runTimeMs": 21983.333333333503,
-      "frameCount": 1417,
+      "elapsedMs": 23716.666666666963,
+      "runTimeMs": 22683.333333333554,
+      "frameCount": 1482,
       "fps": 60,
-      "activeStyleId": "felt-patch",
-      "activeStyleName": "Stitched Felt Patch",
+      "activeStyleId": "delft-porcelain",
+      "activeStyleName": "Delft Porcelain Mug",
       "activeStyleSource": "cached",
       "activeLatencyMs": 0,
       "placeholder": false,
       "levelId": "mug-run-01",
       "goalReached": true,
-      "swapCount": 3,
+      "swapCount": 10,
       "visitedStyleIds": [
         "ballpoint-doodle",
         "delft-porcelain",
         "comic-halftone",
-        "felt-patch"
+        "felt-patch",
+        "desk-platformer"
       ],
-      "score": 4750,
+      "score": 4100,
       "collectedCount": 16,
       "totalCollectibles": 24,
-      "comboCount": 16,
+      "comboCount": 5,
       "activeCheckpointId": "cp-act-3",
       "hero": {
-        "x": 7032.7815066481235,
+        "x": 7136.125738511775,
         "y": 352,
-        "vx": 0.00527211086598921,
+        "vx": 0.005450826488565116,
         "vy": 0,
         "grounded": true,
         "facing": 1,
-        "scaleX": 0.9999836478941775,
-        "scaleY": 1.0000138363972344,
-        "tiltRad": 2.601926046866803e-05,
-        "runPhase": 202.49700000000544,
+        "scaleX": 1.0003810745746957,
+        "scaleY": 0.9996665597471412,
+        "tiltRad": 3.1639697677382365e-05,
+        "runPhase": 203.42841666666934,
         "skidActive": false,
         "landingImpact": 0,
         "bounceSpinRad": 0
       },
-      "cameraX": 6299.999863133928,
+      "cameraX": 6299.999988618784,
       "hitStopMs": 0,
       "transitionActive": false,
       "transitionProgress": 1,
-      "levelProgress": 0.9960836700213127,
+      "levelProgress": 1,
       "sheetArrival": {
         "spriteSheet": {
           "status": "ready",
@@ -115,7 +180,7 @@
           "latencyMs": 0
         }
       },
-      "clockMs": 22916.666666666904,
+      "clockMs": 23716.666666666963,
       "placeholderMode": false,
       "availableStyleIds": [
         "ballpoint-doodle",
@@ -160,50 +225,99 @@
         "complete": true,
         "naturalWidth": 1024,
         "naturalHeight": 1024
+      },
+      {
+        "alt": "Desk Platformer",
+        "src": "http://127.0.0.1:5415/assets/references/desk-platformer.png",
+        "complete": true,
+        "naturalWidth": 1344,
+        "naturalHeight": 756
       }
     ],
     "overlayCues": [
       {
         "start": 0.04,
-        "end": 0.617,
-        "tag": "01 \u00b7 LIVE PLAY",
-        "text": "BALLPOINT DOODLE \u00b7 ALREADY RUNNING",
-        "accent": "#60A5FA"
+        "end": 0.573,
+        "tag": "01 \u00b7 Ballpoint",
+        "text": "Live play \u2014 zero pause",
+        "accent": "#1D4ED8"
       },
       {
-        "start": 0.667,
-        "end": 3.367,
-        "tag": "DROP #1 \u00b7 MID-JUMP",
-        "text": "DELFT PORCELAIN MUG \u2192 ZERO PAUSE",
-        "accent": "#F8D258"
+        "start": 0.633,
+        "end": 2.183,
+        "tag": "02 \u00b7 Delft Mug",
+        "text": "Mid-jump porcelain + ceramic bell",
+        "accent": "#1B4793"
       },
       {
-        "start": 4.067,
-        "end": 6.967,
-        "tag": "2\u20133 NB3 SHEETS",
-        "text": "LAB MATTE KEY + DIE-CUT STICKER BORDER",
-        "accent": "#34D399"
+        "start": 2.333,
+        "end": 3.883,
+        "tag": "03 \u00b7 Comic Ink",
+        "text": "Halftone pop + arcade synth",
+        "accent": "#E11D48"
       },
       {
-        "start": 8.017,
-        "end": 10.866999999999999,
-        "tag": "DROP #2 \u00b7 MID-AIR",
-        "text": "HALFTONE COMIC \u2192 SYNTH TIMBRE SWAP",
-        "accent": "#FB7185"
+        "start": 4.083,
+        "end": 5.633,
+        "tag": "04 \u00b7 Craft Felt",
+        "text": "Stitched plush + warm marimba",
+        "accent": "#D97706"
       },
       {
-        "start": 15.083,
-        "end": 18.033,
-        "tag": "DROP #3 \u00b7 LIVE SWAP",
-        "text": "STITCHED FELT \u2192 PHYSICS + AUDIO RESKIN",
-        "accent": "#F59E0B"
+        "start": 6.0,
+        "end": 7.55,
+        "tag": "05 \u00b7 Desk Photo",
+        "text": "Real desk repainted live",
+        "accent": "#B45309"
       },
       {
-        "start": 21.967,
-        "end": 22.857000000000003,
-        "tag": "GOAL HIT-STOP",
-        "text": "3 STYLES \u00b7 1 CONTINUOUS RUN",
-        "accent": "#F8D258"
+        "start": 8.233,
+        "end": 9.783,
+        "tag": "Swap #5 \u00b7 Ballpoint",
+        "text": "Mid-jump reskin \u00b7 60 fps",
+        "accent": "#1D4ED8"
+      },
+      {
+        "start": 10.367,
+        "end": 11.917,
+        "tag": "Swap #6 \u00b7 Delft Mug",
+        "text": "Mid-jump reskin \u00b7 60 fps",
+        "accent": "#1B4793"
+      },
+      {
+        "start": 12.5,
+        "end": 14.05,
+        "tag": "Swap #7 \u00b7 Comic Ink",
+        "text": "Mid-jump reskin \u00b7 60 fps",
+        "accent": "#E11D48"
+      },
+      {
+        "start": 14.75,
+        "end": 16.3,
+        "tag": "Swap #8 \u00b7 Craft Felt",
+        "text": "Mid-jump reskin \u00b7 60 fps",
+        "accent": "#D97706"
+      },
+      {
+        "start": 17.067,
+        "end": 18.617,
+        "tag": "Swap #9 \u00b7 Desk Photo",
+        "text": "Mid-jump reskin \u00b7 60 fps",
+        "accent": "#B45309"
+      },
+      {
+        "start": 19.133,
+        "end": 20.683,
+        "tag": "Swap #10 \u00b7 Delft Mug",
+        "text": "Mid-jump reskin \u00b7 60 fps",
+        "accent": "#1B4793"
+      },
+      {
+        "start": 22.767,
+        "end": 23.667,
+        "tag": "Stage clear",
+        "text": "5 styles \u00b7 10 live swaps \u00b7 1 run",
+        "accent": "#18181B"
       }
     ]
   }

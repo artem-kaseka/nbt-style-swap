@@ -333,6 +333,7 @@ function bootstrap(): void {
     },
     dropFileMock: (styleId, options) => {
       ui.pulseDropSlot();
+      ui.flashPresetCard(styleId);
       triggerPresetSwap(styleId, {
         staged: options?.staged ?? true,
         stageIntervalMs: options?.stageIntervalMs ?? 110,

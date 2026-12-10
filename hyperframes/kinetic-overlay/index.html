@@ -6,7 +6,7 @@
   <title>nbt-style-swap — HyperFrames Kinetic Overlay</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700;12..96,800&display=swap" rel="stylesheet" />
   <style>
     * { box-sizing: border-box; margin: 0; padding: 0; }
     html, body {
@@ -15,6 +15,7 @@
       overflow: hidden;
       background: transparent;
       font-family: "Bricolage Grotesque", -apple-system, BlinkMacSystemFont, sans-serif;
+      font-variant-numeric: tabular-nums;
       -webkit-font-smoothing: antialiased;
     }
     #stage {
@@ -25,28 +26,38 @@
     }
     .stamp {
       position: absolute;
-      top: 24px;
+      top: 26px;
       left: 28px;
       display: inline-flex;
       align-items: center;
       gap: 12px;
-      padding: 8px 16px 8px 10px;
-      border-radius: 12px;
+      padding: 8px 18px 8px 10px;
+      border-radius: 13px;
       background: #FAF6EE;
       border: 2.5px solid #18181B;
-      box-shadow: 0 5px 0 #18181B;
+      box-shadow: 0 5px 0 #18181B, 0 12px 24px rgba(24, 24, 27, 0.24);
       opacity: 0;
-      transform: translateX(-32px) scale(0.94);
+      transform: translateX(-28px) scale(0.95);
     }
     .stamp-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
       font-size: 14px;
       font-weight: 800;
       letter-spacing: -0.01em;
-      padding: 4px 10px;
-      border-radius: 7px;
+      padding: 5px 11px;
+      border-radius: 8px;
       background: #18181B;
       color: #FAF6EE;
       white-space: nowrap;
+    }
+    .stamp-dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: #1D4ED8;
+      flex-shrink: 0;
     }
     .stamp-text {
       font-size: 20px;
@@ -67,19 +78,18 @@
     data-duration="24.0"
   >
     <div class="stamp" id="stamp">
-      <span class="stamp-tag" id="stampTag">LIVE PLAY</span>
-      <span class="stamp-text" id="stampText">DROP ONE IMAGE. KEEP JUMPING.</span>
+      <span class="stamp-tag"><span class="stamp-dot" id="stampDot"></span><span id="stampTag">01 · Ballpoint</span></span>
+      <span class="stamp-text" id="stampText">Already running</span>
     </div>
   </div>
 
   <script>
     let CUES = [
-      { start: 0.04, end: 0.85, tag: "01 · LIVE PLAY", text: "BALLPOINT DOODLE · ALREADY RUNNING", accent: "#60A5FA" },
-      { start: 0.90, end: 3.60, tag: "DROP #1 · MID-JUMP", text: "DELFT PORCELAIN MUG → ZERO PAUSE", accent: "#F8D258" },
-      { start: 4.30, end: 7.20, tag: "2–3 NB3 SHEETS", text: "LAB MATTE KEY + DIE-CUT STICKER BORDER", accent: "#34D399" },
-      { start: 8.30, end: 11.20, tag: "DROP #2 · MID-AIR", text: "HALFTONE COMIC → SYNTH TIMBRE SWAP", accent: "#FB7185" },
-      { start: 15.60, end: 18.60, tag: "DROP #3 · LIVE SWAP", text: "STITCHED FELT → PHYSICS + AUDIO RESKIN", accent: "#F59E0B" },
-      { start: 21.80, end: 23.90, tag: "GOAL HIT-STOP", text: "3 STYLES · 1 CONTINUOUS RUN", accent: "#F8D258" }
+      { start: 0.04, end: 0.78, tag: "01 · Ballpoint", text: "Live play — zero pause", accent: "#1D4ED8" },
+      { start: 0.85, end: 2.35, tag: "02 · Delft Mug", text: "Mid-jump reskin + ceramic synth", accent: "#2563EB" },
+      { start: 2.80, end: 4.30, tag: "03 · Comic Ink", text: "Halftone world + pop timbre", accent: "#E11D48" },
+      { start: 4.90, end: 6.40, tag: "04 · Craft Felt", text: "Stitched plush + marimba physics", accent: "#D97706" },
+      { start: 7.00, end: 8.60, tag: "05 · Desk Photo", text: "Real desk repainted live", accent: "#B45309" },
     ];
 
     window.__setHyperframesCues = (customCues) => {
@@ -92,6 +102,7 @@
     const easeOutExpo = (x) => (x >= 1 ? 1 : 1 - Math.pow(2, -10 * x));
 
     const stamp = document.getElementById("stamp");
+    const stampDot = document.getElementById("stampDot");
     const stampTag = document.getElementById("stampTag");
     const stampText = document.getElementById("stampText");
 
@@ -103,14 +114,13 @@
       }
       stampTag.textContent = cue.tag;
       stampText.textContent = cue.text;
-      stampTag.style.background = cue.accent;
-      stamp.style.borderColor = cue.accent;
+      stampDot.style.background = cue.accent || "#1D4ED8";
 
-      const enter = easeOutExpo(clamp((t - cue.start) / 0.16, 0, 1));
-      const exit = clamp((cue.end - t) / 0.14, 0, 1);
+      const enter = easeOutExpo(clamp((t - cue.start) / 0.14, 0, 1));
+      const exit = clamp((cue.end - t) / 0.12, 0, 1);
       const vis = Math.min(enter, exit);
-      const x = -36 * (1 - enter) + 18 * (1 - exit);
-      const scale = 0.92 + 0.08 * enter;
+      const x = -28 * (1 - enter) + 12 * (1 - exit);
+      const scale = 0.94 + 0.06 * enter;
       stamp.style.opacity = vis.toFixed(4);
       stamp.style.transform = `translateX(${x.toFixed(2)}px) scale(${scale.toFixed(4)})`;
     }
