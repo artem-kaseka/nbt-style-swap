@@ -13,9 +13,20 @@ export interface LoadedImageEntry {
  * Also supports an optional fallback client-side matte keyer + die-cut cream border
  * if an opaque NB3 JPG is passed directly without a pre-keyed PNG from worker-pipeline.
  */
+export interface SpriteContentRect {
+  sx: number;
+  sy: number;
+  sw: number;
+  sh: number;
+}
+
 export class AssetStore {
   private readonly cache = new Map<string, LoadedImageEntry>();
   private readonly keyedCache = new Map<string, HTMLCanvasElement>();
+  private readonly contentRectCache = new WeakMap<
+    HTMLImageElement | HTMLCanvasElement,
+    Map<string, SpriteContentRect>
+  >();
 
   preloadPack(pack: StylePack): void {
     const sheet = pack.assets.spriteSheet;
@@ -105,6 +116,76 @@ export class AssetStore {
       return this.buildFallbackKeyedSheet(sheet, stickerBorderHex, borderPx) ?? raw;
     }
     return raw;
+  }
+
+  /**
+   * Computes and caches the tight non-transparent pixel bounds inside a sprite
+   * sheet cell so articulated limb animation pivots cleanly at hips & shoulders.
+   */
+  getSpriteContentRect(
+    img: HTMLImageElement | HTMLCanvasElement,
+    region: { x: number; y: number; w: number; h: number },
+  ): SpriteContentRect {
+    const natW = img instanceof HTMLImageElement ? img.naturalWidth : img.width;
+    const natH = img instanceof HTMLImageElement ? img.naturalHeight : img.height;
+    const cellX = Math.floor(region.x * natW);
+    const cellY = Math.floor(region.y * natH);
+    const cellW = Math.max(1, Math.floor(region.w * natW));
+    const cellH = Math.max(1, Math.floor(region.h * natH));
+    const fallback: SpriteContentRect = { sx: cellX, sy: cellY, sw: cellW, sh: cellH };
+
+    if (typeof document === 'undefined' || natW <= 0 || natH <= 0) {
+      return fallback;
+    }
+
+    let perImg = this.contentRectCache.get(img);
+    if (!perImg) {
+      perImg = new Map();
+      this.contentRectCache.set(img, perImg);
+    }
+    const key = `${cellX},${cellY},${cellW},${cellH}`;
+    const hit = perImg.get(key);
+    if (hit) return hit;
+
+    try {
+      const probe = document.createElement('canvas');
+      probe.width = cellW;
+      probe.height = cellH;
+      const pctx = probe.getContext('2d');
+      if (!pctx) return fallback;
+      pctx.drawImage(img, cellX, cellY, cellW, cellH, 0, 0, cellW, cellH);
+      const { data } = pctx.getImageData(0, 0, cellW, cellH);
+
+      let minX = cellW;
+      let minY = cellH;
+      let maxX = -1;
+      let maxY = -1;
+      for (let y = 0; y < cellH; y += 2) {
+        const row = y * cellW * 4;
+        for (let x = 0; x < cellW; x += 2) {
+          if (data[row + x * 4 + 3] > 48) {
+            if (x < minX) minX = x;
+            if (y < minY) minY = y;
+            if (x > maxX) maxX = x;
+            if (y > maxY) maxY = y;
+          }
+        }
+      }
+
+      const rect: SpriteContentRect =
+        maxX > minX && maxY > minY
+          ? {
+              sx: cellX + Math.max(0, minX - 2),
+              sy: cellY + Math.max(0, minY - 2),
+              sw: Math.min(cellW - Math.max(0, minX - 2), maxX - minX + 5),
+              sh: Math.min(cellH - Math.max(0, minY - 2), maxY - minY + 5),
+            }
+          : fallback;
+      perImg.set(key, rect);
+      return rect;
+    } catch {
+      return fallback;
+    }
   }
 
   /**
