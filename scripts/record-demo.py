@@ -294,9 +294,9 @@ def capture_gameplay(page: Any, out_video: Path, out_wav: Path) -> dict[str, Any
                 if (b.setInput) b.setInput(inp);
                 if (dropStyle) {
                     if (typeof b.dropFileMock === 'function') {
-                        b.dropFileMock(dropStyle, { staged: true, stageIntervalMs: 110 });
+                        b.dropFileMock(dropStyle, { staged: false });
                     } else if (typeof b.swapStyle === 'function') {
-                        b.swapStyle(dropStyle, { staged: true, stageIntervalMs: 110 });
+                        b.swapStyle(dropStyle, { staged: false });
                     }
                 }
                 b.stepFrame(dtMs);

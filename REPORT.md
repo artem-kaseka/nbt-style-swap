@@ -10,19 +10,19 @@
 ## 1. Demo Video Deliverable
 
 - **File**: `/home/artem/.t3/projects/nbt-style-swap/demo/nbt-style-swap.mp4`
-- **Duration**: `26.27 s` (`23.07 s` continuous live gameplay + `3.20 s` HyperFrames kinetic end card)
-- **File Size**: `22.34 MB` (`23,430,420` bytes — well under the 40 MB limit)
+- **Duration**: `26.12 s` (`22.92 s` full-screen live gameplay + `3.20 s` HyperFrames kinetic end card)
+- **File Size**: `37.73 MB` (`39,561,602` bytes — under the 40 MB limit)
 - **Resolution & Frame Rate**: `1920x1080` @ `60 fps` (`60/1`)
 - **Video Codec**: H.264 High (`libx264`, `level 4.2`, `yuv420p`, CRF `20`, `+faststart`)
-- **Audio Codec**: AAC stereo `48000 Hz` — 100% procedural Web Audio synthesis exported via `OfflineAudioContext` (`118` frame-synced events across all 4 material timbres; `volumedetect` `max_volume: -7.0 dB`, `mean_volume: -32.7 dB`)
+- **Audio Codec**: AAC stereo `48000 Hz` — 100% procedural Web Audio synthesis exported via `OfflineAudioContext` (`120` frame-synced events across all 4 material timbres including bounce pads, `16/24` combo collectibles, checkpoints, and style swaps; `volumedetect` `max_volume: -3.7 dB`, `mean_volume: -29.5 dB`)
 - **Render Lock**: Recorded cleanly under `/tmp/ai-inspo-50-render.lock`
 - **Choreography & Hook**:
-  - `0.00 s`: Cold open already running in **Ballpoint Doodle** (`ballpoint-doodle`)
-  - `0.67 s` (`frame 40`, `midJump: true`, `< 2 s` hook): **Drop #1 — Delft Porcelain Mug** (`delft-porcelain`) diagonal zero-pause wipe mid-jump, progressive 3-sheet strip arrival, glazed porcelain synth timbre
-  - `8.02 s` (`frame 481`, `midJump: true`): **Drop #2 — Silver-Age Comic Panel** (`comic-halftone`) mid-air takeover with caped comic coffee-mug hero and punchy arcade FM synth
-  - `15.08 s` (`frame 905`, `midJump: true`): **Drop #3 — Stitched Felt Patch** (`felt-patch`) mid-jump takeover with blanket-stitched wool felt diorama and plush marimba synth
-  - `22.12 s` (`frame 1327`): **Goal Totem reached** (`goalReached: true`) with hit-stop + victory fanfare
-  - `23.07–26.27 s`: Hard-cut **HyperFrames Kinetic End Card** backed by NB3 tabletop studio art + all 4 NB3 moodboard reference cards
+  - `0.00 s`: Cold open already running full-screen in **Ballpoint Doodle** (`ballpoint-doodle`)
+  - `0.67 s` (`frame 40`, `midJump: true`, `< 2 s` hook): **Drop #1 — Delft Porcelain Mug** (`delft-porcelain`) instant full-screen diagonal zero-pause wipe mid-jump
+  - `8.02 s` (`frame 481`, `midJump: true`): **Drop #2 — Silver-Age Comic Panel** (`comic-halftone`) mid-air takeover with articulated caped comic coffee-mug hero and arcade FM synth
+  - `15.08 s` (`frame 905`, `midJump: true`): **Drop #3 — Stitched Felt Patch** (`felt-patch`) mid-jump takeover across moving felt shuttles, bounce pads, and plush marimba synth
+  - `21.97 s` (`frame 1318`): **Goal Totem reached** (`goalReached: true`, `16/24` stars collected, score `4750`) with hit-stop + victory fanfare
+  - `22.92–26.12 s`: Hard-cut **HyperFrames Kinetic End Card** backed by NB3 tabletop studio art + all 4 NB3 moodboard reference cards
 
 ---
 

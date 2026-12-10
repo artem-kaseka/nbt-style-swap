@@ -1,9 +1,9 @@
 {
   "path": "/home/artem/.t3/projects/nbt-style-swap/demo/nbt-style-swap.mp4",
-  "sizeBytes": 23430420,
-  "sizeMB": 22.34,
+  "sizeBytes": 39561602,
+  "sizeMB": 37.73,
   "crf": 20,
-  "durationSec": 26.27,
+  "durationSec": 26.12,
   "width": 1920,
   "height": 1080,
   "fps": "60/1",
@@ -12,8 +12,8 @@
   "vProfile": "High",
   "aCodec": "aac",
   "audioVolume": {
-    "meanVolumeDb": -32.7,
-    "maxVolumeDb": -7.0
+    "meanVolumeDb": -29.5,
+    "maxVolumeDb": -3.7
   },
   "captureMeta": {
     "styles": {
@@ -38,7 +38,7 @@
         "frame": 481,
         "timeSec": 8.017,
         "midJump": true,
-        "heroX": 2542.5,
+        "heroX": 2541.9,
         "heroY": 405.3
       },
       {
@@ -47,20 +47,20 @@
         "frame": 905,
         "timeSec": 15.083,
         "midJump": true,
-        "heroX": 4978.5,
+        "heroX": 4979.9,
         "heroY": 404.9
       }
     ],
     "goalReached": true,
-    "goalFrame": 1327,
-    "goalTimeSec": 22.117,
-    "audioEventCount": 118,
-    "capturedFrames": 1384,
-    "gameplayDurationSec": 23.067,
+    "goalFrame": 1318,
+    "goalTimeSec": 21.967,
+    "audioEventCount": 120,
+    "capturedFrames": 1375,
+    "gameplayDurationSec": 22.917,
     "finalState": {
-      "elapsedMs": 23066.666666666915,
-      "runTimeMs": 22133.333333333514,
-      "frameCount": 1425,
+      "elapsedMs": 22916.666666666904,
+      "runTimeMs": 21983.333333333503,
+      "frameCount": 1417,
       "fps": 60,
       "activeStyleId": "felt-patch",
       "activeStyleName": "Stitched Felt Patch",
@@ -76,22 +76,31 @@
         "comic-halftone",
         "felt-patch"
       ],
+      "score": 4750,
+      "collectedCount": 16,
+      "totalCollectibles": 24,
+      "comboCount": 16,
+      "activeCheckpointId": "cp-act-3",
       "hero": {
-        "x": 7079.031506648126,
+        "x": 7032.7815066481235,
         "y": 352,
         "vx": 0.00527211086598921,
         "vy": 0,
         "grounded": true,
         "facing": 1,
-        "scaleX": 1.0008449595651285,
-        "scaleY": 0.9992850342141222,
-        "tiltRad": 4.573129290345542e-05
+        "scaleX": 0.9999836478941775,
+        "scaleY": 1.0000138363972344,
+        "tiltRad": 2.601926046866803e-05,
+        "runPhase": 202.49700000000544,
+        "skidActive": false,
+        "landingImpact": 0,
+        "bounceSpinRad": 0
       },
-      "cameraX": 6299.999963908658,
+      "cameraX": 6299.999863133928,
       "hitStopMs": 0,
       "transitionActive": false,
       "transitionProgress": 1,
-      "levelProgress": 1,
+      "levelProgress": 0.9960836700213127,
       "sheetArrival": {
         "spriteSheet": {
           "status": "ready",
@@ -106,7 +115,7 @@
           "latencyMs": 0
         }
       },
-      "clockMs": 23066.666666666915,
+      "clockMs": 22916.666666666904,
       "placeholderMode": false,
       "availableStyleIds": [
         "ballpoint-doodle",
@@ -190,8 +199,8 @@
         "accent": "#F59E0B"
       },
       {
-        "start": 22.117,
-        "end": 23.007,
+        "start": 21.967,
+        "end": 22.857000000000003,
         "tag": "GOAL HIT-STOP",
         "text": "3 STYLES \u00b7 1 CONTINUOUS RUN",
         "accent": "#F8D258"
