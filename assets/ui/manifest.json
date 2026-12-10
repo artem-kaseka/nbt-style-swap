@@ -1,0 +1,23 @@
+{
+  "cabinetFrame": {
+    "url": "/assets/ui/cabinet-frame-keyed.png",
+    "rawUrl": "/assets/ui/cabinet-frame.png",
+    "placeholder": false,
+    "label": "NB3 CABINET FRAME BEZEL",
+    "cacheKey": "cac3673c2f2ca242019f88de576b924375d609470134285902386accec9207bd"
+  },
+  "dropzoneCard": {
+    "url": "/assets/ui/dropzone-slot.png",
+    "rawUrl": "/assets/ui/dropzone-slot.png",
+    "placeholder": false,
+    "label": "NB3 GLOWING DROPZONE SLOT",
+    "cacheKey": "299317116d61803fddf2b35cf855636aa2f124ec20b061adaacc34e2707c722e"
+  },
+  "endCardBackdrop": {
+    "url": "/assets/ui/end-card.png",
+    "rawUrl": "/assets/ui/end-card.png",
+    "placeholder": false,
+    "label": "NB3 END CARD BACKDROP",
+    "cacheKey": "6ebbf8362595f5441e4656962d6ca2d4a7de8a784de5ae0459409ce9c1d05a6c"
+  }
+}

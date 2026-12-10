@@ -1,0 +1,161 @@
+{
+  "id": "comic-halftone",
+  "name": "Silver-Age Comic Panel",
+  "pitch": "A bold halftone comic hero vaults across newsprint girders dodging zapping ink bombs",
+  "materialTag": "comic",
+  "source": "cached",
+  "latencyMs": 0,
+  "placeholder": false,
+  "manifest": {
+    "heroSilhouette": "Dynamic pop-art action mug superhero wearing a snapping crimson cape, heavy black brush shadows, and bright yellow lightning badge",
+    "poseList": [
+      "idle",
+      "jump"
+    ],
+    "obstacleSet": [
+      "Crackling electric-yellow jagged zap spark mine",
+      "Grinning round comic ink-bomb with sizzling fuse",
+      "Spiked halftone speech-burst hazard star"
+    ],
+    "platformStyle": "Thick-inked comic gutter steel beams filled with Ben-Day cyan halftone dots and high-contrast solid black shadow undersides",
+    "parallaxLayers": [
+      "Sunburst newsprint amber-and-cream comic sky with oversized Ben-Day dot gradients",
+      "Dramatic silver-age city skyline in stark ink silhouettes and cyan-magenta four-color registration offsets",
+      "Chunky comic panel border girders and dramatic speed-line accents"
+    ],
+    "palette": {
+      "primary": "#e11d48",
+      "secondary": "#facc15",
+      "accent": "#0284c7",
+      "ink": "#09090b",
+      "surface": "#fef3c7",
+      "stickerBorder": "#fff9eb"
+    },
+    "antiPaletteMatte": "#7a00ff",
+    "stickerBorderPx": 6,
+    "prompts": {
+      "spriteSheet": "Structured 2D game sprite sheet arranged in an exact 4-column by 2-row uniform grid (8 equal cells with generous margin inside every cell, ZERO grid lines, ZERO text labels).\nAnchored strictly to the dropped reference image \"Silver-Age Comic Panel\" (transfer its exact palette, brushwork, surface texture, and material craft; never copy copyrighted logos).\nSTYLE LOCK: 1960s four-color offset newsprint comic book art with bold India ink brush lines and Ben-Day halftone dots. LINE WEIGHT: Heavy expressive 4px solid black India ink outlines (#09090b) with feathering shadow blocks. SHADING: Crisp cel-shaded color blocks layered with visible Ben-Day halftone dot patterns and stark black ink spotting. TEXTURE: Slightly warm vintage newsprint paper grain with subtle CMYK print registration character. LIGHTING: High-contrast dramatic comic key light with hard geometric shadow shapes. PALETTE RULES: Strictly punchy comic crimson (#e11d48), process yellow (#facc15), cyan-blue (#0284c7), deep ink black (#09090b), and aged newsprint cream (#fef3c7).\nBACKGROUND MATTE: 100% flat, uniform, unshaded solid chroma color #7a00ff across the entire canvas behind every sprite — absolutely no gradients, no vignette, no floor shadows, no ambient occlusion on the matte color.\nCELL LAYOUT (left-to-right, top-to-bottom):\nRow 1 Col 1: HERO IDLE — Dynamic pop-art action mug superhero wearing a snapping crimson cape, heavy black brush shadows, and bright yellow lightning badge, centered side-view ready stance facing right.\nRow 1 Col 2: HERO JUMP — same hero mid-leap facing right with expressive dynamic upward pose.\nRow 1 Col 3: HAZARD 1 — Crackling electric-yellow jagged zap spark mine, bold readable compact silhouette.\nRow 1 Col 4: HAZARD 2 — Grinning round comic ink-bomb with sizzling fuse, bold readable compact silhouette.\nRow 2 Col 1: HAZARD 3 — Spiked halftone speech-burst hazard star, bold readable compact silhouette.\nRow 2 Col 2: PLATFORM BLOCK — Thick-inked comic gutter steel beams filled with Ben-Day cyan halftone dots and high-contrast solid black shadow undersides, clean horizontal side-scroller tile segment with flat top landing edge.\nRow 2 Col 3: GOAL TOTEM — Heroic golden comic star trophy bursting with graphic halftone rays, iconic vertical finish beacon.\nRow 2 Col 4: LEAVE COMPLETELY EMPTY solid #7a00ff matte calibration square.\nEvery sprite has a crisp self-contained silhouette so clean die-cut sticker extraction works flawlessly.\nSTRICT AVOID: no muddy photorealism or 3D gradients; no speech bubble text inside sprite cells; no cast shadows on the solid matte background; no thin blurry outlines.",
+      "backdropStrip": "Ultra-wide seamless panoramic 2D side-scroller parallax backdrop strip (21:9 aspect ratio), designed to tile horizontally from left edge to right edge with zero visible seam.\nAnchored strictly to the dropped reference image \"Silver-Age Comic Panel\" (transfer its exact palette, brushwork, surface texture, and material craft; never copy copyrighted logos).\nSTYLE LOCK: 1960s four-color offset newsprint comic book art with bold India ink brush lines and Ben-Day halftone dots. LINE WEIGHT: Heavy expressive 4px solid black India ink outlines (#09090b) with feathering shadow blocks. SHADING: Crisp cel-shaded color blocks layered with visible Ben-Day halftone dot patterns and stark black ink spotting. TEXTURE: Slightly warm vintage newsprint paper grain with subtle CMYK print registration character. LIGHTING: High-contrast dramatic comic key light with hard geometric shadow shapes. PALETTE RULES: Strictly punchy comic crimson (#e11d48), process yellow (#facc15), cyan-blue (#0284c7), deep ink black (#09090b), and aged newsprint cream (#fef3c7).\nSCENE: Seamless horizontal retro comic cityscape with bold ink skyscrapers, dramatic starburst sky, and Ben-Day halftone dot clouds.\nDEPTH LAYERS: Sunburst newsprint amber-and-cream comic sky with oversized Ben-Day dot gradients | Dramatic silver-age city skyline in stark ink silhouettes and cyan-magenta four-color registration offsets | Chunky comic panel border girders and dramatic speed-line accents.\nKeep lower foreground uncluttered and moderate contrast so die-cut foreground sprites pop sharply during fast 60fps platforming.\nOpaque rich full-bleed artwork (no chroma matte background, no characters, no UI text).\nSTRICT AVOID: no muddy photorealism or 3D gradients; no speech bubble text inside sprite cells; no cast shadows on the solid matte background; no thin blurry outlines.",
+      "terrainStrip": "Wide seamless horizontally-tileable 2D platformer ground & foreground terrain strip.\nAnchored strictly to the dropped reference image \"Silver-Age Comic Panel\" (transfer its exact palette, brushwork, surface texture, and material craft; never copy copyrighted logos).\nSTYLE LOCK: 1960s four-color offset newsprint comic book art with bold India ink brush lines and Ben-Day halftone dots. LINE WEIGHT: Heavy expressive 4px solid black India ink outlines (#09090b) with feathering shadow blocks. SHADING: Crisp cel-shaded color blocks layered with visible Ben-Day halftone dot patterns and stark black ink spotting. TEXTURE: Slightly warm vintage newsprint paper grain with subtle CMYK print registration character. LIGHTING: High-contrast dramatic comic key light with hard geometric shadow shapes. PALETTE RULES: Strictly punchy comic crimson (#e11d48), process yellow (#facc15), cyan-blue (#0284c7), deep ink black (#09090b), and aged newsprint cream (#fef3c7).\nTERRAIN: Seamless riveted comic-book steel rooftop girder beam with heavy ink cross-shadows. Flat walkable top surface along the upper third with rich tactile edge trim matching Thick-inked comic gutter steel beams filled with Ben-Day cyan halftone dots and high-contrast solid black shadow undersides.\nOpaque full-bleed seamless left-to-right tile strip, zero characters, zero text.\nSTRICT AVOID: no muddy photorealism or 3D gradients; no speech bubble text inside sprite cells; no cast shadows on the solid matte background; no thin blurry outlines."
+    }
+  },
+  "physics": {
+    "gravity": 1860,
+    "jumpVelocity": -700,
+    "moveSpeed": 345,
+    "airControl": 0.92,
+    "groundAccel": 3200,
+    "groundFriction": 0.78,
+    "maxFallSpeed": 960,
+    "coyoteTimeMs": 120,
+    "jumpBufferMs": 135,
+    "squashJump": [
+      0.78,
+      1.28
+    ],
+    "squashLand": [
+      1.28,
+      0.76
+    ],
+    "maxTiltRad": 0.22
+  },
+  "synth": {
+    "preset": "comic",
+    "materialLabel": "Halftone Brass & Arcade Zap",
+    "baseFreqHz": 261.63,
+    "oscType": "sawtooth",
+    "harmonicRatio": 1.5,
+    "filterFreqHz": 2200,
+    "filterQ": 4,
+    "attackMs": 3,
+    "decayMs": 130,
+    "noiseMix": 0.18,
+    "detuneCents": 14,
+    "scale": [
+      0,
+      3,
+      5,
+      7,
+      10,
+      12,
+      15
+    ]
+  },
+  "assets": {
+    "referenceImage": {
+      "url": "/assets/references/comic-halftone.png",
+      "placeholder": false,
+      "label": "REF CARD: SILVER-AGE COMIC PANEL"
+    },
+    "spriteSheet": {
+      "url": "/assets/styles/comic-halftone/sheet.png",
+      "keyedUrl": "/assets/styles/comic-halftone/sheet-keyed.png",
+      "placeholder": false,
+      "label": "NB3 SPRITE SHEET: SILVER-AGE COMIC PANEL",
+      "matteColor": "#7a00ff",
+      "applyDieCutBorder": false,
+      "grid": {
+        "cols": 4,
+        "rows": 2
+      },
+      "regions": {
+        "hero_idle": {
+          "x": 0,
+          "y": 0,
+          "w": 0.25,
+          "h": 0.5
+        },
+        "hero_jump": {
+          "x": 0.25,
+          "y": 0,
+          "w": 0.25,
+          "h": 0.5
+        },
+        "hazard_1": {
+          "x": 0.5,
+          "y": 0,
+          "w": 0.25,
+          "h": 0.5
+        },
+        "hazard_2": {
+          "x": 0.75,
+          "y": 0,
+          "w": 0.25,
+          "h": 0.5
+        },
+        "hazard_3": {
+          "x": 0,
+          "y": 0.5,
+          "w": 0.25,
+          "h": 0.5
+        },
+        "platform_tile": {
+          "x": 0.25,
+          "y": 0.5,
+          "w": 0.25,
+          "h": 0.5
+        },
+        "goal_totem": {
+          "x": 0.5,
+          "y": 0.5,
+          "w": 0.25,
+          "h": 0.5
+        }
+      }
+    },
+    "backdropStrip": {
+      "url": "/assets/styles/comic-halftone/backdrop.png",
+      "placeholder": false,
+      "label": "NB3 PARALLAX BACKDROP: SILVER-AGE COMIC PANEL",
+      "parallaxFactor": 0.25,
+      "seamlessX": true
+    },
+    "terrainStrip": {
+      "url": "/assets/styles/comic-halftone/terrain.png",
+      "placeholder": false,
+      "label": "NB3 TERRAIN STRIP: SILVER-AGE COMIC PANEL",
+      "parallaxFactor": 0.85,
+      "seamlessX": true
+    }
+  }
+}

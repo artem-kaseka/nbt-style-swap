@@ -1,0 +1,383 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=1920, height=1080, initial-scale=1.0" />
+  <title>nbt-style-swap — HyperFrames End Card</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body {
+      width: 1920px;
+      height: 1080px;
+      overflow: hidden;
+      background: #101218;
+      font-family: "Inter", "Space Grotesk", system-ui, -apple-system, sans-serif;
+      color: #FBF8F1;
+      -webkit-font-smoothing: antialiased;
+    }
+    #stage {
+      position: relative;
+      width: 1920px;
+      height: 1080px;
+      overflow: hidden;
+    }
+    #bg-wrap {
+      position: absolute;
+      inset: -24px;
+      transform-origin: center center;
+      will-change: transform;
+    }
+    #bg-img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      filter: contrast(1.06) saturate(1.08);
+    }
+    #scrim {
+      position: absolute;
+      inset: 0;
+      background:
+        radial-gradient(ellipse at 50% 42%, rgba(12, 14, 22, 0.25) 0%, rgba(10, 12, 18, 0.78) 78%),
+        linear-gradient(180deg, rgba(10,12,18,0.42) 0%, rgba(10,12,18,0.18) 45%, rgba(10,12,18,0.82) 100%);
+    }
+    #flash {
+      position: absolute;
+      inset: 0;
+      background: #FBF8F1;
+      opacity: 0;
+      pointer-events: none;
+    }
+    .content {
+      position: relative;
+      z-index: 5;
+      width: 100%;
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 64px 96px;
+      gap: 34px;
+    }
+    .eyebrow {
+      font-size: 22px;
+      font-weight: 800;
+      letter-spacing: 0.28em;
+      text-transform: uppercase;
+      color: #F8D258;
+      background: rgba(15, 18, 28, 0.84);
+      border: 2px solid rgba(248, 210, 88, 0.6);
+      padding: 10px 24px;
+      border-radius: 999px;
+      opacity: 0;
+      transform: translateY(-20px) scale(0.92);
+    }
+    .headline {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 6px;
+      text-align: center;
+      text-transform: uppercase;
+      font-weight: 900;
+      line-height: 0.94;
+      letter-spacing: -0.03em;
+      text-shadow: 0 12px 38px rgba(0, 0, 0, 0.65);
+    }
+    .line-mask {
+      overflow: hidden;
+      padding: 4px 16px;
+    }
+    .line-1 {
+      font-size: 112px;
+      color: #FBF8F1;
+      transform: translateY(115%);
+    }
+    .line-2 {
+      font-size: 124px;
+      color: #F8D258;
+      transform: translateY(115%);
+    }
+    .swatches {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 28px;
+      margin-top: 8px;
+    }
+    .swatch-card {
+      width: 248px;
+      background: #FBF8F1;
+      color: #141722;
+      padding: 10px 10px 14px;
+      border-radius: 14px;
+      box-shadow: 0 20px 44px rgba(0, 0, 0, 0.55);
+      opacity: 0;
+      transform: translateY(48px) scale(0.84) rotate(-3deg);
+    }
+    .swatch-card img {
+      width: 100%;
+      height: 152px;
+      object-fit: cover;
+      border-radius: 8px;
+      display: block;
+      background: #222634;
+    }
+    .swatch-label {
+      margin-top: 10px;
+      font-size: 17px;
+      font-weight: 900;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .swatch-dot {
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      display: inline-block;
+    }
+    .spec-bar {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+      margin-top: 10px;
+      opacity: 0;
+      transform: translateY(24px);
+    }
+    .pill {
+      font-size: 20px;
+      font-weight: 800;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      padding: 12px 24px;
+      border-radius: 10px;
+      background: rgba(14, 17, 26, 0.88);
+      border: 2px solid rgba(251, 248, 241, 0.28);
+      color: #FBF8F1;
+    }
+    .pill.accent {
+      background: #F8D258;
+      color: #12141E;
+      border-color: #F8D258;
+    }
+  </style>
+</head>
+<body>
+  <div
+    id="stage"
+    data-composition-id="nbt-style-swap-end-card"
+    data-width="1920"
+    data-height="1080"
+    data-fps="60"
+    data-duration="3.2"
+  >
+    <div id="bg-wrap">
+      <img id="bg-img" src="/assets/ui/end-card.png" alt="End card backdrop" />
+    </div>
+    <div id="scrim"></div>
+    <div class="content">
+      <div class="eyebrow" id="eyebrow">STYLE-LOCKED MICRO-GAME · ZERO-PAUSE PHYSICS</div>
+      <div class="headline">
+        <div class="line-mask"><div class="line-1" id="line1">YOUR MUG IS</div></div>
+        <div class="line-mask"><div class="line-2" id="line2">NOW A GAME.</div></div>
+      </div>
+      <div class="swatches">
+        <div class="swatch-card" id="card0" data-rot="-3.2">
+          <img src="/assets/references/ballpoint-doodle.png" alt="Ballpoint Doodle" />
+          <div class="swatch-label"><span>01 BALLPOINT</span><span class="swatch-dot" style="background:#1C3A7A"></span></div>
+        </div>
+        <div class="swatch-card" id="card1" data-rot="2.1">
+          <img src="/assets/references/delft-porcelain.png" alt="Delft Porcelain" />
+          <div class="swatch-label"><span>02 DELFT MUG</span><span class="swatch-dot" style="background:#1D56B8"></span></div>
+        </div>
+        <div class="swatch-card" id="card2" data-rot="-1.8">
+          <img src="/assets/references/comic-halftone.png" alt="Halftone Comic" />
+          <div class="swatch-label"><span>03 COMIC INK</span><span class="swatch-dot" style="background:#E63946"></span></div>
+        </div>
+        <div class="swatch-card" id="card3" data-rot="2.8">
+          <img src="/assets/references/felt-patch.png" alt="Stitched Felt" />
+          <div class="swatch-label"><span>04 CRAFT FELT</span><span class="swatch-dot" style="background:#E07A5F"></span></div>
+        </div>
+      </div>
+      <div class="spec-bar" id="specBar">
+        <div class="pill accent">GEMINI 4 NEON</div>
+        <div class="pill accent">NANO BANANA 3</div>
+        <div class="pill">2–3 SHEETS / STYLE</div>
+        <div class="pill">60 FPS LIVE SWAP</div>
+      </div>
+    </div>
+    <div id="flash"></div>
+  </div>
+
+  <script>
+    const clamp = (v, lo, hi) => Math.max(lo, Math.min(hi, v));
+    const prog = (t, start, dur) => clamp((t - start) / dur, 0, 1);
+    const easeOutExpo = (x) => (x >= 1 ? 1 : 1 - Math.pow(2, -10 * x));
+    const easeOutBack = (x) => {
+      const c1 = 1.70158;
+      const c3 = c1 + 1;
+      return 1 + c3 * Math.pow(x - 1, 3) + c1 * Math.pow(x - 1, 2);
+    };
+
+    const bgWrap = document.getElementById("bg-wrap");
+    const flash = document.getElementById("flash");
+    const eyebrow = document.getElementById("eyebrow");
+    const line1 = document.getElementById("line1");
+    const line2 = document.getElementById("line2");
+    const specBar = document.getElementById("specBar");
+    const cards = [0, 1, 2, 3].map((i) => document.getElementById("card" + i));
+
+    function renderAt(t) {
+      // Impact white flash on hard cut (0.00 -> 0.14s)
+      const flashAlpha = t < 0.14 ? Math.pow(1 - t / 0.14, 2) * 0.85 : 0;
+      flash.style.opacity = flashAlpha.toFixed(4);
+
+      // Punchy zoom-out settle + subtle 128 BPM beat pulse
+      const zoomP = easeOutExpo(prog(t, 0.0, 0.55));
+      const beatPhase = (t * (128 / 60)) % 1;
+      const beatBump = t > 0.6 ? Math.exp(-beatPhase * 8) * 0.008 : 0;
+      const bgScale = 1.12 - 0.08 * zoomP + beatBump;
+      bgWrap.style.transform = `scale(${bgScale.toFixed(4)})`;
+
+      // Eyebrow snap
+      const eb = easeOutExpo(prog(t, 0.06, 0.24));
+      eyebrow.style.opacity = eb.toFixed(4);
+      eyebrow.style.transform = `translateY(${(-20 * (1 - eb)).toFixed(2)}px) scale(${(0.92 + 0.08 * eb).toFixed(4)})`;
+
+      // Kinetic 2-line headline wipe
+      const l1 = easeOutExpo(prog(t, 0.10, 0.30));
+      line1.style.transform = `translateY(${(115 * (1 - l1)).toFixed(2)}%)`;
+
+      const l2 = easeOutExpo(prog(t, 0.20, 0.32));
+      line2.style.transform = `translateY(${(115 * (1 - l2)).toFixed(2)}%)`;
+
+      // 4 moodboard swatches slam in sequentially on half-beats
+      cards.forEach((card, idx) => {
+        const start = 0.44 + idx * 0.11;
+        const p = prog(t, start, 0.30);
+        const e = p === 0 ? 0 : easeOutBack(p);
+        const rot = parseFloat(card.dataset.rot || "0");
+        card.style.opacity = clamp(p * 3.5, 0, 1).toFixed(4);
+        const y = 64 * (1 - e);
+        const s = 0.78 + 0.22 * e;
+        card.style.transform = `translateY(${y.toFixed(2)}px) scale(${s.toFixed(4)}) rotate(${rot}deg)`;
+      });
+
+      // Spec bar pop
+      const sb = easeOutExpo(prog(t, 1.05, 0.28));
+      specBar.style.opacity = sb.toFixed(4);
+      specBar.style.transform = `translateY(${(26 * (1 - sb)).toFixed(2)}px)`;
+    }
+
+    window.__hyperframesSeek = renderAt;
+    window.__HF_DURATION__ = 3.2;
+    window.__HF_FPS__ = 60;
+
+    // Dynamically hydrate NB3 asset URLs from assets/ui/manifest.json & assets/styles/index.json
+    // so both .png and .jpg paths (and comic-halftone vs comic-panel IDs) resolve automatically.
+    window.__HF_ASSETS_LOADED__ = false;
+    window.__HF_READY__ = (async function hydrateAssets() {
+      const originParam = new URLSearchParams(location.search).get("appOrigin") || "";
+      const originsToTry = originParam ? [originParam.replace(/\/$/, ""), ""] : [""];
+
+      const fetchJsonWithFallback = async (relPath) => {
+        for (const base of originsToTry) {
+          try {
+            const url = base ? base + relPath : relPath;
+            const res = await fetch(url);
+            if (res.ok) {
+              return { data: await res.json(), base };
+            }
+          } catch {}
+        }
+        return null;
+      };
+
+      const resolveUrl = (u, base) => {
+        if (!u) return null;
+        if (/^https?:|^data:/.test(u)) return u;
+        const normalized = u.startsWith("/") ? u : "/" + u;
+        return base ? base + normalized : normalized;
+      };
+
+      const uiHit = await fetchJsonWithFallback("/assets/ui/manifest.json");
+      if (uiHit) {
+        const bgUrl = uiHit.data?.endCardBackdrop?.url || uiHit.data?.endCard?.url;
+        if (bgUrl) {
+          const resolved = resolveUrl(bgUrl, uiHit.base);
+          const bgEl = document.getElementById("bg-img");
+          if (bgEl && resolved) bgEl.src = resolved;
+        }
+      }
+
+      const stHit = await fetchJsonWithFallback("/assets/styles/index.json");
+      if (stHit) {
+        const styles = Array.isArray(stHit.data?.styles) ? stHit.data.styles : [];
+        const findRef = (ids) => {
+          const match = styles.find((s) => ids.includes(s.id));
+          return match?.assets?.referenceImage?.url || null;
+        };
+        const refs = [
+          findRef(["ballpoint-doodle"]),
+          findRef(["delft-porcelain", "delft-mug"]),
+          findRef(["comic-halftone", "comic-panel"]),
+          findRef(["felt-patch", "stitched-felt"]),
+        ];
+        refs.forEach((url, i) => {
+          if (url) {
+            const img = document.querySelector(`#card${i} img`);
+            const resolved = resolveUrl(url, stHit.base);
+            if (img && resolved) img.src = resolved;
+          }
+        });
+      }
+
+      // Wait for every image to finish loading & decoding before signaling ready
+      const imgs = Array.from(document.querySelectorAll("img"));
+      await Promise.all(
+        imgs.map(
+          (img) =>
+            new Promise((resolve) => {
+              if (img.complete) {
+                if (typeof img.decode === "function") {
+                  img.decode().then(resolve, resolve);
+                } else {
+                  resolve();
+                }
+                return;
+              }
+              img.addEventListener("load", () => resolve(), { once: true });
+              img.addEventListener("error", () => resolve(), { once: true });
+            })
+        )
+      );
+
+      window.__HF_IMAGE_STATUS__ = imgs.map((img) => ({
+        alt: img.alt,
+        src: img.currentSrc || img.src,
+        complete: img.complete,
+        naturalWidth: img.naturalWidth,
+        naturalHeight: img.naturalHeight,
+      }));
+      window.__HF_ASSETS_LOADED__ = true;
+    })();
+
+    // Live preview loop when opened interactively
+    if (!window.__HF_DETERMINISTIC__) {
+      const start = performance.now();
+      const tick = (now) => {
+        const t = ((now - start) / 1000) % 3.2;
+        renderAt(t);
+        requestAnimationFrame(tick);
+      };
+      requestAnimationFrame(tick);
+    } else {
+      renderAt(0);
+    }
+  </script>
+</body>
+</html>

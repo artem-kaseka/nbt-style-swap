@@ -1,0 +1,322 @@
+{
+  "id": "desk-platformer",
+  "name": "Desk Platformer (Vision Mode)",
+  "pitch": "A real workspace desk repainted into a stylized miniature diorama where keyboards and notebooks become platforms",
+  "materialTag": "custom",
+  "source": "cached",
+  "latencyMs": 0,
+  "placeholder": false,
+  "manifest": {
+    "heroSilhouette": "Tiny stylized ceramic espresso-cup explorer wearing a paperclip grappling hook on a miniature sunlit studio desk",
+    "poseList": [
+      "idle",
+      "jump"
+    ],
+    "obstacleSet": [
+      "Rolling brass-ferrule pencil stub hazard",
+      "Bouncing pink rubber eraser block",
+      "Crackling coiled USB cable spark hazard"
+    ],
+    "platformStyle": "Stylized illustrated wooden desk ledges, mechanical keyboard keycap bridges, and hardcover notebook spines",
+    "parallaxLayers": [
+      "Warm sunlit studio wall with soft painted pegboard silhouettes",
+      "Repainted desktop diorama horizon with stylized monitor frames, desk lamp arc, and potted succulent",
+      "Tactile oak desk grain foreground lip with subtle brass ruler ticks"
+    ],
+    "palette": {
+      "primary": "#b45309",
+      "secondary": "#2563eb",
+      "accent": "#dc2626",
+      "ink": "#1f2937",
+      "surface": "#f3ece1",
+      "stickerBorder": "#f7f1e3"
+    },
+    "antiPaletteMatte": "#ff00d4",
+    "stickerBorderPx": 6,
+    "prompts": {
+      "spriteSheet": "Structured 2D game sprite sheet arranged in an exact 4-column by 2-row uniform grid (8 equal cells with generous margin inside every cell, ZERO grid lines, ZERO text labels).\nAnchored strictly to the dropped reference image \"Desk Platformer (Vision Mode)\" (transfer its exact palette, brushwork, surface texture, and material craft; never copy copyrighted logos).\nSTYLE LOCK: Stylized gouache and ink miniature architectural diorama illustration of a creative workspace desk. LINE WEIGHT: 3px crisp charcoal-ink illustration linework (#1f2937). SHADING: Warm gouache brush planes with clean sunlit rim highlights. TEXTURE: Matte watercolor-board gouache texture with subtle warm woodgrain character. LIGHTING: Golden desk-lamp key light from upper right. PALETTE RULES: Warm walnut amber (#b45309), cobalt stationery blue (#2563eb), crimson desk-clip accent (#dc2626), slate ink (#1f2937), and sunlit parchment (#f3ece1).\nBACKGROUND MATTE: 100% flat, uniform, unshaded solid chroma color #ff00d4 across the entire canvas behind every sprite — absolutely no gradients, no vignette, no floor shadows, no ambient occlusion on the matte color.\nCELL LAYOUT (left-to-right, top-to-bottom):\nRow 1 Col 1: HERO IDLE — Tiny stylized ceramic espresso-cup explorer wearing a paperclip grappling hook on a miniature sunlit studio desk, centered side-view ready stance facing right.\nRow 1 Col 2: HERO JUMP — same hero mid-leap facing right with expressive dynamic upward pose.\nRow 1 Col 3: HAZARD 1 — Rolling brass-ferrule pencil stub hazard, bold readable compact silhouette.\nRow 1 Col 4: HAZARD 2 — Bouncing pink rubber eraser block, bold readable compact silhouette.\nRow 2 Col 1: HAZARD 3 — Crackling coiled USB cable spark hazard, bold readable compact silhouette.\nRow 2 Col 2: PLATFORM BLOCK — Stylized illustrated wooden desk ledges, mechanical keyboard keycap bridges, and hardcover notebook spines, clean horizontal side-scroller tile segment with flat top landing edge.\nRow 2 Col 3: GOAL TOTEM — Glowing brass desk-lamp trophy bell with golden starlight burst, iconic vertical finish beacon.\nRow 2 Col 4: LEAVE COMPLETELY EMPTY solid #ff00d4 matte calibration square.\nEvery sprite has a crisp self-contained silhouette so clean die-cut sticker extraction works flawlessly.\nSTRICT AVOID: no unedited raw photo noise; no cast shadows on the solid matte color; no illegible text labels.",
+      "backdropStrip": "Ultra-wide seamless panoramic 2D side-scroller parallax backdrop strip (21:9 aspect ratio), designed to tile horizontally from left edge to right edge with zero visible seam.\nAnchored strictly to the dropped reference image \"Desk Platformer (Vision Mode)\" (transfer its exact palette, brushwork, surface texture, and material craft; never copy copyrighted logos).\nSTYLE LOCK: Stylized gouache and ink miniature architectural diorama illustration of a creative workspace desk. LINE WEIGHT: 3px crisp charcoal-ink illustration linework (#1f2937). SHADING: Warm gouache brush planes with clean sunlit rim highlights. TEXTURE: Matte watercolor-board gouache texture with subtle warm woodgrain character. LIGHTING: Golden desk-lamp key light from upper right. PALETTE RULES: Warm walnut amber (#b45309), cobalt stationery blue (#2563eb), crimson desk-clip accent (#dc2626), slate ink (#1f2937), and sunlit parchment (#f3ece1).\nSCENE: Seamless stylized gouache studio workspace backdrop with warm sunlit wall, pegboard, and distant bookshelves.\nDEPTH LAYERS: Warm sunlit studio wall with soft painted pegboard silhouettes | Repainted desktop diorama horizon with stylized monitor frames, desk lamp arc, and potted succulent | Tactile oak desk grain foreground lip with subtle brass ruler ticks.\nKeep lower foreground uncluttered and moderate contrast so die-cut foreground sprites pop sharply during fast 60fps platforming.\nOpaque rich full-bleed artwork (no chroma matte background, no characters, no UI text).\nSTRICT AVOID: no unedited raw photo noise; no cast shadows on the solid matte color; no illegible text labels.",
+      "terrainStrip": "Wide seamless horizontally-tileable 2D platformer ground & foreground terrain strip.\nAnchored strictly to the dropped reference image \"Desk Platformer (Vision Mode)\" (transfer its exact palette, brushwork, surface texture, and material craft; never copy copyrighted logos).\nSTYLE LOCK: Stylized gouache and ink miniature architectural diorama illustration of a creative workspace desk. LINE WEIGHT: 3px crisp charcoal-ink illustration linework (#1f2937). SHADING: Warm gouache brush planes with clean sunlit rim highlights. TEXTURE: Matte watercolor-board gouache texture with subtle warm woodgrain character. LIGHTING: Golden desk-lamp key light from upper right. PALETTE RULES: Warm walnut amber (#b45309), cobalt stationery blue (#2563eb), crimson desk-clip accent (#dc2626), slate ink (#1f2937), and sunlit parchment (#f3ece1).\nTERRAIN: Seamless warm oak wooden desk edge strip with gouache ink woodgrain. Flat walkable top surface along the upper third with rich tactile edge trim matching Stylized illustrated wooden desk ledges, mechanical keyboard keycap bridges, and hardcover notebook spines.\nOpaque full-bleed seamless left-to-right tile strip, zero characters, zero text.\nSTRICT AVOID: no unedited raw photo noise; no cast shadows on the solid matte color; no illegible text labels."
+    }
+  },
+  "physics": {
+    "gravity": 1700,
+    "jumpVelocity": -650,
+    "moveSpeed": 315,
+    "airControl": 0.84,
+    "groundAccel": 2550,
+    "groundFriction": 0.81,
+    "maxFallSpeed": 890,
+    "coyoteTimeMs": 115,
+    "jumpBufferMs": 125,
+    "squashJump": [
+      0.84,
+      1.18
+    ],
+    "squashLand": [
+      1.18,
+      0.84
+    ],
+    "maxTiltRad": 0.15
+  },
+  "synth": {
+    "preset": "custom",
+    "materialLabel": "Tactile Keycap Click & Wood Knock",
+    "baseFreqHz": 293.66,
+    "oscType": "triangle",
+    "harmonicRatio": 2.5,
+    "filterFreqHz": 2100,
+    "filterQ": 2.8,
+    "attackMs": 3,
+    "decayMs": 115,
+    "noiseMix": 0.2,
+    "detuneCents": 5,
+    "scale": [
+      0,
+      2,
+      5,
+      7,
+      9,
+      12
+    ]
+  },
+  "assets": {
+    "referenceImage": {
+      "url": "/assets/references/desk-platformer.png",
+      "placeholder": false,
+      "label": "REF CARD: DESK PLATFORMER (VISION MODE)"
+    },
+    "spriteSheet": {
+      "url": "/assets/styles/desk-platformer/sheet.png",
+      "keyedUrl": "/assets/styles/desk-platformer/sheet-keyed.png",
+      "placeholder": false,
+      "label": "NB3 SPRITE SHEET: DESK PLATFORMER (VISION MODE)",
+      "matteColor": "#ff00d4",
+      "applyDieCutBorder": false,
+      "grid": {
+        "cols": 4,
+        "rows": 2
+      },
+      "regions": {
+        "hero_idle": {
+          "x": 0,
+          "y": 0,
+          "w": 0.25,
+          "h": 0.5
+        },
+        "hero_jump": {
+          "x": 0.25,
+          "y": 0,
+          "w": 0.25,
+          "h": 0.5
+        },
+        "hazard_1": {
+          "x": 0.5,
+          "y": 0,
+          "w": 0.25,
+          "h": 0.5
+        },
+        "hazard_2": {
+          "x": 0.75,
+          "y": 0,
+          "w": 0.25,
+          "h": 0.5
+        },
+        "hazard_3": {
+          "x": 0,
+          "y": 0.5,
+          "w": 0.25,
+          "h": 0.5
+        },
+        "platform_tile": {
+          "x": 0.25,
+          "y": 0.5,
+          "w": 0.25,
+          "h": 0.5
+        },
+        "goal_totem": {
+          "x": 0.5,
+          "y": 0.5,
+          "w": 0.25,
+          "h": 0.5
+        }
+      }
+    },
+    "backdropStrip": {
+      "url": "/assets/styles/desk-platformer/backdrop.png",
+      "placeholder": false,
+      "label": "NB3 PARALLAX BACKDROP: DESK PLATFORMER (VISION MODE)",
+      "parallaxFactor": 0.25,
+      "seamlessX": true
+    },
+    "terrainStrip": {
+      "url": "/assets/styles/desk-platformer/terrain.png",
+      "placeholder": false,
+      "label": "NB3 TERRAIN STRIP: DESK PLATFORMER (VISION MODE)",
+      "parallaxFactor": 0.85,
+      "seamlessX": true
+    }
+  },
+  "levelOverride": {
+    "id": "desk-platformer-lvl",
+    "name": "Desktop Diorama",
+    "width": 2400,
+    "height": 600,
+    "spawn": {
+      "x": 110,
+      "y": 410
+    },
+    "goal": {
+      "x": 2170,
+      "y": 310,
+      "w": 72,
+      "h": 96
+    },
+    "platforms": [
+      {
+        "id": "ground-start",
+        "x": 0,
+        "y": 490,
+        "w": 540,
+        "h": 110,
+        "kind": "solid"
+      },
+      {
+        "id": "step-1",
+        "x": 360,
+        "y": 385,
+        "w": 170,
+        "h": 32,
+        "kind": "oneway"
+      },
+      {
+        "id": "gap-bridge-1",
+        "x": 620,
+        "y": 445,
+        "w": 260,
+        "h": 155,
+        "kind": "solid"
+      },
+      {
+        "id": "high-ledge-1",
+        "x": 830,
+        "y": 330,
+        "w": 190,
+        "h": 32,
+        "kind": "oneway"
+      },
+      {
+        "id": "mid-run",
+        "x": 980,
+        "y": 470,
+        "w": 460,
+        "h": 130,
+        "kind": "solid"
+      },
+      {
+        "id": "mid-step",
+        "x": 1220,
+        "y": 355,
+        "w": 175,
+        "h": 32,
+        "kind": "oneway"
+      },
+      {
+        "id": "island-2",
+        "x": 1525,
+        "y": 425,
+        "w": 265,
+        "h": 175,
+        "kind": "solid"
+      },
+      {
+        "id": "high-vault",
+        "x": 1740,
+        "y": 315,
+        "w": 180,
+        "h": 32,
+        "kind": "oneway"
+      },
+      {
+        "id": "goal-deck",
+        "x": 1980,
+        "y": 406,
+        "w": 420,
+        "h": 194,
+        "kind": "goal_pad"
+      }
+    ],
+    "hazards": [
+      {
+        "id": "hz-1",
+        "x": 420,
+        "y": 442,
+        "w": 44,
+        "h": 44,
+        "sprite": "hazard_1",
+        "patrol": {
+          "axis": "x",
+          "range": 70,
+          "speed": 1.5,
+          "phase": 0
+        }
+      },
+      {
+        "id": "hz-2",
+        "x": 730,
+        "y": 398,
+        "w": 46,
+        "h": 46,
+        "sprite": "hazard_2",
+        "patrol": {
+          "axis": "y",
+          "range": 26,
+          "speed": 2.2,
+          "phase": 1.1
+        }
+      },
+      {
+        "id": "hz-3",
+        "x": 1120,
+        "y": 422,
+        "w": 46,
+        "h": 46,
+        "sprite": "hazard_3",
+        "patrol": {
+          "axis": "x",
+          "range": 95,
+          "speed": 1.9,
+          "phase": 0.4
+        }
+      },
+      {
+        "id": "hz-4",
+        "x": 1620,
+        "y": 378,
+        "w": 44,
+        "h": 44,
+        "sprite": "hazard_1",
+        "patrol": {
+          "axis": "x",
+          "range": 65,
+          "speed": 2.1,
+          "phase": 2.2
+        }
+      },
+      {
+        "id": "hz-5",
+        "x": 1815,
+        "y": 268,
+        "w": 42,
+        "h": 42,
+        "sprite": "hazard_2",
+        "patrol": {
+          "axis": "y",
+          "range": 20,
+          "speed": 2.6,
+          "phase": 0.7
+        }
+      }
+    ]
+  }
+}

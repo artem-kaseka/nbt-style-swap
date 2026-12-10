@@ -1,0 +1,161 @@
+{
+  "id": "delft-porcelain",
+  "name": "Delft Porcelain Mug",
+  "pitch": "A glazed Delft-blue ceramic mug hero hops over roasted coffee beans and porcelain shards",
+  "materialTag": "porcelain",
+  "source": "cached",
+  "latencyMs": 0,
+  "placeholder": false,
+  "manifest": {
+    "heroSilhouette": "Stout hand-painted Delftware porcelain teacup adventurer with glossy cobalt floral scrollwork, curved ear handle, and brass-rimmed saucer boots",
+    "poseList": [
+      "idle",
+      "jump"
+    ],
+    "obstacleSet": [
+      "Glossy dark-roasted coffee bean roller with ceramic crackle sheen",
+      "Ornate cobalt-and-white jagged porcelain shard spike",
+      "Steaming miniature espresso kettle sentinel with brass spout"
+    ],
+    "platformStyle": "Glazed Dutch Delftware square ceramic wall tiles with cobalt windmill corners, fine craquelure glaze lines, and crisp bevel edges",
+    "parallaxLayers": [
+      "Warm glazed bone-china sky with subtle hand-painted cobalt cloud scrolls",
+      "Panoramic Dutch canal gables, Delft windmills, and ceramic tulip silhouettes in cobalt wash",
+      "Polished glazed earthenware counter ledge with cobalt rim banding"
+    ],
+    "palette": {
+      "primary": "#1b4793",
+      "secondary": "#5b8fd9",
+      "accent": "#c89232",
+      "ink": "#0e2452",
+      "surface": "#f4f6fa",
+      "stickerBorder": "#f7f1e3"
+    },
+    "antiPaletteMatte": "#ff148a",
+    "stickerBorderPx": 6,
+    "prompts": {
+      "spriteSheet": "Structured 2D game sprite sheet arranged in an exact 4-column by 2-row uniform grid (8 equal cells with generous margin inside every cell, ZERO grid lines, ZERO text labels).\nAnchored strictly to the dropped reference image \"Delft Porcelain Mug\" (transfer its exact palette, brushwork, surface texture, and material craft; never copy copyrighted logos).\nSTYLE LOCK: Traditional hand-painted Dutch Delftware tin-glazed earthenware pottery illustration. LINE WEIGHT: Clean 3px cobalt-navy brush contour (#0e2452) with delicate tapered ceramic brushwork. SHADING: Translucent cobalt-blue watercolor-like underglaze washes with crisp white glossy specular highlights. TEXTURE: Smooth high-gloss porcelain glaze with micro-craquelure ceramic sheen. LIGHTING: Bright studio gallery reflection with sharp curved porcelain specular streaks. PALETTE RULES: Strictly Delft cobalt blue (#1b4793), deep underglaze indigo (#0e2452), pale powder blue (#5b8fd9), kiln-fired bone white (#f4f6fa), and restrained gold kintsugi accent (#c89232).\nBACKGROUND MATTE: 100% flat, uniform, unshaded solid chroma color #ff148a across the entire canvas behind every sprite — absolutely no gradients, no vignette, no floor shadows, no ambient occlusion on the matte color.\nCELL LAYOUT (left-to-right, top-to-bottom):\nRow 1 Col 1: HERO IDLE — Stout hand-painted Delftware porcelain teacup adventurer with glossy cobalt floral scrollwork, curved ear handle, and brass-rimmed saucer boots, centered side-view ready stance facing right.\nRow 1 Col 2: HERO JUMP — same hero mid-leap facing right with expressive dynamic upward pose.\nRow 1 Col 3: HAZARD 1 — Glossy dark-roasted coffee bean roller with ceramic crackle sheen, bold readable compact silhouette.\nRow 1 Col 4: HAZARD 2 — Ornate cobalt-and-white jagged porcelain shard spike, bold readable compact silhouette.\nRow 2 Col 1: HAZARD 3 — Steaming miniature espresso kettle sentinel with brass spout, bold readable compact silhouette.\nRow 2 Col 2: PLATFORM BLOCK — Glazed Dutch Delftware square ceramic wall tiles with cobalt windmill corners, fine craquelure glaze lines, and crisp bevel edges, clean horizontal side-scroller tile segment with flat top landing edge.\nRow 2 Col 3: GOAL TOTEM — Grand gilded Delftware porcelain teapot shrine crowned with a swirling cobalt steam plume, iconic vertical finish beacon.\nRow 2 Col 4: LEAVE COMPLETELY EMPTY solid #ff148a matte calibration square.\nEvery sprite has a crisp self-contained silhouette so clean die-cut sticker extraction works flawlessly.\nSTRICT AVOID: no neon colors inside the sprites; no painterly background bleed into the matte chroma color; no soft outer glow or cast floor shadow on the matte; no text, watermarks, or grid lines.",
+      "backdropStrip": "Ultra-wide seamless panoramic 2D side-scroller parallax backdrop strip (21:9 aspect ratio), designed to tile horizontally from left edge to right edge with zero visible seam.\nAnchored strictly to the dropped reference image \"Delft Porcelain Mug\" (transfer its exact palette, brushwork, surface texture, and material craft; never copy copyrighted logos).\nSTYLE LOCK: Traditional hand-painted Dutch Delftware tin-glazed earthenware pottery illustration. LINE WEIGHT: Clean 3px cobalt-navy brush contour (#0e2452) with delicate tapered ceramic brushwork. SHADING: Translucent cobalt-blue watercolor-like underglaze washes with crisp white glossy specular highlights. TEXTURE: Smooth high-gloss porcelain glaze with micro-craquelure ceramic sheen. LIGHTING: Bright studio gallery reflection with sharp curved porcelain specular streaks. PALETTE RULES: Strictly Delft cobalt blue (#1b4793), deep underglaze indigo (#0e2452), pale powder blue (#5b8fd9), kiln-fired bone white (#f4f6fa), and restrained gold kintsugi accent (#c89232).\nSCENE: Seamless horizontal Delftware ceramic mural featuring Dutch canal rooftops, windmills, tulip arches, and cobalt cloud scrolls on glazed white porcelain.\nDEPTH LAYERS: Warm glazed bone-china sky with subtle hand-painted cobalt cloud scrolls | Panoramic Dutch canal gables, Delft windmills, and ceramic tulip silhouettes in cobalt wash | Polished glazed earthenware counter ledge with cobalt rim banding.\nKeep lower foreground uncluttered and moderate contrast so die-cut foreground sprites pop sharply during fast 60fps platforming.\nOpaque rich full-bleed artwork (no chroma matte background, no characters, no UI text).\nSTRICT AVOID: no neon colors inside the sprites; no painterly background bleed into the matte chroma color; no soft outer glow or cast floor shadow on the matte; no text, watermarks, or grid lines.",
+      "terrainStrip": "Wide seamless horizontally-tileable 2D platformer ground & foreground terrain strip.\nAnchored strictly to the dropped reference image \"Delft Porcelain Mug\" (transfer its exact palette, brushwork, surface texture, and material craft; never copy copyrighted logos).\nSTYLE LOCK: Traditional hand-painted Dutch Delftware tin-glazed earthenware pottery illustration. LINE WEIGHT: Clean 3px cobalt-navy brush contour (#0e2452) with delicate tapered ceramic brushwork. SHADING: Translucent cobalt-blue watercolor-like underglaze washes with crisp white glossy specular highlights. TEXTURE: Smooth high-gloss porcelain glaze with micro-craquelure ceramic sheen. LIGHTING: Bright studio gallery reflection with sharp curved porcelain specular streaks. PALETTE RULES: Strictly Delft cobalt blue (#1b4793), deep underglaze indigo (#0e2452), pale powder blue (#5b8fd9), kiln-fired bone white (#f4f6fa), and restrained gold kintsugi accent (#c89232).\nTERRAIN: Seamless row of interlocking glazed Delft ceramic tiles with cobalt floral corner motifs. Flat walkable top surface along the upper third with rich tactile edge trim matching Glazed Dutch Delftware square ceramic wall tiles with cobalt windmill corners, fine craquelure glaze lines, and crisp bevel edges.\nOpaque full-bleed seamless left-to-right tile strip, zero characters, zero text.\nSTRICT AVOID: no neon colors inside the sprites; no painterly background bleed into the matte chroma color; no soft outer glow or cast floor shadow on the matte; no text, watermarks, or grid lines."
+    }
+  },
+  "physics": {
+    "gravity": 1790,
+    "jumpVelocity": -670,
+    "moveSpeed": 305,
+    "airControl": 0.78,
+    "groundAccel": 2350,
+    "groundFriction": 0.86,
+    "maxFallSpeed": 920,
+    "coyoteTimeMs": 115,
+    "jumpBufferMs": 125,
+    "squashJump": [
+      0.88,
+      1.15
+    ],
+    "squashLand": [
+      1.16,
+      0.86
+    ],
+    "maxTiltRad": 0.12
+  },
+  "synth": {
+    "preset": "porcelain",
+    "materialLabel": "Glazed Ceramic Clink & Chime",
+    "baseFreqHz": 587.33,
+    "oscType": "sine",
+    "harmonicRatio": 2.756,
+    "filterFreqHz": 4800,
+    "filterQ": 6.5,
+    "attackMs": 2,
+    "decayMs": 210,
+    "noiseMix": 0.08,
+    "detuneCents": 2,
+    "scale": [
+      0,
+      2,
+      4,
+      7,
+      9,
+      12,
+      16
+    ]
+  },
+  "assets": {
+    "referenceImage": {
+      "url": "/assets/references/delft-porcelain.png",
+      "placeholder": false,
+      "label": "REF CARD: DELFT PORCELAIN MUG"
+    },
+    "spriteSheet": {
+      "url": "/assets/styles/delft-porcelain/sheet.png",
+      "keyedUrl": "/assets/styles/delft-porcelain/sheet-keyed.png",
+      "placeholder": false,
+      "label": "NB3 SPRITE SHEET: DELFT PORCELAIN MUG",
+      "matteColor": "#ff148a",
+      "applyDieCutBorder": false,
+      "grid": {
+        "cols": 4,
+        "rows": 2
+      },
+      "regions": {
+        "hero_idle": {
+          "x": 0,
+          "y": 0,
+          "w": 0.25,
+          "h": 0.5
+        },
+        "hero_jump": {
+          "x": 0.25,
+          "y": 0,
+          "w": 0.25,
+          "h": 0.5
+        },
+        "hazard_1": {
+          "x": 0.5,
+          "y": 0,
+          "w": 0.25,
+          "h": 0.5
+        },
+        "hazard_2": {
+          "x": 0.75,
+          "y": 0,
+          "w": 0.25,
+          "h": 0.5
+        },
+        "hazard_3": {
+          "x": 0,
+          "y": 0.5,
+          "w": 0.25,
+          "h": 0.5
+        },
+        "platform_tile": {
+          "x": 0.25,
+          "y": 0.5,
+          "w": 0.25,
+          "h": 0.5
+        },
+        "goal_totem": {
+          "x": 0.5,
+          "y": 0.5,
+          "w": 0.25,
+          "h": 0.5
+        }
+      }
+    },
+    "backdropStrip": {
+      "url": "/assets/styles/delft-porcelain/backdrop.png",
+      "placeholder": false,
+      "label": "NB3 PARALLAX BACKDROP: DELFT PORCELAIN MUG",
+      "parallaxFactor": 0.25,
+      "seamlessX": true
+    },
+    "terrainStrip": {
+      "url": "/assets/styles/delft-porcelain/terrain.png",
+      "placeholder": false,
+      "label": "NB3 TERRAIN STRIP: DELFT PORCELAIN MUG",
+      "parallaxFactor": 0.85,
+      "seamlessX": true
+    }
+  }
+}

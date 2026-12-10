@@ -1,0 +1,80 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://nbt-style-swap.local/schemas/level-layout.schema.json",
+  "title": "LevelLayout",
+  "type": "object",
+  "required": ["schemaVersion", "worldWidth", "worldHeight", "spawn", "goal", "platforms", "hazards", "props"],
+  "properties": {
+    "schemaVersion": { "const": "1.0.0" },
+    "worldWidth": { "type": "number", "minimum": 1280 },
+    "worldHeight": { "type": "number", "minimum": 480 },
+    "spawn": {
+      "type": "object",
+      "required": ["x", "y"],
+      "properties": {
+        "x": { "type": "number" },
+        "y": { "type": "number" }
+      }
+    },
+    "goal": { "$ref": "#/$defs/rect" },
+    "platforms": {
+      "type": "array",
+      "minItems": 3,
+      "items": {
+        "allOf": [
+          { "$ref": "#/$defs/rect" },
+          {
+            "type": "object",
+            "required": ["kind"],
+            "properties": {
+              "kind": { "enum": ["ground", "floating", "step"] }
+            }
+          }
+        ]
+      }
+    },
+    "hazards": {
+      "type": "array",
+      "items": {
+        "allOf": [
+          { "$ref": "#/$defs/rect" },
+          {
+            "type": "object",
+            "required": ["id", "slot", "behavior"],
+            "properties": {
+              "id": { "type": "string" },
+              "slot": { "enum": ["hazard_1", "hazard_2", "hazard_3"] },
+              "behavior": { "enum": ["static", "patrol", "bob", "roll"] },
+              "rangePx": { "type": "number", "minimum": 0 },
+              "speedPxPerSec": { "type": "number", "minimum": 0 }
+            }
+          }
+        ]
+      }
+    },
+    "props": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["x", "y", "scale"],
+        "properties": {
+          "x": { "type": "number" },
+          "y": { "type": "number" },
+          "scale": { "type": "number", "minimum": 0.25, "maximum": 3 }
+        }
+      }
+    }
+  },
+  "$defs": {
+    "rect": {
+      "type": "object",
+      "required": ["x", "y", "w", "h"],
+      "properties": {
+        "x": { "type": "number" },
+        "y": { "type": "number" },
+        "w": { "type": "number", "exclusiveMinimum": 0 },
+        "h": { "type": "number", "exclusiveMinimum": 0 }
+      }
+    }
+  }
+}

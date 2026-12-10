@@ -1,0 +1,129 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://nbt-style-swap.local/schemas/style-manifest.schema.json",
+  "title": "StyleManifest",
+  "type": "object",
+  "required": [
+    "schemaVersion",
+    "styleId",
+    "displayName",
+    "pitch",
+    "referenceLabel",
+    "referenceImageUrl",
+    "palette",
+    "edgeTreatment",
+    "grid",
+    "physicsFeel",
+    "audioTimbre",
+    "prompts",
+    "tickerLines"
+  ],
+  "properties": {
+    "schemaVersion": { "const": "1.0.0" },
+    "styleId": { "type": "string", "minLength": 2, "pattern": "^[a-z0-9-]+$" },
+    "displayName": { "type": "string", "minLength": 2 },
+    "pitch": { "type": "string", "minLength": 4 },
+    "referenceLabel": { "type": "string", "minLength": 2 },
+    "referenceImageUrl": { "type": "string", "minLength": 1 },
+    "palette": {
+      "type": "object",
+      "required": ["primary", "secondary", "accent", "ink", "paperOrBg", "matteColorHex", "lineWeightPx", "shadingStyle"],
+      "properties": {
+        "primary": { "type": "string", "pattern": "^#[0-9a-fA-F]{6}$" },
+        "secondary": { "type": "string", "pattern": "^#[0-9a-fA-F]{6}$" },
+        "accent": { "type": "string", "pattern": "^#[0-9a-fA-F]{6}$" },
+        "ink": { "type": "string", "pattern": "^#[0-9a-fA-F]{6}$" },
+        "paperOrBg": { "type": "string", "pattern": "^#[0-9a-fA-F]{6}$" },
+        "matteColorHex": { "type": "string", "pattern": "^#[0-9a-fA-F]{6}$" },
+        "lineWeightPx": { "type": "number", "minimum": 1, "maximum": 10 },
+        "shadingStyle": { "type": "string", "minLength": 2 }
+      }
+    },
+    "edgeTreatment": {
+      "type": "object",
+      "required": ["kind", "strokeColorHex", "strokeWidthPx", "shadowColor", "shadowBlurPx", "shadowOffsetY", "labTolerance", "erodePx", "spillSuppression"],
+      "properties": {
+        "kind": { "enum": ["die-cut-sticker", "palette-outline"] },
+        "strokeColorHex": { "type": "string", "pattern": "^#[0-9a-fA-F]{6}$" },
+        "strokeWidthPx": { "type": "number", "minimum": 1, "maximum": 12 },
+        "shadowColor": { "type": "string" },
+        "shadowBlurPx": { "type": "number", "minimum": 0, "maximum": 24 },
+        "shadowOffsetY": { "type": "number", "minimum": 0, "maximum": 16 },
+        "labTolerance": { "type": "number", "minimum": 5, "maximum": 65 },
+        "erodePx": { "type": "integer", "minimum": 0, "maximum": 4 },
+        "spillSuppression": { "type": "number", "minimum": 0, "maximum": 1 }
+      }
+    },
+    "grid": {
+      "type": "object",
+      "required": ["cols", "rows", "cellWidth", "cellHeight", "innerMarginPx", "slots"],
+      "properties": {
+        "cols": { "const": 4 },
+        "rows": { "const": 2 },
+        "cellWidth": { "type": "integer", "minimum": 128 },
+        "cellHeight": { "type": "integer", "minimum": 128 },
+        "innerMarginPx": { "type": "integer", "minimum": 0, "maximum": 64 },
+        "slots": {
+          "type": "object",
+          "required": ["hero_idle", "hero_jump", "platform_tile", "goal_beacon", "hazard_1", "hazard_2", "hazard_3", "prop_accent"],
+          "additionalProperties": {
+            "type": "object",
+            "required": ["col", "row"],
+            "properties": {
+              "col": { "type": "integer", "minimum": 0, "maximum": 3 },
+              "row": { "type": "integer", "minimum": 0, "maximum": 1 }
+            }
+          }
+        }
+      }
+    },
+    "physicsFeel": {
+      "type": "object",
+      "required": ["gravity", "jumpVelocity", "moveSpeed", "airControl", "groundFriction", "squashIntensity", "tiltMaxRad"],
+      "properties": {
+        "gravity": { "type": "number", "minimum": 600, "maximum": 3200 },
+        "jumpVelocity": { "type": "number", "minimum": -1400, "maximum": -300 },
+        "moveSpeed": { "type": "number", "minimum": 120, "maximum": 640 },
+        "airControl": { "type": "number", "minimum": 0.2, "maximum": 1 },
+        "groundFriction": { "type": "number", "minimum": 0.3, "maximum": 0.99 },
+        "squashIntensity": { "type": "number", "minimum": 0, "maximum": 0.6 },
+        "tiltMaxRad": { "type": "number", "minimum": 0, "maximum": 0.5 }
+      }
+    },
+    "audioTimbre": {
+      "type": "object",
+      "required": ["presetName", "baseFreqHz", "oscType", "filterFreqHz", "filterQ", "attackMs", "decayMs", "noiseMix", "shimmerDetuneCents", "swapChordHz"],
+      "properties": {
+        "presetName": { "enum": ["ballpoint", "porcelain", "comic", "felt", "custom"] },
+        "baseFreqHz": { "type": "number", "minimum": 80, "maximum": 1200 },
+        "oscType": { "enum": ["sine", "square", "sawtooth", "triangle"] },
+        "filterFreqHz": { "type": "number", "minimum": 200, "maximum": 14000 },
+        "filterQ": { "type": "number", "minimum": 0.1, "maximum": 20 },
+        "attackMs": { "type": "number", "minimum": 1, "maximum": 120 },
+        "decayMs": { "type": "number", "minimum": 20, "maximum": 800 },
+        "noiseMix": { "type": "number", "minimum": 0, "maximum": 1 },
+        "shimmerDetuneCents": { "type": "number", "minimum": 0, "maximum": 40 },
+        "swapChordHz": {
+          "type": "array",
+          "minItems": 3,
+          "maxItems": 5,
+          "items": { "type": "number", "minimum": 80, "maximum": 2400 }
+        }
+      }
+    },
+    "prompts": {
+      "type": "object",
+      "required": ["spriteSheet", "backdropStrip"],
+      "properties": {
+        "spriteSheet": { "type": "string", "minLength": 20 },
+        "backdropStrip": { "type": "string", "minLength": 20 },
+        "foregroundStrip": { "type": "string", "minLength": 20 }
+      }
+    },
+    "tickerLines": {
+      "type": "array",
+      "minItems": 3,
+      "items": { "type": "string" }
+    }
+  }
+}

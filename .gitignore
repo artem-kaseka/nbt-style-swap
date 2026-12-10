@@ -1,0 +1,9 @@
+node_modules/
+dist/
+assets/cache/
+art/nb3-staging/
+demo/_spotcheck/
+demo/preflight/
+demo/dry-run-placeholder.*
+*.log
+.DS_Store

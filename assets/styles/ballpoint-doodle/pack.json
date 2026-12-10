@@ -1,0 +1,161 @@
+{
+  "id": "ballpoint-doodle",
+  "name": "Ballpoint Doodle",
+  "pitch": "A notebook-margin stick-cup hero leaps past ink blots and paperclips on lined paper",
+  "materialTag": "ballpoint",
+  "source": "cached",
+  "latencyMs": 0,
+  "placeholder": false,
+  "manifest": {
+    "heroSilhouette": "Charming hand-sketched mini coffee cup mascot with energetic scribble legs, expressive wide ink eyes, and tiny steam curl",
+    "poseList": [
+      "idle",
+      "jump"
+    ],
+    "obstacleSet": [
+      "Spiky splattered blue ink blot creature",
+      "Twisted metallic paperclip spring trap",
+      "Fierce doodled spiral coffee bean boulder"
+    ],
+    "platformStyle": "Cross-hatched spiral notebook margin ruler ledges with double-inked outlines and highlighter yellow accent stripe",
+    "parallaxLayers": [
+      "Cream ruled notebook paper sky with faint cyan horizontal lines and red margin rule",
+      "Doodled coffeehouse skyline, floating paper airplanes, and spiral notebook wire holes",
+      "Sketchy cross-hatched desk edge foreground with loose doodle stars"
+    ],
+    "palette": {
+      "primary": "#1d4ed8",
+      "secondary": "#f59e0b",
+      "accent": "#dc2626",
+      "ink": "#172554",
+      "surface": "#faf6eb",
+      "stickerBorder": "#fffdf7"
+    },
+    "antiPaletteMatte": "#ff00d4",
+    "stickerBorderPx": 6,
+    "prompts": {
+      "spriteSheet": "Structured 2D game sprite sheet arranged in an exact 4-column by 2-row uniform grid (8 equal cells with generous margin inside every cell, ZERO grid lines, ZERO text labels).\nAnchored strictly to the dropped reference image \"Ballpoint Doodle\" (transfer its exact palette, brushwork, surface texture, and material craft; never copy copyrighted logos).\nSTYLE LOCK: Bic blue and black ballpoint pen sketch with yellow highlighter accents on warm notebook paper. LINE WEIGHT: 2.5px hand-drawn slightly jittery ballpoint ink contour with tight 45-degree cross-hatching. SHADING: Parallel ballpoint pen hatch marks and dense ink stipple shadows, zero soft airbrushing. TEXTURE: Crisp fibrous tooth of cream lined school notebook paper. LIGHTING: Flat graphic top-left sketchbook illumination with crisp ink hatching. PALETTE RULES: Restrict strictly to cobalt ballpoint blue (#1d4ed8), dark navy ink (#172554), red margin ink (#dc2626), highlighter amber (#f59e0b), and cream paper (#faf6eb).\nBACKGROUND MATTE: 100% flat, uniform, unshaded solid chroma color #ff00d4 across the entire canvas behind every sprite — absolutely no gradients, no vignette, no floor shadows, no ambient occlusion on the matte color.\nCELL LAYOUT (left-to-right, top-to-bottom):\nRow 1 Col 1: HERO IDLE — Charming hand-sketched mini coffee cup mascot with energetic scribble legs, expressive wide ink eyes, and tiny steam curl, centered side-view ready stance facing right.\nRow 1 Col 2: HERO JUMP — same hero mid-leap facing right with expressive dynamic upward pose.\nRow 1 Col 3: HAZARD 1 — Spiky splattered blue ink blot creature, bold readable compact silhouette.\nRow 1 Col 4: HAZARD 2 — Twisted metallic paperclip spring trap, bold readable compact silhouette.\nRow 2 Col 1: HAZARD 3 — Fierce doodled spiral coffee bean boulder, bold readable compact silhouette.\nRow 2 Col 2: PLATFORM BLOCK — Cross-hatched spiral notebook margin ruler ledges with double-inked outlines and highlighter yellow accent stripe, clean horizontal side-scroller tile segment with flat top landing edge.\nRow 2 Col 3: GOAL TOTEM — Triumphant doodled golden-highlighted espresso trophy cup with radiating ink starbursts, iconic vertical finish beacon.\nRow 2 Col 4: LEAVE COMPLETELY EMPTY solid #ff00d4 matte calibration square.\nEvery sprite has a crisp self-contained silhouette so clean die-cut sticker extraction works flawlessly.\nSTRICT AVOID: no photorealistic 3D rendering; no soft gradients or lens blur; no drop shadow painted onto the matte background; no text labels or numbers inside the sprite cells.",
+      "backdropStrip": "Ultra-wide seamless panoramic 2D side-scroller parallax backdrop strip (21:9 aspect ratio), designed to tile horizontally from left edge to right edge with zero visible seam.\nAnchored strictly to the dropped reference image \"Ballpoint Doodle\" (transfer its exact palette, brushwork, surface texture, and material craft; never copy copyrighted logos).\nSTYLE LOCK: Bic blue and black ballpoint pen sketch with yellow highlighter accents on warm notebook paper. LINE WEIGHT: 2.5px hand-drawn slightly jittery ballpoint ink contour with tight 45-degree cross-hatching. SHADING: Parallel ballpoint pen hatch marks and dense ink stipple shadows, zero soft airbrushing. TEXTURE: Crisp fibrous tooth of cream lined school notebook paper. LIGHTING: Flat graphic top-left sketchbook illumination with crisp ink hatching. PALETTE RULES: Restrict strictly to cobalt ballpoint blue (#1d4ed8), dark navy ink (#172554), red margin ink (#dc2626), highlighter amber (#f59e0b), and cream paper (#faf6eb).\nSCENE: Seamless panoramic notebook-paper world with hand-drawn mountains, floating mugs, clouds, and ruled grid lines.\nDEPTH LAYERS: Cream ruled notebook paper sky with faint cyan horizontal lines and red margin rule | Doodled coffeehouse skyline, floating paper airplanes, and spiral notebook wire holes | Sketchy cross-hatched desk edge foreground with loose doodle stars.\nKeep lower foreground uncluttered and moderate contrast so die-cut foreground sprites pop sharply during fast 60fps platforming.\nOpaque rich full-bleed artwork (no chroma matte background, no characters, no UI text).\nSTRICT AVOID: no photorealistic 3D rendering; no soft gradients or lens blur; no drop shadow painted onto the matte background; no text labels or numbers inside the sprite cells.",
+      "terrainStrip": "Wide seamless horizontally-tileable 2D platformer ground & foreground terrain strip.\nAnchored strictly to the dropped reference image \"Ballpoint Doodle\" (transfer its exact palette, brushwork, surface texture, and material craft; never copy copyrighted logos).\nSTYLE LOCK: Bic blue and black ballpoint pen sketch with yellow highlighter accents on warm notebook paper. LINE WEIGHT: 2.5px hand-drawn slightly jittery ballpoint ink contour with tight 45-degree cross-hatching. SHADING: Parallel ballpoint pen hatch marks and dense ink stipple shadows, zero soft airbrushing. TEXTURE: Crisp fibrous tooth of cream lined school notebook paper. LIGHTING: Flat graphic top-left sketchbook illumination with crisp ink hatching. PALETTE RULES: Restrict strictly to cobalt ballpoint blue (#1d4ed8), dark navy ink (#172554), red margin ink (#dc2626), highlighter amber (#f59e0b), and cream paper (#faf6eb).\nTERRAIN: Seamless sketchy ink-hatched desktop ruler and torn notebook paper ground strip. Flat walkable top surface along the upper third with rich tactile edge trim matching Cross-hatched spiral notebook margin ruler ledges with double-inked outlines and highlighter yellow accent stripe.\nOpaque full-bleed seamless left-to-right tile strip, zero characters, zero text.\nSTRICT AVOID: no photorealistic 3D rendering; no soft gradients or lens blur; no drop shadow painted onto the matte background; no text labels or numbers inside the sprite cells."
+    }
+  },
+  "physics": {
+    "gravity": 1680,
+    "jumpVelocity": -645,
+    "moveSpeed": 315,
+    "airControl": 0.85,
+    "groundAccel": 2600,
+    "groundFriction": 0.82,
+    "maxFallSpeed": 880,
+    "coyoteTimeMs": 110,
+    "jumpBufferMs": 120,
+    "squashJump": [
+      0.84,
+      1.2
+    ],
+    "squashLand": [
+      1.2,
+      0.82
+    ],
+    "maxTiltRad": 0.16
+  },
+  "synth": {
+    "preset": "ballpoint",
+    "materialLabel": "Ballpoint Scratch & Paper Pop",
+    "baseFreqHz": 330,
+    "oscType": "triangle",
+    "harmonicRatio": 2,
+    "filterFreqHz": 2600,
+    "filterQ": 2.2,
+    "attackMs": 4,
+    "decayMs": 95,
+    "noiseMix": 0.28,
+    "detuneCents": 6,
+    "scale": [
+      0,
+      2,
+      4,
+      7,
+      9,
+      12,
+      14
+    ]
+  },
+  "assets": {
+    "referenceImage": {
+      "url": "/assets/references/ballpoint-doodle.png",
+      "placeholder": false,
+      "label": "REF CARD: BALLPOINT DOODLE"
+    },
+    "spriteSheet": {
+      "url": "/assets/styles/ballpoint-doodle/sheet.png",
+      "keyedUrl": "/assets/styles/ballpoint-doodle/sheet-keyed.png",
+      "placeholder": false,
+      "label": "NB3 SPRITE SHEET: BALLPOINT DOODLE",
+      "matteColor": "#ff00d4",
+      "applyDieCutBorder": false,
+      "grid": {
+        "cols": 4,
+        "rows": 2
+      },
+      "regions": {
+        "hero_idle": {
+          "x": 0,
+          "y": 0,
+          "w": 0.25,
+          "h": 0.5
+        },
+        "hero_jump": {
+          "x": 0.25,
+          "y": 0,
+          "w": 0.25,
+          "h": 0.5
+        },
+        "hazard_1": {
+          "x": 0.5,
+          "y": 0,
+          "w": 0.25,
+          "h": 0.5
+        },
+        "hazard_2": {
+          "x": 0.75,
+          "y": 0,
+          "w": 0.25,
+          "h": 0.5
+        },
+        "hazard_3": {
+          "x": 0,
+          "y": 0.5,
+          "w": 0.25,
+          "h": 0.5
+        },
+        "platform_tile": {
+          "x": 0.25,
+          "y": 0.5,
+          "w": 0.25,
+          "h": 0.5
+        },
+        "goal_totem": {
+          "x": 0.5,
+          "y": 0.5,
+          "w": 0.25,
+          "h": 0.5
+        }
+      }
+    },
+    "backdropStrip": {
+      "url": "/assets/styles/ballpoint-doodle/backdrop.png",
+      "placeholder": false,
+      "label": "NB3 PARALLAX BACKDROP: BALLPOINT DOODLE",
+      "parallaxFactor": 0.25,
+      "seamlessX": true
+    },
+    "terrainStrip": {
+      "url": "/assets/styles/ballpoint-doodle/terrain.png",
+      "placeholder": false,
+      "label": "NB3 TERRAIN STRIP: BALLPOINT DOODLE",
+      "parallaxFactor": 0.85,
+      "seamlessX": true
+    }
+  }
+}

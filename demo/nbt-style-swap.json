@@ -1,0 +1,201 @@
+{
+  "path": "/home/artem/.t3/projects/nbt-style-swap/demo/nbt-style-swap.mp4",
+  "sizeBytes": 23430420,
+  "sizeMB": 22.34,
+  "crf": 20,
+  "durationSec": 26.27,
+  "width": 1920,
+  "height": 1080,
+  "fps": "60/1",
+  "pixFmt": "yuv420p",
+  "vCodec": "h264",
+  "vProfile": "High",
+  "aCodec": "aac",
+  "audioVolume": {
+    "meanVolumeDb": -32.7,
+    "maxVolumeDb": -7.0
+  },
+  "captureMeta": {
+    "styles": {
+      "boot": "ballpoint-doodle",
+      "drop1": "delft-porcelain",
+      "drop2": "comic-halftone",
+      "drop3": "felt-patch"
+    },
+    "swaps": [
+      {
+        "slot": "drop1",
+        "styleId": "delft-porcelain",
+        "frame": 40,
+        "timeSec": 0.667,
+        "midJump": true,
+        "heroX": 300.1,
+        "heroY": 328.5
+      },
+      {
+        "slot": "drop2",
+        "styleId": "comic-halftone",
+        "frame": 481,
+        "timeSec": 8.017,
+        "midJump": true,
+        "heroX": 2542.5,
+        "heroY": 405.3
+      },
+      {
+        "slot": "drop3",
+        "styleId": "felt-patch",
+        "frame": 905,
+        "timeSec": 15.083,
+        "midJump": true,
+        "heroX": 4978.5,
+        "heroY": 404.9
+      }
+    ],
+    "goalReached": true,
+    "goalFrame": 1327,
+    "goalTimeSec": 22.117,
+    "audioEventCount": 118,
+    "capturedFrames": 1384,
+    "gameplayDurationSec": 23.067,
+    "finalState": {
+      "elapsedMs": 23066.666666666915,
+      "runTimeMs": 22133.333333333514,
+      "frameCount": 1425,
+      "fps": 60,
+      "activeStyleId": "felt-patch",
+      "activeStyleName": "Stitched Felt Patch",
+      "activeStyleSource": "cached",
+      "activeLatencyMs": 0,
+      "placeholder": false,
+      "levelId": "mug-run-01",
+      "goalReached": true,
+      "swapCount": 3,
+      "visitedStyleIds": [
+        "ballpoint-doodle",
+        "delft-porcelain",
+        "comic-halftone",
+        "felt-patch"
+      ],
+      "hero": {
+        "x": 7079.031506648126,
+        "y": 352,
+        "vx": 0.00527211086598921,
+        "vy": 0,
+        "grounded": true,
+        "facing": 1,
+        "scaleX": 1.0008449595651285,
+        "scaleY": 0.9992850342141222,
+        "tiltRad": 4.573129290345542e-05
+      },
+      "cameraX": 6299.999963908658,
+      "hitStopMs": 0,
+      "transitionActive": false,
+      "transitionProgress": 1,
+      "levelProgress": 1,
+      "sheetArrival": {
+        "spriteSheet": {
+          "status": "ready",
+          "latencyMs": 0
+        },
+        "backdropStrip": {
+          "status": "ready",
+          "latencyMs": 0
+        },
+        "terrainStrip": {
+          "status": "ready",
+          "latencyMs": 0
+        }
+      },
+      "clockMs": 23066.666666666915,
+      "placeholderMode": false,
+      "availableStyleIds": [
+        "ballpoint-doodle",
+        "delft-porcelain",
+        "comic-halftone",
+        "felt-patch",
+        "desk-platformer"
+      ]
+    },
+    "endCardImages": [
+      {
+        "alt": "End card backdrop",
+        "src": "http://127.0.0.1:5415/assets/ui/end-card.png",
+        "complete": true,
+        "naturalWidth": 1344,
+        "naturalHeight": 756
+      },
+      {
+        "alt": "Ballpoint Doodle",
+        "src": "http://127.0.0.1:5415/assets/references/ballpoint-doodle.png",
+        "complete": true,
+        "naturalWidth": 1024,
+        "naturalHeight": 1024
+      },
+      {
+        "alt": "Delft Porcelain",
+        "src": "http://127.0.0.1:5415/assets/references/delft-porcelain.png",
+        "complete": true,
+        "naturalWidth": 1024,
+        "naturalHeight": 1024
+      },
+      {
+        "alt": "Halftone Comic",
+        "src": "http://127.0.0.1:5415/assets/references/comic-halftone.png",
+        "complete": true,
+        "naturalWidth": 1024,
+        "naturalHeight": 1024
+      },
+      {
+        "alt": "Stitched Felt",
+        "src": "http://127.0.0.1:5415/assets/references/felt-patch.png",
+        "complete": true,
+        "naturalWidth": 1024,
+        "naturalHeight": 1024
+      }
+    ],
+    "overlayCues": [
+      {
+        "start": 0.04,
+        "end": 0.617,
+        "tag": "01 \u00b7 LIVE PLAY",
+        "text": "BALLPOINT DOODLE \u00b7 ALREADY RUNNING",
+        "accent": "#60A5FA"
+      },
+      {
+        "start": 0.667,
+        "end": 3.367,
+        "tag": "DROP #1 \u00b7 MID-JUMP",
+        "text": "DELFT PORCELAIN MUG \u2192 ZERO PAUSE",
+        "accent": "#F8D258"
+      },
+      {
+        "start": 4.067,
+        "end": 6.967,
+        "tag": "2\u20133 NB3 SHEETS",
+        "text": "LAB MATTE KEY + DIE-CUT STICKER BORDER",
+        "accent": "#34D399"
+      },
+      {
+        "start": 8.017,
+        "end": 10.866999999999999,
+        "tag": "DROP #2 \u00b7 MID-AIR",
+        "text": "HALFTONE COMIC \u2192 SYNTH TIMBRE SWAP",
+        "accent": "#FB7185"
+      },
+      {
+        "start": 15.083,
+        "end": 18.033,
+        "tag": "DROP #3 \u00b7 LIVE SWAP",
+        "text": "STITCHED FELT \u2192 PHYSICS + AUDIO RESKIN",
+        "accent": "#F59E0B"
+      },
+      {
+        "start": 22.117,
+        "end": 23.007,
+        "tag": "GOAL HIT-STOP",
+        "text": "3 STYLES \u00b7 1 CONTINUOUS RUN",
+        "accent": "#F8D258"
+      }
+    ]
+  }
+}

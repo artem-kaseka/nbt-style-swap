@@ -1,0 +1,160 @@
+{
+  "id": "felt-patch",
+  "name": "Stitched Felt Patch",
+  "pitch": "An embroidered wool-felt plush hero bounces over wooden buttons and brass sewing pins",
+  "materialTag": "felt",
+  "source": "cached",
+  "latencyMs": 0,
+  "placeholder": false,
+  "manifest": {
+    "heroSilhouette": "Chunky hand-cut mustard-and-teal wool felt mug buddy with thick cream blanket-stitch edging, glossy button eyes, and stitched cheek blush",
+    "poseList": [
+      "idle",
+      "jump"
+    ],
+    "obstacleSet": [
+      "Chunky carved dark-walnut four-hole sewing button roller",
+      "Coiled crimson pincushion thistle with brass pinheads",
+      "Tangled terracotta embroidery-thread spool hazard"
+    ],
+    "platformStyle": "Thick layered sage-and-ochre craft felt slabs bordered by chunky cream whip-stitch embroidery thread",
+    "parallaxLayers": [
+      "Warm oatmeal woven linen cloth backdrop with subtle stitched star constellations",
+      "Layered overlapping cut-felt rolling hills, stitched pine patches, and appliqued cloud puffs",
+      "Chunky quilted denim-and-felt tabletop craft mat strip with running-stitch trim"
+    ],
+    "palette": {
+      "primary": "#d97706",
+      "secondary": "#0f766e",
+      "accent": "#be123c",
+      "ink": "#3f2e26",
+      "surface": "#f5ede0",
+      "stickerBorder": "#f7f1e3"
+    },
+    "antiPaletteMatte": "#0048ff",
+    "stickerBorderPx": 6,
+    "prompts": {
+      "spriteSheet": "Structured 2D game sprite sheet arranged in an exact 4-column by 2-row uniform grid (8 equal cells with generous margin inside every cell, ZERO grid lines, ZERO text labels).\nAnchored strictly to the dropped reference image \"Stitched Felt Patch\" (transfer its exact palette, brushwork, surface texture, and material craft; never copy copyrighted logos).\nSTYLE LOCK: Tactile stop-motion wool felt applique craft diorama with hand-sewn embroidery thread stitching. LINE WEIGHT: 3px chunky embroidered blanket-stitch thread edge in dark espresso (#3f2e26) and warm cream. SHADING: Soft directional studio macro lighting revealing fuzzy wool fiber nap and layered cloth thickness. TEXTURE: Dense fibrous merino craft felt, matte woven linen, and twisted cotton embroidery floss. LIGHTING: Cozy diffused tabletop macro light with soft fabric rim fuzz (no cast shadow onto matte). PALETTE RULES: Strictly warm ochre felt (#d97706), deep craft teal (#0f766e), berry crimson (#be123c), cocoa stitch thread (#3f2e26), and oatmeal linen (#f5ede0).\nBACKGROUND MATTE: 100% flat, uniform, unshaded solid chroma color #0048ff across the entire canvas behind every sprite — absolutely no gradients, no vignette, no floor shadows, no ambient occlusion on the matte color.\nCELL LAYOUT (left-to-right, top-to-bottom):\nRow 1 Col 1: HERO IDLE — Chunky hand-cut mustard-and-teal wool felt mug buddy with thick cream blanket-stitch edging, glossy button eyes, and stitched cheek blush, centered side-view ready stance facing right.\nRow 1 Col 2: HERO JUMP — same hero mid-leap facing right with expressive dynamic upward pose.\nRow 1 Col 3: HAZARD 1 — Chunky carved dark-walnut four-hole sewing button roller, bold readable compact silhouette.\nRow 1 Col 4: HAZARD 2 — Coiled crimson pincushion thistle with brass pinheads, bold readable compact silhouette.\nRow 2 Col 1: HAZARD 3 — Tangled terracotta embroidery-thread spool hazard, bold readable compact silhouette.\nRow 2 Col 2: PLATFORM BLOCK — Thick layered sage-and-ochre craft felt slabs bordered by chunky cream whip-stitch embroidery thread, clean horizontal side-scroller tile segment with flat top landing edge.\nRow 2 Col 3: GOAL TOTEM — Plush golden stitched trophy pennant badge with red embroidered ribbon tails, iconic vertical finish beacon.\nRow 2 Col 4: LEAVE COMPLETELY EMPTY solid #0048ff matte calibration square.\nEvery sprite has a crisp self-contained silhouette so clean die-cut sticker extraction works flawlessly.\nSTRICT AVOID: no glossy plastic or metallic chrome look; no flat vector smoothness without felt fiber texture; no soft drop shadow bleeding into the solid matte color; no text labels.",
+      "backdropStrip": "Ultra-wide seamless panoramic 2D side-scroller parallax backdrop strip (21:9 aspect ratio), designed to tile horizontally from left edge to right edge with zero visible seam.\nAnchored strictly to the dropped reference image \"Stitched Felt Patch\" (transfer its exact palette, brushwork, surface texture, and material craft; never copy copyrighted logos).\nSTYLE LOCK: Tactile stop-motion wool felt applique craft diorama with hand-sewn embroidery thread stitching. LINE WEIGHT: 3px chunky embroidered blanket-stitch thread edge in dark espresso (#3f2e26) and warm cream. SHADING: Soft directional studio macro lighting revealing fuzzy wool fiber nap and layered cloth thickness. TEXTURE: Dense fibrous merino craft felt, matte woven linen, and twisted cotton embroidery floss. LIGHTING: Cozy diffused tabletop macro light with soft fabric rim fuzz (no cast shadow onto matte). PALETTE RULES: Strictly warm ochre felt (#d97706), deep craft teal (#0f766e), berry crimson (#be123c), cocoa stitch thread (#3f2e26), and oatmeal linen (#f5ede0).\nSCENE: Seamless horizontal appliqued wool-felt storybook landscape with stitched hills, button suns, and quilted linen sky.\nDEPTH LAYERS: Warm oatmeal woven linen cloth backdrop with subtle stitched star constellations | Layered overlapping cut-felt rolling hills, stitched pine patches, and appliqued cloud puffs | Chunky quilted denim-and-felt tabletop craft mat strip with running-stitch trim.\nKeep lower foreground uncluttered and moderate contrast so die-cut foreground sprites pop sharply during fast 60fps platforming.\nOpaque rich full-bleed artwork (no chroma matte background, no characters, no UI text).\nSTRICT AVOID: no glossy plastic or metallic chrome look; no flat vector smoothness without felt fiber texture; no soft drop shadow bleeding into the solid matte color; no text labels.",
+      "terrainStrip": "Wide seamless horizontally-tileable 2D platformer ground & foreground terrain strip.\nAnchored strictly to the dropped reference image \"Stitched Felt Patch\" (transfer its exact palette, brushwork, surface texture, and material craft; never copy copyrighted logos).\nSTYLE LOCK: Tactile stop-motion wool felt applique craft diorama with hand-sewn embroidery thread stitching. LINE WEIGHT: 3px chunky embroidered blanket-stitch thread edge in dark espresso (#3f2e26) and warm cream. SHADING: Soft directional studio macro lighting revealing fuzzy wool fiber nap and layered cloth thickness. TEXTURE: Dense fibrous merino craft felt, matte woven linen, and twisted cotton embroidery floss. LIGHTING: Cozy diffused tabletop macro light with soft fabric rim fuzz (no cast shadow onto matte). PALETTE RULES: Strictly warm ochre felt (#d97706), deep craft teal (#0f766e), berry crimson (#be123c), cocoa stitch thread (#3f2e26), and oatmeal linen (#f5ede0).\nTERRAIN: Seamless thick layered green-and-brown stitched craft felt meadow strip. Flat walkable top surface along the upper third with rich tactile edge trim matching Thick layered sage-and-ochre craft felt slabs bordered by chunky cream whip-stitch embroidery thread.\nOpaque full-bleed seamless left-to-right tile strip, zero characters, zero text.\nSTRICT AVOID: no glossy plastic or metallic chrome look; no flat vector smoothness without felt fiber texture; no soft drop shadow bleeding into the solid matte color; no text labels."
+    }
+  },
+  "physics": {
+    "gravity": 1480,
+    "jumpVelocity": -615,
+    "moveSpeed": 295,
+    "airControl": 0.88,
+    "groundAccel": 2150,
+    "groundFriction": 0.74,
+    "maxFallSpeed": 790,
+    "coyoteTimeMs": 135,
+    "jumpBufferMs": 140,
+    "squashJump": [
+      0.8,
+      1.24
+    ],
+    "squashLand": [
+      1.26,
+      0.78
+    ],
+    "maxTiltRad": 0.19
+  },
+  "synth": {
+    "preset": "felt",
+    "materialLabel": "Plush Wool Marimba & Soft Thump",
+    "baseFreqHz": 220,
+    "oscType": "sine",
+    "harmonicRatio": 2,
+    "filterFreqHz": 1150,
+    "filterQ": 1.4,
+    "attackMs": 12,
+    "decayMs": 185,
+    "noiseMix": 0.22,
+    "detuneCents": 4,
+    "scale": [
+      0,
+      2,
+      4,
+      7,
+      9,
+      12
+    ]
+  },
+  "assets": {
+    "referenceImage": {
+      "url": "/assets/references/felt-patch.png",
+      "placeholder": false,
+      "label": "REF CARD: STITCHED FELT PATCH"
+    },
+    "spriteSheet": {
+      "url": "/assets/styles/felt-patch/sheet.png",
+      "keyedUrl": "/assets/styles/felt-patch/sheet-keyed.png",
+      "placeholder": false,
+      "label": "NB3 SPRITE SHEET: STITCHED FELT PATCH",
+      "matteColor": "#0048ff",
+      "applyDieCutBorder": false,
+      "grid": {
+        "cols": 4,
+        "rows": 2
+      },
+      "regions": {
+        "hero_idle": {
+          "x": 0,
+          "y": 0,
+          "w": 0.25,
+          "h": 0.5
+        },
+        "hero_jump": {
+          "x": 0.25,
+          "y": 0,
+          "w": 0.25,
+          "h": 0.5
+        },
+        "hazard_1": {
+          "x": 0.5,
+          "y": 0,
+          "w": 0.25,
+          "h": 0.5
+        },
+        "hazard_2": {
+          "x": 0.75,
+          "y": 0,
+          "w": 0.25,
+          "h": 0.5
+        },
+        "hazard_3": {
+          "x": 0,
+          "y": 0.5,
+          "w": 0.25,
+          "h": 0.5
+        },
+        "platform_tile": {
+          "x": 0.25,
+          "y": 0.5,
+          "w": 0.25,
+          "h": 0.5
+        },
+        "goal_totem": {
+          "x": 0.5,
+          "y": 0.5,
+          "w": 0.25,
+          "h": 0.5
+        }
+      }
+    },
+    "backdropStrip": {
+      "url": "/assets/styles/felt-patch/backdrop.png",
+      "placeholder": false,
+      "label": "NB3 PARALLAX BACKDROP: STITCHED FELT PATCH",
+      "parallaxFactor": 0.25,
+      "seamlessX": true
+    },
+    "terrainStrip": {
+      "url": "/assets/styles/felt-patch/terrain.png",
+      "placeholder": false,
+      "label": "NB3 TERRAIN STRIP: STITCHED FELT PATCH",
+      "parallaxFactor": 0.85,
+      "seamlessX": true
+    }
+  }
+}

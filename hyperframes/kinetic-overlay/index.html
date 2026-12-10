@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=1920, height=1080, initial-scale=1.0" />
+  <title>nbt-style-swap — HyperFrames Kinetic Overlay</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body {
+      width: 1920px;
+      height: 1080px;
+      overflow: hidden;
+      background: transparent;
+      font-family: "Inter", "Space Grotesk", system-ui, -apple-system, sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+    #stage {
+      position: relative;
+      width: 1920px;
+      height: 1080px;
+      pointer-events: none;
+    }
+    .stamp {
+      position: absolute;
+      top: 112px;
+      left: 48px;
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      padding: 9px 18px;
+      border-radius: 11px;
+      background: rgba(14, 17, 26, 0.92);
+      border: 2px solid #F8D258;
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.48);
+      opacity: 0;
+      transform: translateX(-32px) scale(0.94);
+    }
+    .stamp-tag {
+      font-size: 13px;
+      font-weight: 900;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      padding: 4px 10px;
+      border-radius: 6px;
+      background: #F8D258;
+      color: #12151E;
+      white-space: nowrap;
+    }
+    .stamp-text {
+      font-size: 20px;
+      font-weight: 900;
+      letter-spacing: -0.01em;
+      text-transform: uppercase;
+      color: #FBF8F1;
+      white-space: nowrap;
+    }
+  </style>
+</head>
+<body>
+  <div
+    id="stage"
+    data-composition-id="nbt-style-swap-kinetic-overlay"
+    data-width="1920"
+    data-height="1080"
+    data-fps="60"
+    data-duration="24.0"
+  >
+    <div class="stamp" id="stamp">
+      <span class="stamp-tag" id="stampTag">LIVE PLAY</span>
+      <span class="stamp-text" id="stampText">DROP ONE IMAGE. KEEP JUMPING.</span>
+    </div>
+  </div>
+
+  <script>
+    let CUES = [
+      { start: 0.04, end: 0.85, tag: "01 · LIVE PLAY", text: "BALLPOINT DOODLE · ALREADY RUNNING", accent: "#60A5FA" },
+      { start: 0.90, end: 3.60, tag: "DROP #1 · MID-JUMP", text: "DELFT PORCELAIN MUG → ZERO PAUSE", accent: "#F8D258" },
+      { start: 4.30, end: 7.20, tag: "2–3 NB3 SHEETS", text: "LAB MATTE KEY + DIE-CUT STICKER BORDER", accent: "#34D399" },
+      { start: 8.30, end: 11.20, tag: "DROP #2 · MID-AIR", text: "HALFTONE COMIC → SYNTH TIMBRE SWAP", accent: "#FB7185" },
+      { start: 15.60, end: 18.60, tag: "DROP #3 · LIVE SWAP", text: "STITCHED FELT → PHYSICS + AUDIO RESKIN", accent: "#F59E0B" },
+      { start: 21.80, end: 23.90, tag: "GOAL HIT-STOP", text: "3 STYLES · 1 CONTINUOUS RUN", accent: "#F8D258" }
+    ];
+
+    window.__setHyperframesCues = (customCues) => {
+      if (Array.isArray(customCues) && customCues.length > 0) {
+        CUES = customCues;
+      }
+    };
+
+    const clamp = (v, lo, hi) => Math.max(lo, Math.min(hi, v));
+    const easeOutExpo = (x) => (x >= 1 ? 1 : 1 - Math.pow(2, -10 * x));
+
+    const stamp = document.getElementById("stamp");
+    const stampTag = document.getElementById("stampTag");
+    const stampText = document.getElementById("stampText");
+
+    function renderAt(t) {
+      const cue = CUES.find((c) => t >= c.start && t <= c.end);
+      if (!cue) {
+        stamp.style.opacity = "0";
+        return;
+      }
+      stampTag.textContent = cue.tag;
+      stampText.textContent = cue.text;
+      stampTag.style.background = cue.accent;
+      stamp.style.borderColor = cue.accent;
+
+      const enter = easeOutExpo(clamp((t - cue.start) / 0.16, 0, 1));
+      const exit = clamp((cue.end - t) / 0.14, 0, 1);
+      const vis = Math.min(enter, exit);
+      const x = -36 * (1 - enter) + 18 * (1 - exit);
+      const scale = 0.92 + 0.08 * enter;
+      stamp.style.opacity = vis.toFixed(4);
+      stamp.style.transform = `translateX(${x.toFixed(2)}px) scale(${scale.toFixed(4)})`;
+    }
+
+    window.__hyperframesSeek = renderAt;
+    window.__HF_DURATION__ = 24.0;
+    window.__HF_FPS__ = 60;
+    renderAt(0);
+  </script>
+</body>
+</html>
