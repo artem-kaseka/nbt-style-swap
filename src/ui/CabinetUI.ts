@@ -20,17 +20,22 @@ export interface CabinetUIHandlers {
 
 const SHORT_STYLE_NAMES: Record<string, string> = {
   'ballpoint-doodle': 'Ballpoint',
-  'delft-porcelain': 'Delft Mug',
+  'delft-porcelain': 'Delft',
   'comic-halftone': 'Comic',
   'felt-patch': 'Felt',
   'desk-platformer': 'Desk',
 };
 
+const SHORT_LEVEL_NAMES: Record<string, string> = {
+  'mug-run-01': 'Lvl 1',
+  'desk-platformer-01': 'Lvl 2',
+  'skyline-gauntlet-01': 'Lvl 3',
+};
+
 /**
- * Full-screen game UI with a clean, minimal floating style switcher:
- * - 100vw × 100vh edge-to-edge playable canvas (zero panels crowding the game)
- * - Compact floating top-left HUD (collectibles + level picker) and top-right utility buttons
- * - Sleek bottom-center style switcher dock (click or keys 1–5, or drag-drop any image anywhere)
+ * Pure full-screen game UI:
+ * - 100vw × 100vh unobstructed game canvas (zero top bar, zero sidebars, zero toasts)
+ * - One slim floating bottom toggle bar: style pills + level toggle + sound toggle + reset
  */
 export class CabinetUI {
   readonly canvas: HTMLCanvasElement;
@@ -38,108 +43,61 @@ export class CabinetUI {
   private readonly root: HTMLElement;
   private readonly handlers: CabinetUIHandlers;
   private readonly shell: HTMLElement;
-  private readonly fileInput: HTMLInputElement;
   private readonly presetListEl: HTMLElement;
-  private readonly collectiblesPillEl: HTMLElement;
-  private readonly collectiblesCountEl: HTMLElement;
-  private readonly collectiblesComboEl: HTMLElement;
+  private readonly levelBtn: HTMLButtonElement;
   private readonly muteBtn: HTMLButtonElement;
-  private readonly fullscreenBtn: HTMLButtonElement;
-  private readonly levelSelect: HTMLSelectElement;
-  private readonly swapToastEl: HTMLElement;
   private readonly endCardOverlay: HTMLElement;
   private readonly endCardBox: HTMLElement;
   private readonly endTimeEl: HTMLElement;
   private readonly endCollectiblesEl: HTMLElement;
   private readonly endSwapsEl: HTMLElement;
-  private readonly endStylesCountEl: HTMLElement;
-  private readonly endVisitedEl: HTMLElement;
   private readonly nextLevelBtn: HTMLButtonElement;
 
-  private toastTimer: number | null = null;
   private dragDepth = 0;
-  private lastCollectedCount = 0;
+  private currentLevelId: string;
   private nextLevelTargetId: string;
 
   constructor(container: HTMLElement, handlers: CabinetUIHandlers) {
     this.root = container;
     this.handlers = handlers;
 
+    const levels = Object.values(BUILTIN_LEVELS);
+    this.currentLevelId = levels[0]?.id ?? 'mug-run-01';
+    this.nextLevelTargetId = levels[1]?.id ?? this.currentLevelId;
+
     this.root.innerHTML = `
       <div class="fs-shell" data-testid="cabinet-shell">
         <canvas class="game-canvas" data-ref="game-canvas"></canvas>
 
-        <div class="drop-scrim" data-ref="drop-scrim" aria-hidden="true">
-          <div class="drop-scrim-pill">DROP IMAGE TO RESKIN WORLD</div>
-        </div>
+        <div class="drop-scrim" aria-hidden="true"></div>
 
-        <header class="fs-topbar">
-          <div class="fs-hud-left">
-            <div class="collectibles-pill" data-ref="collectibles-pill" data-testid="collectibles-pill" title="Collectibles">
-              <span class="collect-star" aria-hidden="true">★</span>
-              <span data-ref="collectibles-count">0/0</span>
-              <span class="collect-combo" data-ref="collectibles-combo" hidden>×2</span>
-            </div>
-
-            <select class="fs-select" data-ref="level-select" aria-label="Select Level">
-              ${Object.values(BUILTIN_LEVELS)
-                .map((lvl) => `<option value="${lvl.id}">${lvl.name}</option>`)
-                .join('')}
-            </select>
-          </div>
-
-          <div class="fs-hud-right">
-            <button class="fs-icon-btn" type="button" data-ref="upload-btn" title="Drop or upload a custom image">
-              + Image
-            </button>
-            <button class="fs-icon-btn" type="button" data-ref="mute-btn" title="Toggle Web Audio synth">
-              Sound: ON
-            </button>
-            <button class="fs-icon-btn" type="button" data-ref="reset-btn" title="Reset level (R)">
-              Reset
-            </button>
-            <button class="fs-icon-btn" type="button" data-ref="fullscreen-btn" title="Toggle browser fullscreen (F)">
-              ⛶
-            </button>
-          </div>
-        </header>
-
-        <div class="swap-toast" data-ref="swap-toast">STYLE LOCKED</div>
-
-        <nav class="style-dock" aria-label="Style Switcher">
-          <div class="style-dock-pills" data-ref="preset-list"></div>
-          <div class="style-dock-hint">
-            <kbd>A</kbd><kbd>D</kbd> Move · <kbd>SPACE</kbd> Jump · <kbd>1</kbd>–<kbd>5</kbd> Style · Drop any image
-          </div>
+        <nav class="bottom-toggles" aria-label="Style and game toggles">
+          <div class="toggle-group" data-ref="preset-list"></div>
+          <span class="toggle-sep" aria-hidden="true"></span>
+          <button class="util-toggle" type="button" data-ref="level-btn" title="Switch level">Lvl 1</button>
+          <button class="util-toggle" type="button" data-ref="mute-btn" title="Toggle sound" aria-label="Toggle sound">🔊</button>
+          <button class="util-toggle" type="button" data-ref="reset-btn" title="Reset level (R)" aria-label="Reset level">↻</button>
         </nav>
-
-        <input type="file" accept="image/*" hidden data-ref="file-input" />
 
         <div class="end-card-overlay" data-ref="end-card-overlay">
           <div class="end-card-box" data-ref="end-card-box">
-            <div class="end-card-kicker">LEVEL CLEAR</div>
-            <div class="end-card-title">YOUR MUG IS NOW A GAME</div>
+            <div class="end-card-title">LEVEL CLEAR</div>
             <div class="end-card-stats">
-              <div class="stat-tile" style="--tile-idx:0;">
+              <div class="stat-tile">
                 <span class="stat-num" data-ref="end-time">0.0s</span>
-                <span class="stat-lbl">Run Time</span>
+                <span class="stat-lbl">Time</span>
               </div>
-              <div class="stat-tile stat-tile-gold" style="--tile-idx:1;">
-                <span class="stat-num" data-ref="end-collectibles">★ 0 / 0</span>
-                <span class="stat-lbl">Collectibles</span>
+              <div class="stat-tile stat-tile-gold">
+                <span class="stat-num" data-ref="end-collectibles">★ 0/0</span>
+                <span class="stat-lbl">Stars</span>
               </div>
-              <div class="stat-tile" style="--tile-idx:2;">
+              <div class="stat-tile">
                 <span class="stat-num" data-ref="end-swaps">0</span>
-                <span class="stat-lbl">Style Swaps</span>
-              </div>
-              <div class="stat-tile" style="--tile-idx:3;">
-                <span class="stat-num" data-ref="end-styles-count">1</span>
-                <span class="stat-lbl">Worlds</span>
+                <span class="stat-lbl">Swaps</span>
               </div>
             </div>
-            <div class="end-card-visited" data-ref="end-visited"></div>
             <div class="end-card-actions">
-              <button class="end-btn-primary" type="button" data-ref="replay-btn">PLAY AGAIN [R]</button>
+              <button class="end-btn-primary" type="button" data-ref="replay-btn">PLAY AGAIN</button>
               <button class="end-btn-secondary" type="button" data-ref="next-level-btn">NEXT LEVEL</button>
             </div>
           </div>
@@ -149,27 +107,17 @@ export class CabinetUI {
 
     this.shell = this.q('[data-testid="cabinet-shell"]');
     this.canvas = this.q('[data-ref="game-canvas"]') as HTMLCanvasElement;
-    this.fileInput = this.q('[data-ref="file-input"]') as HTMLInputElement;
     this.presetListEl = this.q('[data-ref="preset-list"]');
-    this.collectiblesPillEl = this.q('[data-ref="collectibles-pill"]');
-    this.collectiblesCountEl = this.q('[data-ref="collectibles-count"]');
-    this.collectiblesComboEl = this.q('[data-ref="collectibles-combo"]');
+    this.levelBtn = this.q('[data-ref="level-btn"]') as HTMLButtonElement;
     this.muteBtn = this.q('[data-ref="mute-btn"]') as HTMLButtonElement;
-    this.fullscreenBtn = this.q('[data-ref="fullscreen-btn"]') as HTMLButtonElement;
-    this.levelSelect = this.q('[data-ref="level-select"]') as HTMLSelectElement;
-    this.swapToastEl = this.q('[data-ref="swap-toast"]');
     this.endCardOverlay = this.q('[data-ref="end-card-overlay"]');
     this.endCardBox = this.q('[data-ref="end-card-box"]');
     this.endTimeEl = this.q('[data-ref="end-time"]');
     this.endCollectiblesEl = this.q('[data-ref="end-collectibles"]');
     this.endSwapsEl = this.q('[data-ref="end-swaps"]');
-    this.endStylesCountEl = this.q('[data-ref="end-styles-count"]');
-    this.endVisitedEl = this.q('[data-ref="end-visited"]');
     this.nextLevelBtn = this.q('[data-ref="next-level-btn"]') as HTMLButtonElement;
 
-    const levels = Object.values(BUILTIN_LEVELS);
-    this.nextLevelTargetId = levels[1]?.id ?? levels[0]?.id ?? 'mug-run-01';
-    this.syncLevelSelection(this.levelSelect.value || levels[0]?.id || 'mug-run-01');
+    this.syncLevelSelection(this.currentLevelId);
     this.bindInteractions();
   }
 
@@ -184,67 +132,29 @@ export class CabinetUI {
     this.root.addEventListener('pointerdown', unlock, { passive: true });
     window.addEventListener('keydown', unlock, { passive: true });
 
-    // Audio mute toggle
+    // Cycle level toggle
+    this.levelBtn.addEventListener('click', () => {
+      this.hideEndCard();
+      const target = this.nextLevelTargetId;
+      this.syncLevelSelection(target);
+      this.handlers.onSelectLevel(target);
+      this.levelBtn.blur();
+    });
+
+    // Sound toggle
     this.muteBtn.addEventListener('click', () => {
       const muted = this.handlers.onToggleMute();
-      this.muteBtn.textContent = muted ? 'Sound: OFF' : 'Sound: ON';
+      this.muteBtn.textContent = muted ? '🔇' : '🔊';
       this.muteBtn.classList.toggle('muted', muted);
       this.muteBtn.blur();
     });
 
-    // Reset button
+    // Reset toggle
     const resetBtn = this.q('[data-ref="reset-btn"]') as HTMLButtonElement;
     resetBtn.addEventListener('click', () => {
       this.hideEndCard();
       this.handlers.onResetLevel();
       resetBtn.blur();
-    });
-
-    // Upload image button
-    const uploadBtn = this.q('[data-ref="upload-btn"]') as HTMLButtonElement;
-    uploadBtn.addEventListener('click', () => {
-      this.fileInput.click();
-      uploadBtn.blur();
-    });
-
-    this.fileInput.addEventListener('change', () => {
-      const file = this.fileInput.files?.[0];
-      if (file) {
-        this.pulseDropSlot();
-        this.handlers.onDropImageFile(file, 'A mug-sized hero dodges roasted coffee beans');
-        this.fileInput.value = '';
-      }
-    });
-
-    // Browser Fullscreen toggle (button + F key)
-    const toggleFullscreen = () => {
-      if (!document.fullscreenElement) {
-        void document.documentElement.requestFullscreen?.().catch(() => {});
-      } else {
-        void document.exitFullscreen?.().catch(() => {});
-      }
-    };
-    this.fullscreenBtn.addEventListener('click', () => {
-      toggleFullscreen();
-      this.fullscreenBtn.blur();
-    });
-    document.addEventListener('fullscreenchange', () => {
-      this.fullscreenBtn.textContent = document.fullscreenElement ? '✕' : '⛶';
-    });
-    window.addEventListener('keydown', (e) => {
-      if (e.target instanceof HTMLInputElement || e.target instanceof HTMLTextAreaElement) return;
-      if (e.code === 'KeyF' && !e.ctrlKey && !e.metaKey && !e.altKey) {
-        toggleFullscreen();
-      }
-    });
-
-    // Level selector
-    this.levelSelect.addEventListener('change', () => {
-      this.hideEndCard();
-      const nextId = this.levelSelect.value;
-      this.levelSelect.blur();
-      this.syncLevelSelection(nextId);
-      this.handlers.onSelectLevel(nextId);
     });
 
     // End card actions
@@ -259,7 +169,7 @@ export class CabinetUI {
       this.handlers.onSelectLevel(targetId);
     });
 
-    // Full-screen drag & drop onto the live game canvas
+    // Drag & drop any image anywhere on the full-screen canvas
     this.shell.addEventListener('dragenter', (e) => {
       e.preventDefault();
       this.dragDepth += 1;
@@ -282,7 +192,6 @@ export class CabinetUI {
       e.preventDefault();
       this.dragDepth = 0;
       this.setDragVisual(false);
-      this.pulseDropSlot();
 
       const dt = e.dataTransfer;
       if (!dt) return;
@@ -335,7 +244,6 @@ export class CabinetUI {
       btn.innerHTML = `
         <span class="style-pill-thumb">${thumbHtml}</span>
         <span class="style-pill-name">${escapeHtml(shortName)}</span>
-        <span class="style-pill-key">${idx + 1}</span>
       `;
 
       btn.addEventListener('click', () => {
@@ -377,16 +285,19 @@ export class CabinetUI {
   }
 
   triggerSheetWave(): void {
-    // Minimal full-screen UI has no bottom sheet strip; keep method for bridge compatibility
+    // No-op in minimal full-screen UI
   }
 
   syncLevelSelection(levelId: string): void {
     const levels = Object.values(BUILTIN_LEVELS);
-    if (levels.some((lvl) => lvl.id === levelId)) {
-      this.levelSelect.value = levelId;
-    }
     const idx = levels.findIndex((lvl) => lvl.id === levelId);
-    const nextLevel = levels[(idx >= 0 ? idx + 1 : 0) % Math.max(1, levels.length)];
+    const active = levels[idx >= 0 ? idx : 0];
+    const nextLevel = levels[(idx >= 0 ? idx + 1 : 1) % Math.max(1, levels.length)];
+    if (active) {
+      this.currentLevelId = active.id;
+      this.levelBtn.textContent = SHORT_LEVEL_NAMES[active.id] ?? active.name;
+      this.levelBtn.title = `Level: ${active.name} (click to switch)`;
+    }
     if (nextLevel) {
       this.nextLevelTargetId = nextLevel.id;
       this.nextLevelBtn.textContent = `NEXT: ${nextLevel.name.toUpperCase()}`;
@@ -394,90 +305,41 @@ export class CabinetUI {
   }
 
   updateSheetStrip(_pack: StylePack, _arrival: SheetArrivalState, _litSlot?: SheetSlot): void {
-    // Minimal full-screen UI has no bottom sheet strip; keep method for bridge compatibility
+    // No-op in minimal full-screen UI
   }
 
   updateCollectibles(
-    collected: number,
-    total: number,
-    comboCount = 0,
-    score?: number,
-    pulse = false,
+    _collected: number,
+    _total: number,
+    _comboCount = 0,
+    _score?: number,
+    _pulse = false,
   ): void {
-    const safeCollected = Math.max(0, Math.floor(collected));
-    const safeTotal = Math.max(0, Math.floor(total));
-    const shouldPop = pulse || safeCollected > this.lastCollectedCount;
-    this.lastCollectedCount = safeCollected;
-
-    this.collectiblesCountEl.textContent = `${safeCollected}/${safeTotal}`;
-    this.collectiblesPillEl.classList.toggle('all-collected', safeTotal > 0 && safeCollected >= safeTotal);
-    this.collectiblesPillEl.title =
-      score !== undefined
-        ? `Collectibles: ${safeCollected}/${safeTotal} · Score: ${score}`
-        : `Collectibles: ${safeCollected}/${safeTotal}`;
-
-    if (comboCount >= 2) {
-      this.collectiblesComboEl.textContent = `×${comboCount}`;
-      this.collectiblesComboEl.hidden = false;
-    } else {
-      this.collectiblesComboEl.hidden = true;
-    }
-
-    if (shouldPop) {
-      this.collectiblesPillEl.classList.remove('collect-pop');
-      void this.collectiblesPillEl.offsetWidth;
-      this.collectiblesPillEl.classList.add('collect-pop');
-    }
+    // No-op in minimal full-screen UI
   }
 
-  updateTelemetry(snapshot: GameSnapshot): void {
-    if (snapshot.totalCollectibles !== undefined) {
-      this.updateCollectibles(
-        snapshot.collectedCount ?? 0,
-        snapshot.totalCollectibles,
-        snapshot.comboCount ?? 0,
-        snapshot.score,
-        false,
-      );
-    }
+  updateTelemetry(_snapshot: GameSnapshot): void {
+    // No-op in minimal full-screen UI
   }
 
   pulseDropSlot(): void {
-    this.shell.classList.remove('swap-flash');
-    void this.shell.offsetWidth;
-    this.shell.classList.add('swap-flash');
-    window.setTimeout(() => {
-      this.shell.classList.remove('swap-flash');
-    }, 320);
+    // No-op in minimal full-screen UI
   }
 
-  showSwapToast(message: string, variant: 'default' | 'checkpoint' = 'default'): void {
-    this.swapToastEl.textContent = message;
-    this.swapToastEl.classList.toggle('toast-checkpoint', variant === 'checkpoint');
-    this.swapToastEl.classList.add('visible');
-    if (this.toastTimer !== null) {
-      window.clearTimeout(this.toastTimer);
-    }
-    this.toastTimer = window.setTimeout(() => {
-      this.swapToastEl.classList.remove('visible');
-      this.toastTimer = null;
-    }, 1350);
+  showSwapToast(_message: string, _variant: 'default' | 'checkpoint' = 'default'): void {
+    // No floating toast banners in minimal full-screen UI
   }
 
   showEndCard(
     runTimeMs: number,
     swapCount: number,
-    visitedStyleIds: string[],
+    _visitedStyleIds: string[],
     collectedCount = 0,
     totalCollectibles = 0,
   ): void {
     this.endTimeEl.textContent = `${(runTimeMs / 1000).toFixed(1)}s`;
-    this.endCollectiblesEl.textContent = `★ ${collectedCount} / ${totalCollectibles}`;
+    this.endCollectiblesEl.textContent = `★ ${collectedCount}/${totalCollectibles}`;
     this.endSwapsEl.textContent = String(swapCount);
-    this.endStylesCountEl.textContent = String(visitedStyleIds.length);
-    this.endVisitedEl.innerHTML = visitedStyleIds
-      .map((id) => `<span class="visited-chip">${escapeHtml(SHORT_STYLE_NAMES[id] ?? id)}</span>`)
-      .join('');
     this.endCardOverlay.classList.add('visible');
   }
 
