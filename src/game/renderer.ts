@@ -17,6 +17,8 @@ import type {
 export interface RenderContextOptions {
   dragOverActive: boolean;
   dropFlashAlpha: number;
+  viewportW?: number;
+  viewportH?: number;
 }
 
 interface HeroRigProfile {
@@ -100,8 +102,13 @@ export class GameRenderer {
     transition: TransitionState,
     options: RenderContextOptions,
   ): void {
-    const w = VIEWPORT_WIDTH;
-    const h = VIEWPORT_HEIGHT;
+    const w = options.viewportW ?? VIEWPORT_WIDTH;
+    const h = options.viewportH ?? VIEWPORT_HEIGHT;
+    const maxCamX = Math.max(0, state.level.width - w);
+    const camX =
+      Math.abs(w - VIEWPORT_WIDTH) < 2
+        ? state.cameraX
+        : Math.max(0, Math.min(maxCamX, state.cameraX + (VIEWPORT_WIDTH - w) * 0.32));
 
     // Advance deterministic VFX & ghost trail ONCE per unique simulation timestamp
     this.syncEffectsFromState(state, activePack, transition);
@@ -136,7 +143,7 @@ export class GameRenderer {
       ctx.lineTo(sweepX - skew, h);
       ctx.closePath();
       ctx.clip();
-      this.renderWorldForPack(ctx, state, transition.fromPack, w, h);
+      this.renderWorldForPack(ctx, state, transition.fromPack, w, h, camX);
       ctx.restore();
 
       // 2) Incoming new style
@@ -148,7 +155,7 @@ export class GameRenderer {
       ctx.lineTo(-260, h);
       ctx.closePath();
       ctx.clip();
-      this.renderWorldForPack(ctx, state, activePack, w, h);
+      this.renderWorldForPack(ctx, state, activePack, w, h, camX);
       ctx.restore();
 
       // 3) Dual-layer kinetic energy wipe line + hero-centered shockwave rings
@@ -194,11 +201,11 @@ export class GameRenderer {
       }
       ctx.restore();
     } else {
-      this.renderWorldForPack(ctx, state, activePack, w, h);
+      this.renderWorldForPack(ctx, state, activePack, w, h, camX);
     }
 
     // World-space micro-particles & expanding rings rendered cleanly atop world geometry
-    this.particles.render(ctx, state.cameraX, w, h);
+    this.particles.render(ctx, camX, w, h);
 
     // Subtle style-drop flash pulse
     if (options.dropFlashAlpha > 0.01) {
@@ -464,16 +471,16 @@ export class GameRenderer {
     pack: StylePack,
     viewportW: number,
     viewportH: number,
+    camX: number,
   ): void {
     // 1. Base surface + Parallax Backdrop Strip (100% genuine NB3 strip)
-    this.renderBackdropStrip(ctx, pack.assets.backdropStrip, pack, state.cameraX, viewportW, viewportH);
+    this.renderBackdropStrip(ctx, pack.assets.backdropStrip, pack, camX, viewportW, viewportH);
 
     // 2. Optional Mid/Foreground Terrain Strip (100% genuine NB3 strip)
     if (pack.assets.terrainStrip) {
-      this.renderTerrainStrip(ctx, pack.assets.terrainStrip, pack, state.cameraX, viewportW, viewportH);
+      this.renderTerrainStrip(ctx, pack.assets.terrainStrip, pack, camX, viewportW, viewportH);
     }
 
-    const camX = state.cameraX;
     const sheetImg = this.assets.getSpriteSheetImage(
       pack.assets.spriteSheet,
       pack.manifest.palette.stickerBorder,

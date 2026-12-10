@@ -70,6 +70,9 @@ export class GameEngine {
   private activeLatencyMs = 0;
   private speedupLabel: string | null = null;
   private disposed = false;
+  private renderViewportW = VIEWPORT_WIDTH;
+  private renderViewportH = VIEWPORT_HEIGHT;
+  private renderScale = 1;
 
   constructor(canvas: HTMLCanvasElement, initialPack?: StylePack, initialLevel?: LevelDefinition) {
     this.canvas = canvas;
@@ -108,7 +111,35 @@ export class GameEngine {
     };
 
     this.attachKeyboardListeners();
+    this.syncCanvasViewport();
+    if (typeof window !== 'undefined') {
+      window.addEventListener('resize', this.handleResize, { passive: true });
+    }
     this.renderFrame();
+  }
+
+  private readonly handleResize = (): void => {
+    this.syncCanvasViewport();
+    this.renderFrame();
+  };
+
+  private syncCanvasViewport(): void {
+    const cssW = this.canvas.clientWidth || (typeof window !== 'undefined' ? window.innerWidth : VIEWPORT_WIDTH);
+    const cssH = this.canvas.clientHeight || (typeof window !== 'undefined' ? window.innerHeight : VIEWPORT_HEIGHT);
+    if (cssW <= 0 || cssH <= 0) return;
+
+    const dpr = typeof window !== 'undefined' ? Math.min(window.devicePixelRatio || 1, 2) : 1;
+    const pixelW = Math.max(320, Math.round(cssW * dpr));
+    const pixelH = Math.max(240, Math.round(cssH * dpr));
+
+    if (this.canvas.width !== pixelW || this.canvas.height !== pixelH) {
+      this.canvas.width = pixelW;
+      this.canvas.height = pixelH;
+    }
+
+    this.renderViewportH = VIEWPORT_HEIGHT;
+    this.renderScale = pixelH / VIEWPORT_HEIGHT;
+    this.renderViewportW = Math.max(640, pixelW / this.renderScale);
   }
 
   onEvent(listener: GameEventListener): () => void {
@@ -238,10 +269,15 @@ export class GameEngine {
   }
 
   private renderFrame(): void {
+    this.syncCanvasViewport();
+    this.ctx.setTransform(this.renderScale, 0, 0, this.renderScale, 0, 0);
     this.renderer.render(this.ctx, this.state, this.activePack, this.transition, {
       dragOverActive: this.dragOverActive,
       dropFlashAlpha: this.dropFlashAlpha,
+      viewportW: this.renderViewportW,
+      viewportH: this.renderViewportH,
     });
+    this.ctx.setTransform(1, 0, 0, 1, 0, 0);
   }
 
   setDragOverActive(active: boolean): void {

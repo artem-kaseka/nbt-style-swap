@@ -126,7 +126,7 @@ function bootstrap(): void {
   const ui = new CabinetUI(root, {
     onSelectPreset: (styleId) => {
       synth.unlock();
-      triggerPresetSwap(styleId, { staged: true, stageIntervalMs: 125 });
+      triggerPresetSwap(styleId, { staged: false });
     },
     onDropImageFile: (file, pitch) => {
       handleDroppedFile(file, pitch);
@@ -272,7 +272,7 @@ function bootstrap(): void {
         synth.unlock();
         ui.pulseDropSlot();
         ui.flashPresetCard(target.id);
-        triggerPresetSwap(target.id, { staged: true, stageIntervalMs: 120 });
+        triggerPresetSwap(target.id, { staged: false });
       }
     }
   });
