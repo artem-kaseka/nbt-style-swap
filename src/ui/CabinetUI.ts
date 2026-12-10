@@ -27,15 +27,39 @@ const SHORT_STYLE_NAMES: Record<string, string> = {
 };
 
 const SHORT_LEVEL_NAMES: Record<string, string> = {
-  'mug-run-01': 'Lvl 1',
-  'desk-platformer-01': 'Lvl 2',
-  'skyline-gauntlet-01': 'Lvl 3',
+  'mug-run-01': 'Tabletop Sprint',
+  'desk-platformer-01': 'Desk Platformer',
+  'skyline-gauntlet-01': 'Skyline Gauntlet',
 };
 
+const ICON_SOUND_ON = `
+  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+    <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+    <path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path>
+    <path d="M19.07 4.93a10 10 0 0 1 0 14.14"></path>
+  </svg>
+`;
+
+const ICON_SOUND_OFF = `
+  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+    <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+    <line x1="22" y1="9" x2="16" y2="15"></line>
+    <line x1="16" y1="9" x2="22" y2="15"></line>
+  </svg>
+`;
+
+const ICON_RESET = `
+  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+    <path d="M3 12a9 9 0 1 0 3-6.7L3 8"></path>
+    <path d="M3 3v5h5"></path>
+  </svg>
+`;
+
 /**
- * Pure full-screen game UI:
- * - 100vw × 100vh unobstructed game canvas (zero top bar, zero sidebars, zero toasts)
- * - One slim floating bottom toggle bar: style pills + level toggle + sound toggle + reset
+ * Full-screen tactile game UI:
+ * - Unobstructed 100vw × 100vh live canvas
+ * - Crisp archival-paper bottom swatch tray with physical press depth (zero dark glass/neon)
+ * - Custom vector icons, connected level selector, and editorial print victory card
  */
 export class CabinetUI {
   readonly canvas: HTMLCanvasElement;
@@ -44,10 +68,10 @@ export class CabinetUI {
   private readonly handlers: CabinetUIHandlers;
   private readonly shell: HTMLElement;
   private readonly presetListEl: HTMLElement;
-  private readonly levelBtn: HTMLButtonElement;
+  private readonly levelGroupEl: HTMLElement;
   private readonly muteBtn: HTMLButtonElement;
   private readonly endCardOverlay: HTMLElement;
-  private readonly endCardBox: HTMLElement;
+  private readonly endCardHeroEl: HTMLElement;
   private readonly endTimeEl: HTMLElement;
   private readonly endCollectiblesEl: HTMLElement;
   private readonly endSwapsEl: HTMLElement;
@@ -65,40 +89,63 @@ export class CabinetUI {
     this.currentLevelId = levels[0]?.id ?? 'mug-run-01';
     this.nextLevelTargetId = levels[1]?.id ?? this.currentLevelId;
 
+    const levelTabsHtml = levels
+      .map((lvl, idx) => {
+        const cleanName = SHORT_LEVEL_NAMES[lvl.id] ?? lvl.name;
+        return `<button class="lvl-tab${idx === 0 ? ' active' : ''}" type="button" data-level-id="${lvl.id}" title="${escapeHtml(cleanName)}" aria-label="${escapeHtml(cleanName)}">${idx + 1}</button>`;
+      })
+      .join('');
+
     this.root.innerHTML = `
       <div class="fs-shell" data-testid="cabinet-shell">
         <canvas class="game-canvas" data-ref="game-canvas"></canvas>
 
         <div class="drop-scrim" aria-hidden="true"></div>
 
-        <nav class="bottom-toggles" aria-label="Style and game toggles">
-          <div class="toggle-group" data-ref="preset-list"></div>
-          <span class="toggle-sep" aria-hidden="true"></span>
-          <button class="util-toggle" type="button" data-ref="level-btn" title="Switch level">Lvl 1</button>
-          <button class="util-toggle" type="button" data-ref="mute-btn" title="Toggle sound" aria-label="Toggle sound">🔊</button>
-          <button class="util-toggle" type="button" data-ref="reset-btn" title="Reset level (R)" aria-label="Reset level">↻</button>
+        <nav class="swatch-tray" aria-label="Style and stage controls">
+          <div class="swatch-group" data-ref="preset-list"></div>
+
+          <span class="tray-rule" aria-hidden="true"></span>
+
+          <div class="lvl-segmented" data-ref="level-group" role="group" aria-label="Stage">
+            ${levelTabsHtml}
+          </div>
+
+          <span class="tray-rule" aria-hidden="true"></span>
+
+          <div class="util-group">
+            <button class="util-btn" type="button" data-ref="mute-btn" title="Sound" aria-label="Toggle sound" aria-pressed="false">
+              ${ICON_SOUND_ON}
+            </button>
+            <button class="util-btn" type="button" data-ref="reset-btn" title="Restart stage (R)" aria-label="Restart stage">
+              ${ICON_RESET}
+            </button>
+          </div>
         </nav>
 
         <div class="end-card-overlay" data-ref="end-card-overlay">
           <div class="end-card-box" data-ref="end-card-box">
-            <div class="end-card-title">LEVEL CLEAR</div>
-            <div class="end-card-stats">
-              <div class="stat-tile">
-                <span class="stat-num" data-ref="end-time">0.0s</span>
-                <span class="stat-lbl">Time</span>
+            <div class="end-card-hero" data-ref="end-card-hero"></div>
+            <div class="end-card-body">
+              <h2 class="end-card-title">Stage clear</h2>
+              <dl class="end-card-stats">
+                <div class="stat-col">
+                  <dt>Time</dt>
+                  <dd data-ref="end-time">0.0s</dd>
+                </div>
+                <div class="stat-col">
+                  <dt>Stars</dt>
+                  <dd data-ref="end-collectibles">0 / 0</dd>
+                </div>
+                <div class="stat-col">
+                  <dt>Swaps</dt>
+                  <dd data-ref="end-swaps">0</dd>
+                </div>
+              </dl>
+              <div class="end-card-actions">
+                <button class="end-btn-primary" type="button" data-ref="replay-btn">Play again</button>
+                <button class="end-btn-link" type="button" data-ref="next-level-btn">Next stage</button>
               </div>
-              <div class="stat-tile stat-tile-gold">
-                <span class="stat-num" data-ref="end-collectibles">★ 0/0</span>
-                <span class="stat-lbl">Stars</span>
-              </div>
-              <div class="stat-tile">
-                <span class="stat-num" data-ref="end-swaps">0</span>
-                <span class="stat-lbl">Swaps</span>
-              </div>
-            </div>
-            <div class="end-card-actions">
-              <button class="end-btn-primary" type="button" data-ref="replay-btn">PLAY AGAIN</button>
-              <button class="end-btn-secondary" type="button" data-ref="next-level-btn">NEXT LEVEL</button>
             </div>
           </div>
         </div>
@@ -108,10 +155,10 @@ export class CabinetUI {
     this.shell = this.q('[data-testid="cabinet-shell"]');
     this.canvas = this.q('[data-ref="game-canvas"]') as HTMLCanvasElement;
     this.presetListEl = this.q('[data-ref="preset-list"]');
-    this.levelBtn = this.q('[data-ref="level-btn"]') as HTMLButtonElement;
+    this.levelGroupEl = this.q('[data-ref="level-group"]');
     this.muteBtn = this.q('[data-ref="mute-btn"]') as HTMLButtonElement;
     this.endCardOverlay = this.q('[data-ref="end-card-overlay"]');
-    this.endCardBox = this.q('[data-ref="end-card-box"]');
+    this.endCardHeroEl = this.q('[data-ref="end-card-hero"]');
     this.endTimeEl = this.q('[data-ref="end-time"]');
     this.endCollectiblesEl = this.q('[data-ref="end-collectibles"]');
     this.endSwapsEl = this.q('[data-ref="end-swaps"]');
@@ -132,20 +179,24 @@ export class CabinetUI {
     this.root.addEventListener('pointerdown', unlock, { passive: true });
     window.addEventListener('keydown', unlock, { passive: true });
 
-    // Cycle level toggle
-    this.levelBtn.addEventListener('click', () => {
-      this.hideEndCard();
-      const target = this.nextLevelTargetId;
-      this.syncLevelSelection(target);
-      this.handlers.onSelectLevel(target);
-      this.levelBtn.blur();
+    // Segmented stage switcher
+    this.levelGroupEl.querySelectorAll<HTMLButtonElement>('.lvl-tab').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const target = btn.dataset.levelId;
+        if (!target) return;
+        this.hideEndCard();
+        this.syncLevelSelection(target);
+        this.handlers.onSelectLevel(target);
+        btn.blur();
+      });
     });
 
     // Sound toggle
     this.muteBtn.addEventListener('click', () => {
       const muted = this.handlers.onToggleMute();
-      this.muteBtn.textContent = muted ? '🔇' : '🔊';
-      this.muteBtn.classList.toggle('muted', muted);
+      this.muteBtn.innerHTML = muted ? ICON_SOUND_OFF : ICON_SOUND_ON;
+      this.muteBtn.classList.toggle('is-muted', muted);
+      this.muteBtn.setAttribute('aria-pressed', String(muted));
       this.muteBtn.blur();
     });
 
@@ -157,7 +208,7 @@ export class CabinetUI {
       resetBtn.blur();
     });
 
-    // End card actions
+    // Victory actions
     this.q('[data-ref="replay-btn"]').addEventListener('click', () => {
       this.hideEndCard();
       this.handlers.onResetLevel();
@@ -216,9 +267,11 @@ export class CabinetUI {
 
   applyUiAssets(uiAssets: UiAssetsManifest): void {
     if (!uiAssets.endCardBackdrop.placeholder && uiAssets.endCardBackdrop.url) {
-      this.endCardBox.style.backgroundImage = `linear-gradient(180deg, rgba(11,14,22,0.52), rgba(11,14,22,0.88)), url(${uiAssets.endCardBackdrop.url})`;
+      this.endCardHeroEl.style.backgroundImage = `url(${uiAssets.endCardBackdrop.url})`;
+      this.endCardHeroEl.hidden = false;
     } else {
-      this.endCardBox.style.backgroundImage = '';
+      this.endCardHeroEl.style.backgroundImage = '';
+      this.endCardHeroEl.hidden = true;
     }
   }
 
@@ -230,14 +283,14 @@ export class CabinetUI {
       btn.className = `style-pill${pack.id === activeStyleId ? ' active' : ''}`;
       btn.dataset.styleId = pack.id;
       btn.draggable = true;
-      btn.style.setProperty('--pill-accent', pack.manifest.palette.accent);
-      btn.style.setProperty('--pill-primary', pack.manifest.palette.primary);
+      btn.style.setProperty('--swatch-accent', pack.manifest.palette.primary);
       btn.title = `${pack.name} (${idx + 1})`;
+      btn.setAttribute('aria-pressed', String(pack.id === activeStyleId));
 
       const ref = pack.assets.referenceImage;
       const thumbHtml =
         ref && !ref.placeholder && ref.url
-          ? `<img src="${ref.url}" alt="${escapeHtml(pack.name)}" />`
+          ? `<img src="${ref.url}" alt="" />`
           : `<span class="style-pill-swatch" style="background:${pack.manifest.palette.primary}"></span>`;
 
       const shortName = SHORT_STYLE_NAMES[pack.id] ?? pack.name;
@@ -270,7 +323,9 @@ export class CabinetUI {
     rootStyle.setProperty('--accent-secondary', pack.manifest.palette.secondary);
 
     this.presetListEl.querySelectorAll<HTMLElement>('.style-pill').forEach((card) => {
-      card.classList.toggle('active', card.dataset.styleId === pack.id);
+      const isActive = card.dataset.styleId === pack.id;
+      card.classList.toggle('active', isActive);
+      card.setAttribute('aria-pressed', String(isActive));
     });
   }
 
@@ -285,7 +340,7 @@ export class CabinetUI {
   }
 
   triggerSheetWave(): void {
-    // No-op in minimal full-screen UI
+    // Minimal full-screen UI
   }
 
   syncLevelSelection(levelId: string): void {
@@ -295,17 +350,21 @@ export class CabinetUI {
     const nextLevel = levels[(idx >= 0 ? idx + 1 : 1) % Math.max(1, levels.length)];
     if (active) {
       this.currentLevelId = active.id;
-      this.levelBtn.textContent = SHORT_LEVEL_NAMES[active.id] ?? active.name;
-      this.levelBtn.title = `Level: ${active.name} (click to switch)`;
+      this.levelGroupEl.querySelectorAll<HTMLButtonElement>('.lvl-tab').forEach((btn) => {
+        const isOn = btn.dataset.levelId === active.id;
+        btn.classList.toggle('active', isOn);
+        btn.setAttribute('aria-pressed', String(isOn));
+      });
     }
     if (nextLevel) {
       this.nextLevelTargetId = nextLevel.id;
-      this.nextLevelBtn.textContent = `NEXT: ${nextLevel.name.toUpperCase()}`;
+      const cleanNext = SHORT_LEVEL_NAMES[nextLevel.id] ?? nextLevel.name;
+      this.nextLevelBtn.textContent = `Next: ${cleanNext}`;
     }
   }
 
   updateSheetStrip(_pack: StylePack, _arrival: SheetArrivalState, _litSlot?: SheetSlot): void {
-    // No-op in minimal full-screen UI
+    // Minimal full-screen UI
   }
 
   updateCollectibles(
@@ -315,19 +374,19 @@ export class CabinetUI {
     _score?: number,
     _pulse = false,
   ): void {
-    // No-op in minimal full-screen UI
+    // Minimal full-screen UI
   }
 
   updateTelemetry(_snapshot: GameSnapshot): void {
-    // No-op in minimal full-screen UI
+    // Minimal full-screen UI
   }
 
   pulseDropSlot(): void {
-    // No-op in minimal full-screen UI
+    // Minimal full-screen UI
   }
 
   showSwapToast(_message: string, _variant: 'default' | 'checkpoint' = 'default'): void {
-    // No floating toast banners in minimal full-screen UI
+    // Minimal full-screen UI
   }
 
   showEndCard(
@@ -338,7 +397,7 @@ export class CabinetUI {
     totalCollectibles = 0,
   ): void {
     this.endTimeEl.textContent = `${(runTimeMs / 1000).toFixed(1)}s`;
-    this.endCollectiblesEl.textContent = `★ ${collectedCount}/${totalCollectibles}`;
+    this.endCollectiblesEl.textContent = `${collectedCount} / ${totalCollectibles}`;
     this.endSwapsEl.textContent = String(swapCount);
     this.endCardOverlay.classList.add('visible');
   }

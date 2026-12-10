@@ -4,6 +4,9 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=1920, height=1080, initial-scale=1.0" />
   <title>nbt-style-swap — HyperFrames Kinetic Overlay</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&display=swap" rel="stylesheet" />
   <style>
     * { box-sizing: border-box; margin: 0; padding: 0; }
     html, body {
@@ -11,7 +14,7 @@
       height: 1080px;
       overflow: hidden;
       background: transparent;
-      font-family: "Inter", "Space Grotesk", system-ui, -apple-system, sans-serif;
+      font-family: "Bricolage Grotesque", -apple-system, BlinkMacSystemFont, sans-serif;
       -webkit-font-smoothing: antialiased;
     }
     #stage {
@@ -27,31 +30,29 @@
       display: inline-flex;
       align-items: center;
       gap: 12px;
-      padding: 9px 18px;
-      border-radius: 11px;
-      background: rgba(14, 17, 26, 0.92);
-      border: 2px solid #F8D258;
-      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.48);
+      padding: 8px 16px 8px 10px;
+      border-radius: 12px;
+      background: #FAF6EE;
+      border: 2.5px solid #18181B;
+      box-shadow: 0 5px 0 #18181B;
       opacity: 0;
       transform: translateX(-32px) scale(0.94);
     }
     .stamp-tag {
-      font-size: 13px;
-      font-weight: 900;
-      letter-spacing: 0.14em;
-      text-transform: uppercase;
+      font-size: 14px;
+      font-weight: 800;
+      letter-spacing: -0.01em;
       padding: 4px 10px;
-      border-radius: 6px;
-      background: #F8D258;
-      color: #12151E;
+      border-radius: 7px;
+      background: #18181B;
+      color: #FAF6EE;
       white-space: nowrap;
     }
     .stamp-text {
       font-size: 20px;
-      font-weight: 900;
-      letter-spacing: -0.01em;
-      text-transform: uppercase;
-      color: #FBF8F1;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      color: #18181B;
       white-space: nowrap;
     }
   </style>
