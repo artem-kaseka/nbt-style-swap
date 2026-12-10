@@ -141,6 +141,9 @@ function bootstrap(): void {
       synth.unlock();
       const lvl = BUILTIN_LEVELS[levelId] ?? DEFAULT_LEVEL;
       engine.loadLevel(lvl);
+      synth.trigger('manifest_ready', engine.getActivePack().synth);
+      ui.syncLevelSelection(lvl.id);
+      ui.updateTelemetry(engine.getSnapshot());
       ui.showSwapToast(`LEVEL: ${lvl.name.toUpperCase()}`);
     },
     onToggleMute: () => {
@@ -169,9 +172,12 @@ function bootstrap(): void {
   synth.setVirtualClockProvider(() => engine.getSnapshot().elapsedMs / 1000);
 
   // Initial UI render
+  const bootSnap = engine.getSnapshot();
   ui.applyUiAssets(catalog.getUiAssets());
   ui.renderPresetDeck(catalog.getStyles(), engine.getActivePack().id);
-  ui.updateActiveStyle(engine.getActivePack(), engine.getSnapshot().sheetArrival);
+  ui.updateActiveStyle(engine.getActivePack(), bootSnap.sheetArrival);
+  ui.syncLevelSelection(bootSnap.levelId);
+  ui.updateTelemetry(bootSnap);
 
   // Wire game events -> Web Audio synth + Cabinet UI
   engine.onEvent((event) => {
@@ -179,6 +185,21 @@ function bootstrap(): void {
     synth.handleGameEvent(event, activePack.synth);
 
     switch (event.type) {
+      case 'collect':
+        ui.updateCollectibles(
+          event.collectedCount,
+          event.totalCollectibles,
+          event.comboCount,
+          event.score,
+          true,
+        );
+        break;
+      case 'checkpoint':
+        ui.showSwapToast(
+          event.label ? `CHECKPOINT · ${event.label.toUpperCase()}` : 'CHECKPOINT LOCKED!',
+          'checkpoint',
+        );
+        break;
       case 'drop_received':
         ui.pulseDropSlot();
         ui.showSwapToast(`DROPPED: ${event.label.toUpperCase()}`);
@@ -192,6 +213,8 @@ function bootstrap(): void {
         break;
       case 'style_swapped':
         ui.updateActiveStyle(event.pack, engine.getSnapshot().sheetArrival, engine.getSpeedupLabel());
+        ui.flashPresetCard(event.pack.id);
+        ui.triggerSheetWave();
         ui.showSwapToast(
           event.midJump
             ? `MID-JUMP SWAP → ${event.pack.name.toUpperCase()}`
@@ -200,12 +223,28 @@ function bootstrap(): void {
         break;
       case 'goal_reached': {
         const snap = engine.getSnapshot();
-        ui.showEndCard(event.runTimeMs, event.swapCount, snap.visitedStyleIds);
+        ui.showEndCard(
+          event.runTimeMs,
+          event.swapCount,
+          snap.visitedStyleIds,
+          event.collectedCount ?? snap.collectedCount ?? 0,
+          event.totalCollectibles ?? snap.totalCollectibles ?? 0,
+        );
         break;
       }
-      case 'level_reset':
+      case 'level_reset': {
+        const snap = engine.getSnapshot();
         ui.hideEndCard();
+        ui.syncLevelSelection(event.levelId);
+        ui.updateCollectibles(
+          snap.collectedCount ?? 0,
+          snap.totalCollectibles ?? 0,
+          snap.comboCount ?? 0,
+          snap.score,
+          false,
+        );
         break;
+      }
       default:
         break;
     }
@@ -232,6 +271,7 @@ function bootstrap(): void {
       if (target) {
         synth.unlock();
         ui.pulseDropSlot();
+        ui.flashPresetCard(target.id);
         triggerPresetSwap(target.id, { staged: true, stageIntervalMs: 120 });
       }
     }
@@ -273,7 +313,14 @@ function bootstrap(): void {
     },
     loadLevel: (levelOrJson) => {
       ui.hideEndCard();
-      engine.loadLevel(levelOrJson);
+      const target =
+        typeof levelOrJson === 'string' && BUILTIN_LEVELS[levelOrJson]
+          ? BUILTIN_LEVELS[levelOrJson]
+          : levelOrJson;
+      engine.loadLevel(target);
+      const snap = engine.getSnapshot();
+      ui.syncLevelSelection(snap.levelId);
+      ui.updateTelemetry(snap);
     },
     swapStyle: (styleIdOrPack, options) => {
       if (typeof styleIdOrPack === 'string') {

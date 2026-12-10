@@ -151,7 +151,7 @@ export class AssetStore {
       const probe = document.createElement('canvas');
       probe.width = cellW;
       probe.height = cellH;
-      const pctx = probe.getContext('2d');
+      const pctx = probe.getContext('2d', { willReadFrequently: true });
       if (!pctx) return fallback;
       pctx.drawImage(img, cellX, cellY, cellW, cellH, 0, 0, cellW, cellH);
       const { data } = pctx.getImageData(0, 0, cellW, cellH);

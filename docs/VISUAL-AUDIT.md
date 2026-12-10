@@ -1,6 +1,6 @@
 # Visual Audit — nbt-style-swap ("Your Mug Is Now a Game")
 
-- **Generated**: 2026-12-10T10:02:21.709Z
+- **Generated**: 2026-12-10T12:13:10.101Z
 - **Source Manifest**: `art/asset-manifest.json`
 - **NB3 HOLD Status**: `CLEARED`
 - **NB3 Visual Assets**: 23 total (23 final NB3, 0 placeholder)

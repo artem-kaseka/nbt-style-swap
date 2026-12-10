@@ -223,6 +223,13 @@ export class GameEngine {
     }
 
     for (const evt of events) {
+      if (evt.type === 'bounce') {
+        this.state.cameraShakeMs = Math.max(this.state.cameraShakeMs, 105);
+        this.state.cameraShakeMag = Math.max(this.state.cameraShakeMag, 3.8);
+      } else if (evt.type === 'goal_reached') {
+        this.state.cameraShakeMs = Math.max(this.state.cameraShakeMs, 260);
+        this.state.cameraShakeMag = Math.max(this.state.cameraShakeMag, 7.2);
+      }
       this.emit(evt);
     }
 
@@ -591,6 +598,11 @@ export class GameEngine {
       goalReached: this.state.goalReached,
       swapCount: this.state.swapCount,
       visitedStyleIds: [...this.state.visitedStyleIds],
+      score: this.state.score,
+      collectedCount: this.state.collectedCount,
+      totalCollectibles: this.state.totalCollectibles,
+      comboCount: this.state.comboCount,
+      activeCheckpointId: this.state.activeCheckpointId,
       hero: {
         x: hero.x,
         y: hero.y,
@@ -601,6 +613,10 @@ export class GameEngine {
         scaleX: hero.scaleX,
         scaleY: hero.scaleY,
         tiltRad: hero.tiltRad,
+        runPhase: hero.runPhase,
+        skidActive: hero.skidActive,
+        landingImpact: hero.landingImpact,
+        bounceSpinRad: hero.bounceSpinRad,
       },
       cameraX: this.state.cameraX,
       hitStopMs: this.state.hitStopMs,

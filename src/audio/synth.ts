@@ -5,6 +5,9 @@ export type SoundKind =
   | 'jump'
   | 'land'
   | 'step'
+  | 'bounce'
+  | 'collect'
+  | 'checkpoint'
   | 'hazard_hit'
   | 'goal_reached'
   | 'drop_received'
@@ -20,6 +23,7 @@ export interface AudioEventRecord {
   profile: StyleSynthProfile;
   intensity?: number;
   slotIndex?: number;
+  comboCount?: number;
 }
 
 /**
@@ -114,6 +118,20 @@ export class StyleSynthEngine {
         this.stepCounter += 1;
         this.trigger('step', event.style.synth, { slotIndex: this.stepCounter % 4 });
         break;
+      case 'bounce':
+        this.trigger('bounce', event.style.synth, {
+          intensity: Math.min(1.25, Math.max(0.85, Math.abs(event.velocity) / 760)),
+        });
+        break;
+      case 'collect':
+        this.trigger('collect', event.style.synth, {
+          intensity: Math.min(1.2, 0.95 + Math.min(event.comboCount, 6) * 0.04),
+          comboCount: event.comboCount,
+        });
+        break;
+      case 'checkpoint':
+        this.trigger('checkpoint', event.style.synth);
+        break;
       case 'hazard_hit':
         this.trigger('hazard_hit', event.style.synth);
         break;
@@ -141,7 +159,7 @@ export class StyleSynthEngine {
   trigger(
     kind: SoundKind,
     profile: StyleSynthProfile,
-    opts?: { intensity?: number; slotIndex?: number },
+    opts?: { intensity?: number; slotIndex?: number; comboCount?: number },
   ): void {
     const timeSec = this.virtualClockSec ? this.virtualClockSec() : performance.now() / 1000;
     this.eventLog.push({
@@ -150,6 +168,7 @@ export class StyleSynthEngine {
       profile: { ...profile, scale: [...profile.scale] },
       intensity: opts?.intensity,
       slotIndex: opts?.slotIndex,
+      comboCount: opts?.comboCount,
     });
 
     if (this.muted || !this.ctx || !this.masterGain || !this.noiseBuffer) {
@@ -168,6 +187,7 @@ export class StyleSynthEngine {
       profile,
       opts?.intensity ?? 1,
       opts?.slotIndex ?? 0,
+      opts?.comboCount ?? 1,
     );
   }
 
@@ -209,6 +229,7 @@ export class StyleSynthEngine {
         evt.profile,
         evt.intensity ?? 1,
         evt.slotIndex ?? 0,
+        evt.comboCount ?? 1,
       );
     }
 
@@ -251,6 +272,7 @@ function scheduleSound(
   profile: StyleSynthProfile,
   intensity: number,
   slotIndex: number,
+  comboCount = 1,
 ): void {
   switch (kind) {
     case 'jump':
@@ -261,6 +283,15 @@ function scheduleSound(
       break;
     case 'step':
       playStep(ctx, dest, noiseBuffer, t0, profile, slotIndex);
+      break;
+    case 'bounce':
+      playBounce(ctx, dest, noiseBuffer, t0, profile, intensity);
+      break;
+    case 'collect':
+      playCollect(ctx, dest, noiseBuffer, t0, profile, intensity, comboCount);
+      break;
+    case 'checkpoint':
+      playCheckpoint(ctx, dest, noiseBuffer, t0, profile);
       break;
     case 'hazard_hit':
       playHazardHit(ctx, dest, noiseBuffer, t0, profile);
@@ -478,6 +509,203 @@ function playStep(
     q: 2.5,
     durationSec: 0.028,
     gain: 0.045 * Math.max(0.3, p.noiseMix),
+  });
+}
+
+function playBounce(
+  ctx: BaseAudioContext,
+  dest: AudioNode,
+  noiseBuffer: AudioBuffer,
+  t0: number,
+  p: StyleSynthProfile,
+  intensity: number,
+): void {
+  // Punchy pitch-swept elastic spring boing tuned to active style's baseFreqHz & material timbre
+  const osc = ctx.createOscillator();
+  const lfo = ctx.createOscillator();
+  const lfoGain = ctx.createGain();
+  const filter = ctx.createBiquadFilter();
+  const env = ctx.createGain();
+
+  const lowHz = Math.max(85, p.baseFreqHz * 0.54);
+  const peakHz = p.baseFreqHz * 2.05;
+  const settleHz = p.baseFreqHz * 1.62;
+
+  osc.type = p.preset === 'porcelain' ? 'sine' : p.preset === 'comic' ? 'sawtooth' : 'triangle';
+  osc.frequency.setValueAtTime(lowHz, t0);
+  osc.frequency.exponentialRampToValueAtTime(peakHz, t0 + 0.14);
+  osc.frequency.exponentialRampToValueAtTime(settleHz, t0 + 0.31);
+
+  // Elastic spring vibrato LFO that decays as the coil settles
+  lfo.type = 'sine';
+  lfo.frequency.setValueAtTime(
+    p.preset === 'comic' ? 28 : p.preset === 'felt' ? 18 : p.preset === 'porcelain' ? 24 : 25,
+    t0,
+  );
+  lfoGain.gain.setValueAtTime(p.baseFreqHz * 0.17, t0);
+  lfoGain.gain.exponentialRampToValueAtTime(1.5, t0 + 0.32);
+
+  lfo.connect(lfoGain);
+  lfoGain.connect(osc.frequency);
+
+  filter.type = 'lowpass';
+  filter.frequency.setValueAtTime(Math.min(5400, p.filterFreqHz * 1.65), t0);
+  filter.frequency.exponentialRampToValueAtTime(Math.max(420, p.filterFreqHz * 0.72), t0 + 0.34);
+  filter.Q.setValueAtTime(Math.min(9, p.filterQ + 2.4), t0);
+
+  const safeIntensity = Math.max(0.05, intensity);
+  env.gain.setValueAtTime(0.0001, t0);
+  env.gain.linearRampToValueAtTime(0.28 * safeIntensity, t0 + 0.006);
+  env.gain.exponentialRampToValueAtTime(0.0001, t0 + 0.34);
+
+  osc.connect(filter);
+  filter.connect(env);
+  env.connect(dest);
+
+  osc.start(t0);
+  lfo.start(t0);
+  osc.stop(t0 + 0.37);
+  lfo.stop(t0 + 0.37);
+
+  // Material harmonic shimmer overtone reinforcing the spring launch
+  playToneVoice(ctx, dest, t0 + 0.015, {
+    freqStart: p.baseFreqHz * 0.95,
+    freqEnd: p.baseFreqHz * 2.25,
+    oscType: p.oscType,
+    harmonicRatio: p.harmonicRatio,
+    filterFreq: Math.min(5800, p.filterFreqHz * 1.45),
+    filterQ: p.filterQ,
+    attackSec: 0.004,
+    decaySec: 0.2,
+    gain: 0.14 * intensity,
+    detuneCents: p.detuneCents,
+  });
+
+  // Crisp spring-coil release transient
+  playNoiseBurst(ctx, dest, noiseBuffer, t0, {
+    filterType: 'bandpass',
+    freq:
+      p.preset === 'porcelain'
+        ? 4100
+        : p.preset === 'ballpoint'
+          ? 3300
+          : p.preset === 'felt'
+            ? 820
+            : 2300,
+    q: p.preset === 'porcelain' ? 5.5 : 2.4,
+    durationSec: 0.055,
+    gain: (0.09 + p.noiseMix * 0.12) * intensity,
+  });
+}
+
+function playCollect(
+  ctx: BaseAudioContext,
+  dest: AudioNode,
+  noiseBuffer: AudioBuffer,
+  t0: number,
+  p: StyleSynthProfile,
+  intensity: number,
+  comboCount: number,
+): void {
+  // Sparkling ascending harmonic arpeggio chime whose pitch climbs smoothly with comboCount
+  const clampedStep = Math.max(0, Math.min(12, Math.floor(comboCount) - 1));
+  const scale = p.scale.length > 0 ? p.scale : [0, 2, 4, 7, 9, 12];
+  const octave = Math.floor(clampedStep / scale.length);
+  const degree = scale[clampedStep % scale.length] ?? 0;
+  const comboSemis = Math.min(18, octave * 12 + degree);
+
+  const rootHz = semitoneFreq(p.baseFreqHz * 1.45, comboSemis);
+  const arpSemis = comboCount >= 4 ? [0, 4, 7, 12] : [0, 4, 7];
+
+  arpSemis.forEach((semi, idx) => {
+    const start = t0 + idx * 0.038;
+    const isTop = idx === arpSemis.length - 1;
+    const freq = semitoneFreq(rootHz, semi);
+
+    playToneVoice(ctx, dest, start, {
+      freqStart: freq,
+      oscType: isTop ? 'sine' : p.preset === 'comic' ? 'triangle' : p.oscType,
+      harmonicRatio: isTop ? (p.preset === 'porcelain' ? 2.756 : 2.0) : p.harmonicRatio,
+      filterFreq: Math.min(6800, p.filterFreqHz * (1.35 + clampedStep * 0.05)),
+      filterQ: p.preset === 'porcelain' ? Math.max(4.5, p.filterQ) : 2.4,
+      attackSec: 0.002,
+      decaySec: isTop ? 0.24 : 0.13,
+      gain: (isTop ? 0.16 : 0.13) * intensity,
+      detuneCents: isTop ? p.detuneCents * 0.5 : p.detuneCents,
+    });
+  });
+
+  // Delicate sparkle dust transient
+  playNoiseBurst(ctx, dest, noiseBuffer, t0, {
+    filterType: 'highpass',
+    freq: p.preset === 'felt' ? 2600 : 4600,
+    q: 1.8,
+    durationSec: 0.03,
+    gain: (0.04 + p.noiseMix * 0.05) * intensity,
+  });
+}
+
+function playCheckpoint(
+  ctx: BaseAudioContext,
+  dest: AudioNode,
+  noiseBuffer: AudioBuffer,
+  t0: number,
+  p: StyleSynthProfile,
+): void {
+  // Tactile latch transient + warm uplifting 3-note brass/bell lock-in chord
+  playNoiseBurst(ctx, dest, noiseBuffer, t0, {
+    filterType: 'bandpass',
+    freq: p.preset === 'felt' ? 1100 : 2400,
+    q: 3.2,
+    durationSec: 0.04,
+    gain: 0.11,
+  });
+
+  const triadSemis = [0, 4, 7];
+  const brassOsc: OscillatorType =
+    p.preset === 'porcelain' || p.preset === 'felt' ? 'triangle' : 'sawtooth';
+
+  triadSemis.forEach((semi, idx) => {
+    const start = t0 + idx * 0.058;
+    const freq = semitoneFreq(p.baseFreqHz, semi);
+    const isLast = idx === triadSemis.length - 1;
+
+    // Warm brass body
+    playToneVoice(ctx, dest, start, {
+      freqStart: freq,
+      oscType: brassOsc,
+      harmonicRatio: 1.5,
+      filterFreq: Math.min(2800, Math.max(1150, p.filterFreqHz * 1.1)),
+      filterQ: 2.0,
+      attackSec: 0.012,
+      decaySec: isLast ? 0.48 : 0.34,
+      gain: isLast ? 0.16 : 0.13,
+      detuneCents: idx % 2 === 0 ? 5 : -5,
+    });
+
+    // Bell shimmer upper partial
+    playToneVoice(ctx, dest, start + 0.005, {
+      freqStart: freq * 2,
+      oscType: 'sine',
+      harmonicRatio: p.preset === 'porcelain' ? 2.756 : 2.0,
+      filterFreq: 5200,
+      filterQ: p.preset === 'porcelain' ? 5.5 : 2.2,
+      attackSec: 0.003,
+      decaySec: isLast ? 0.44 : 0.28,
+      gain: isLast ? 0.1 : 0.075,
+    });
+  });
+
+  // Final warm octave lock-in bloom
+  playToneVoice(ctx, dest, t0 + 0.145, {
+    freqStart: semitoneFreq(p.baseFreqHz, 12),
+    oscType: 'sine',
+    harmonicRatio: p.harmonicRatio,
+    filterFreq: 4600,
+    filterQ: 2.5,
+    attackSec: 0.008,
+    decaySec: 0.46,
+    gain: 0.11,
   });
 }
 

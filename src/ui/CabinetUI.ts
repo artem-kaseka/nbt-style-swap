@@ -40,6 +40,9 @@ export class CabinetUI {
   private readonly presetListEl: HTMLElement;
   private readonly activeStyleNameEl: HTMLElement;
   private readonly activeStyleDotEl: HTMLElement;
+  private readonly collectiblesPillEl: HTMLElement;
+  private readonly collectiblesCountEl: HTMLElement;
+  private readonly collectiblesComboEl: HTMLElement;
   private readonly latencyBadgeEl: HTMLElement;
   private readonly latencyModeEl: HTMLElement;
   private readonly latencyValueEl: HTMLElement;
@@ -48,20 +51,26 @@ export class CabinetUI {
   private readonly muteBtn: HTMLButtonElement;
   private readonly levelSelect: HTMLSelectElement;
   private readonly swapToastEl: HTMLElement;
+  private readonly manifestPanelEl: HTMLElement;
   private readonly manifestGridEl: HTMLElement;
   private readonly manifestPitchEl: HTMLElement;
   private readonly endCardOverlay: HTMLElement;
   private readonly endCardBox: HTMLElement;
   private readonly endCardPlaceholderNote: HTMLElement;
   private readonly endTimeEl: HTMLElement;
+  private readonly endCollectiblesEl: HTMLElement;
   private readonly endSwapsEl: HTMLElement;
   private readonly endStylesCountEl: HTMLElement;
   private readonly endVisitedEl: HTMLElement;
+  private readonly nextLevelBtn: HTMLButtonElement;
   private readonly sheetCards: Record<SheetSlot, HTMLElement>;
 
   private mode: 'cached' | 'live' = 'cached';
   private toastTimer: number | null = null;
   private dragDepth = 0;
+  private lastRenderedStyleId: string | null = null;
+  private lastCollectedCount = 0;
+  private nextLevelTargetId: string;
 
   constructor(container: HTMLElement, handlers: CabinetUIHandlers) {
     this.root = container;
@@ -84,6 +93,11 @@ export class CabinetUI {
             <div class="active-style-pill">
               <span class="style-dot" data-ref="style-dot"></span>
               <span data-ref="active-style-name">Ballpoint Doodle</span>
+            </div>
+            <div class="collectibles-pill" data-ref="collectibles-pill" data-testid="collectibles-pill" title="Collectibles">
+              <span class="collect-star" aria-hidden="true">★</span>
+              <span data-ref="collectibles-count">0/0</span>
+              <span class="collect-combo" data-ref="collectibles-combo" hidden>×2</span>
             </div>
             <div class="latency-badge" data-ref="latency-badge" data-source="cached">
               <span class="latency-mode" data-ref="latency-mode">CACHED</span>
@@ -125,15 +139,19 @@ export class CabinetUI {
                 <div class="end-card-kicker">GOAL LANDED · HIT-STOP CLEAR</div>
                 <div class="end-card-title">YOUR MUG IS NOW A GAME</div>
                 <div class="end-card-stats">
-                  <div class="stat-tile">
+                  <div class="stat-tile" style="--tile-idx:0;">
                     <span class="stat-num" data-ref="end-time">0.0s</span>
                     <span class="stat-lbl">Run Time</span>
                   </div>
-                  <div class="stat-tile">
-                    <span class="stat-num" data-ref="end-swaps">0</span>
-                    <span class="stat-lbl">Mid-Jump Swaps</span>
+                  <div class="stat-tile stat-tile-gold" style="--tile-idx:1;">
+                    <span class="stat-num" data-ref="end-collectibles">★ 0 / 0</span>
+                    <span class="stat-lbl">Collectibles</span>
                   </div>
-                  <div class="stat-tile">
+                  <div class="stat-tile" style="--tile-idx:2;">
+                    <span class="stat-num" data-ref="end-swaps">0</span>
+                    <span class="stat-lbl">Style Swaps</span>
+                  </div>
+                  <div class="stat-tile" style="--tile-idx:3;">
                     <span class="stat-num" data-ref="end-styles-count">1</span>
                     <span class="stat-lbl">Worlds Played</span>
                   </div>
@@ -141,7 +159,7 @@ export class CabinetUI {
                 <div class="end-card-visited" data-ref="end-visited"></div>
                 <div class="end-card-actions">
                   <button class="end-btn-primary" type="button" data-ref="replay-btn">PLAY AGAIN [R]</button>
-                  <button class="end-btn-secondary" type="button" data-ref="desk-btn">TRY DESK PLATFORMER</button>
+                  <button class="end-btn-secondary" type="button" data-ref="next-level-btn">TRY NEXT LEVEL</button>
                 </div>
               </div>
             </div>
@@ -227,7 +245,7 @@ export class CabinetUI {
             </div>
           </section>
 
-          <section class="manifest-panel" aria-label="Live Gemini Neon Manifest Ticker">
+          <section class="manifest-panel" data-ref="manifest-panel" aria-label="Live Gemini Neon Manifest Ticker">
             <div class="panel-header">
               <span class="panel-label">GEMINI NEON MANIFEST TICKER</span>
               <span class="panel-sub" data-ref="manifest-pitch"></span>
@@ -249,6 +267,9 @@ export class CabinetUI {
     this.presetListEl = this.q('[data-ref="preset-list"]');
     this.activeStyleNameEl = this.q('[data-ref="active-style-name"]');
     this.activeStyleDotEl = this.q('[data-ref="style-dot"]');
+    this.collectiblesPillEl = this.q('[data-ref="collectibles-pill"]');
+    this.collectiblesCountEl = this.q('[data-ref="collectibles-count"]');
+    this.collectiblesComboEl = this.q('[data-ref="collectibles-combo"]');
     this.latencyBadgeEl = this.q('[data-ref="latency-badge"]');
     this.latencyModeEl = this.q('[data-ref="latency-mode"]');
     this.latencyValueEl = this.q('[data-ref="latency-value"]');
@@ -257,21 +278,27 @@ export class CabinetUI {
     this.muteBtn = this.q('[data-ref="mute-btn"]') as HTMLButtonElement;
     this.levelSelect = this.q('[data-ref="level-select"]') as HTMLSelectElement;
     this.swapToastEl = this.q('[data-ref="swap-toast"]');
+    this.manifestPanelEl = this.q('[data-ref="manifest-panel"]');
     this.manifestGridEl = this.q('[data-ref="manifest-grid"]');
     this.manifestPitchEl = this.q('[data-ref="manifest-pitch"]');
     this.endCardOverlay = this.q('[data-ref="end-card-overlay"]');
     this.endCardBox = this.q('[data-ref="end-card-box"]');
     this.endCardPlaceholderNote = this.q('[data-ref="end-card-placeholder-note"]');
     this.endTimeEl = this.q('[data-ref="end-time"]');
+    this.endCollectiblesEl = this.q('[data-ref="end-collectibles"]');
     this.endSwapsEl = this.q('[data-ref="end-swaps"]');
     this.endStylesCountEl = this.q('[data-ref="end-styles-count"]');
     this.endVisitedEl = this.q('[data-ref="end-visited"]');
+    this.nextLevelBtn = this.q('[data-ref="next-level-btn"]') as HTMLButtonElement;
     this.sheetCards = {
       spriteSheet: this.q('[data-slot="spriteSheet"]'),
       backdropStrip: this.q('[data-slot="backdropStrip"]'),
       terrainStrip: this.q('[data-slot="terrainStrip"]'),
     };
 
+    const levels = Object.values(BUILTIN_LEVELS);
+    this.nextLevelTargetId = levels[1]?.id ?? levels[0]?.id ?? 'mug-run-01';
+    this.syncLevelSelection(this.levelSelect.value || levels[0]?.id || 'mug-run-01');
     this.bindInteractions();
   }
 
@@ -310,7 +337,10 @@ export class CabinetUI {
     // Level selector
     this.levelSelect.addEventListener('change', () => {
       this.hideEndCard();
-      this.handlers.onSelectLevel(this.levelSelect.value);
+      const nextId = this.levelSelect.value;
+      this.levelSelect.blur();
+      this.syncLevelSelection(nextId);
+      this.handlers.onSelectLevel(nextId);
     });
 
     // End card actions
@@ -318,10 +348,11 @@ export class CabinetUI {
       this.hideEndCard();
       this.handlers.onResetLevel();
     });
-    this.q('[data-ref="desk-btn"]').addEventListener('click', () => {
+    this.nextLevelBtn.addEventListener('click', () => {
       this.hideEndCard();
-      this.levelSelect.value = 'desk-platformer-01';
-      this.handlers.onSelectLevel('desk-platformer-01');
+      const targetId = this.nextLevelTargetId;
+      this.syncLevelSelection(targetId);
+      this.handlers.onSelectLevel(targetId);
     });
 
     // Dropzone click -> file picker (avoid clicking pitch input)
@@ -451,6 +482,7 @@ export class CabinetUI {
 
       btn.addEventListener('click', () => {
         this.pulseDropSlot();
+        this.flashPresetCard(pack.id);
         this.handlers.onSelectPreset(pack.id);
       });
       btn.addEventListener('dragstart', (e) => {
@@ -491,7 +523,43 @@ export class CabinetUI {
     this.updateSheetStrip(pack, arrival);
 
     // Update Neon manifest ticker
-    this.updateManifestTicker(pack);
+    const styleChanged = this.lastRenderedStyleId !== null && this.lastRenderedStyleId !== pack.id;
+    this.lastRenderedStyleId = pack.id;
+    this.updateManifestTicker(pack, styleChanged);
+  }
+
+  flashPresetCard(styleId: string): void {
+    const card = Array.from(this.presetListEl.querySelectorAll<HTMLElement>('.preset-card')).find(
+      (el) => el.dataset.styleId === styleId,
+    );
+    if (!card) return;
+    card.classList.remove('slammed');
+    void card.offsetWidth;
+    card.classList.add('slammed');
+  }
+
+  triggerSheetWave(): void {
+    const slots: SheetSlot[] = ['spriteSheet', 'backdropStrip', 'terrainStrip'];
+    slots.forEach((slot, idx) => {
+      const card = this.sheetCards[slot];
+      card.style.setProperty('--wave-delay', `${idx * 95}ms`);
+      card.classList.remove('wave-glow', 'lit-pulse');
+      void card.offsetWidth;
+      card.classList.add('wave-glow');
+    });
+  }
+
+  syncLevelSelection(levelId: string): void {
+    const levels = Object.values(BUILTIN_LEVELS);
+    if (levels.some((lvl) => lvl.id === levelId)) {
+      this.levelSelect.value = levelId;
+    }
+    const idx = levels.findIndex((lvl) => lvl.id === levelId);
+    const nextLevel = levels[(idx >= 0 ? idx + 1 : 0) % Math.max(1, levels.length)];
+    if (nextLevel) {
+      this.nextLevelTargetId = nextLevel.id;
+      this.nextLevelBtn.textContent = `TRY ${nextLevel.name.toUpperCase()}`;
+    }
   }
 
   updateSheetStrip(pack: StylePack, arrival: SheetArrivalState, litSlot?: SheetSlot): void {
@@ -554,19 +622,25 @@ export class CabinetUI {
     }
   }
 
-  private updateManifestTicker(pack: StylePack): void {
+  private updateManifestTicker(pack: StylePack, animateFlash = false): void {
     const m = pack.manifest;
     const p = pack.physics;
     const s = pack.synth;
 
     this.manifestPitchEl.textContent = `"${pack.pitch}"`;
 
+    if (animateFlash) {
+      this.manifestPanelEl.classList.remove('manifest-flash');
+      void this.manifestPanelEl.offsetWidth;
+      this.manifestPanelEl.classList.add('manifest-flash');
+    }
+
     this.manifestGridEl.innerHTML = `
-      <div class="manifest-row">
+      <div class="manifest-row" style="--row-idx:0;">
         <span class="manifest-key">HERO SILHOUETTE (${m.poseList.join(' / ').toUpperCase()})</span>
         <span class="manifest-val" title="${escapeHtml(m.heroSilhouette)}">${escapeHtml(m.heroSilhouette)}</span>
       </div>
-      <div class="manifest-row">
+      <div class="manifest-row" style="--row-idx:1;">
         <span class="manifest-key">PALETTE + ANTI-PALETTE MATTE</span>
         <div class="palette-strip">
           <span class="palette-swatch-lg" style="background:${m.palette.primary}" title="Primary ${m.palette.primary}"></span>
@@ -577,19 +651,59 @@ export class CabinetUI {
           <span class="manifest-mono" style="color:#94a3b8;margin-left:4px;">KEY ${m.antiPaletteMatte}</span>
         </div>
       </div>
-      <div class="manifest-row">
+      <div class="manifest-row" style="--row-idx:2;">
         <span class="manifest-key">OBSTACLES (3 HAZARDS)</span>
         <span class="manifest-val">${escapeHtml(m.obstacleSet.join(' · '))}</span>
       </div>
-      <div class="manifest-row">
+      <div class="manifest-row" style="--row-idx:3;">
         <span class="manifest-key">PHYSICS FEEL + WEB AUDIO TIMBRE</span>
         <span class="manifest-val manifest-mono">G:${p.gravity} · JMP:${Math.abs(p.jumpVelocity)} · ${escapeHtml(s.materialLabel)}</span>
       </div>
     `;
   }
 
+  updateCollectibles(
+    collected: number,
+    total: number,
+    comboCount = 0,
+    score?: number,
+    pulse = false,
+  ): void {
+    const safeCollected = Math.max(0, Math.floor(collected));
+    const safeTotal = Math.max(0, Math.floor(total));
+    const shouldPop = pulse || safeCollected > this.lastCollectedCount;
+    this.lastCollectedCount = safeCollected;
+
+    this.collectiblesCountEl.textContent = `${safeCollected}/${safeTotal}`;
+    this.collectiblesPillEl.classList.toggle('all-collected', safeTotal > 0 && safeCollected >= safeTotal);
+    this.collectiblesPillEl.title =
+      score !== undefined ? `Collectibles: ${safeCollected}/${safeTotal} · Score: ${score}` : `Collectibles: ${safeCollected}/${safeTotal}`;
+
+    if (comboCount >= 2) {
+      this.collectiblesComboEl.textContent = `×${comboCount}`;
+      this.collectiblesComboEl.hidden = false;
+    } else {
+      this.collectiblesComboEl.hidden = true;
+    }
+
+    if (shouldPop) {
+      this.collectiblesPillEl.classList.remove('collect-pop');
+      void this.collectiblesPillEl.offsetWidth;
+      this.collectiblesPillEl.classList.add('collect-pop');
+    }
+  }
+
   updateTelemetry(snapshot: GameSnapshot): void {
     this.fpsPillEl.textContent = `${snapshot.fps} FPS`;
+    if (snapshot.totalCollectibles !== undefined) {
+      this.updateCollectibles(
+        snapshot.collectedCount ?? 0,
+        snapshot.totalCollectibles,
+        snapshot.comboCount ?? 0,
+        snapshot.score,
+        false,
+      );
+    }
   }
 
   pulseDropSlot(): void {
@@ -604,8 +718,9 @@ export class CabinetUI {
     }, 340);
   }
 
-  showSwapToast(message: string): void {
+  showSwapToast(message: string, variant: 'default' | 'checkpoint' = 'default'): void {
     this.swapToastEl.textContent = message;
+    this.swapToastEl.classList.toggle('toast-checkpoint', variant === 'checkpoint');
     this.swapToastEl.classList.add('visible');
     if (this.toastTimer !== null) {
       window.clearTimeout(this.toastTimer);
@@ -616,8 +731,15 @@ export class CabinetUI {
     }, 1450);
   }
 
-  showEndCard(runTimeMs: number, swapCount: number, visitedStyleIds: string[]): void {
+  showEndCard(
+    runTimeMs: number,
+    swapCount: number,
+    visitedStyleIds: string[],
+    collectedCount = 0,
+    totalCollectibles = 0,
+  ): void {
     this.endTimeEl.textContent = `${(runTimeMs / 1000).toFixed(1)}s`;
+    this.endCollectiblesEl.textContent = `★ ${collectedCount} / ${totalCollectibles}`;
     this.endSwapsEl.textContent = String(swapCount);
     this.endStylesCountEl.textContent = String(visitedStyleIds.length);
     this.endVisitedEl.innerHTML = visitedStyleIds
