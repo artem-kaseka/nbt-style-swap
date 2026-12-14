@@ -1,4 +1,11 @@
 import type { GameEvent, SheetSlot, StyleSynthProfile } from '@/game/types';
+import {
+  LiveSoundtrackSequencer,
+  resolveSoundtrackStyleKey,
+  scheduleOfflineSoundtrack,
+  type SoundtrackStyleKey,
+  type SoundtrackTimelineEntry,
+} from './soundtrack';
 import { encodeWavPcm16 } from './wavEncoder';
 
 export type SoundKind =
@@ -47,10 +54,26 @@ export class StyleSynthEngine {
   private volume = 0.72;
   private stepCounter = 0;
   private readonly eventLog: AudioEventRecord[] = [];
+  private readonly styleTimeline: SoundtrackTimelineEntry[] = [];
+  private readonly soundtrack = new LiveSoundtrackSequencer();
   private virtualClockSec: (() => number) | null = null;
 
   setVirtualClockProvider(provider: (() => number) | null): void {
     this.virtualClockSec = provider;
+  }
+
+  setActiveStyle(styleId: string, profile?: StyleSynthProfile): void {
+    const styleKey = resolveSoundtrackStyleKey(styleId, profile);
+    this.soundtrack.setStyle(styleKey, profile);
+    const timeSec = this.virtualClockSec ? this.virtualClockSec() : 0;
+    const prev = this.styleTimeline[this.styleTimeline.length - 1];
+    if (!prev || prev.styleKey !== styleKey) {
+      this.styleTimeline.push({ timeSec, styleKey });
+    }
+  }
+
+  getActiveSoundtrackKey(): SoundtrackStyleKey {
+    return this.soundtrack.getStyleKey();
   }
 
   unlock(): void {
@@ -73,11 +96,13 @@ export class StyleSynthEngine {
       this.masterGain.connect(compressor);
       compressor.connect(this.ctx.destination);
       this.noiseBuffer = createDeterministicNoiseBuffer(this.ctx, 1.0);
+      this.soundtrack.attach(this.ctx, this.masterGain, this.noiseBuffer);
     }
 
     if (this.ctx.state === 'suspended') {
       void this.ctx.resume();
     }
+    this.soundtrack.start();
   }
 
   isMuted(): boolean {
@@ -102,6 +127,9 @@ export class StyleSynthEngine {
 
   clearEventLog(): void {
     this.eventLog.length = 0;
+    const currentKey = this.soundtrack.getStyleKey();
+    this.styleTimeline.length = 0;
+    this.styleTimeline.push({ timeSec: 0, styleKey: currentKey });
   }
 
   handleGameEvent(event: GameEvent, fallbackProfile: StyleSynthProfile): void {
@@ -148,6 +176,7 @@ export class StyleSynthEngine {
         this.trigger('sheet_ready', event.pack.synth, { slotIndex: slotToIndex(event.slot) });
         break;
       case 'style_swapped':
+        this.setActiveStyle(event.pack.id, event.pack.synth);
         this.trigger('style_swapped', event.pack.synth, { intensity: event.midJump ? 1.15 : 1.0 });
         break;
       case 'level_reset':
@@ -217,6 +246,17 @@ export class StyleSynthEngine {
     const noiseBuf = createDeterministicNoiseBuffer(offline, 1.0);
     const minTime = this.eventLog.length > 0 ? Math.min(0, this.eventLog[0].timeSec) : 0;
 
+    // Layer the adaptive 5-style soundtrack timeline underneath the gameplay SFX
+    const normalizedTimeline: SoundtrackTimelineEntry[] =
+      this.styleTimeline.length > 0
+        ? this.styleTimeline.map((entry) => ({
+            timeSec: Math.max(0, entry.timeSec - minTime),
+            styleKey: entry.styleKey,
+          }))
+        : [{ timeSec: 0, styleKey: this.soundtrack.getStyleKey() }];
+
+    scheduleOfflineSoundtrack(offline, master, noiseBuf, totalSec, normalizedTimeline, 0.68);
+
     for (const evt of this.eventLog) {
       const start = Math.max(0.01, evt.timeSec - minTime);
       if (start >= totalSec - 0.05) continue;
@@ -232,6 +272,44 @@ export class StyleSynthEngine {
         evt.comboCount ?? 1,
       );
     }
+
+    const rendered = await offline.startRendering();
+    const left = rendered.getChannelData(0);
+    const right = rendered.numberOfChannels > 1 ? rendered.getChannelData(1) : left;
+    return encodeWavPcm16([left, right], sampleRate);
+  }
+
+  /**
+   * Renders a standalone stereo 16-bit WAV for a single style's soundtrack loop
+   * (15.0 s = 8 full bars at 128 BPM by default).
+   */
+  async renderSoundtrackWav(
+    styleId: string,
+    durationSec = 15.0,
+    sampleRate = 48000,
+  ): Promise<Uint8Array> {
+    if (typeof OfflineAudioContext === 'undefined') {
+      return encodeWavPcm16([new Float32Array(sampleRate)], sampleRate);
+    }
+
+    const totalSec = Math.max(1.0, durationSec);
+    const offline = new OfflineAudioContext(2, Math.ceil(totalSec * sampleRate), sampleRate);
+
+    const master = offline.createGain();
+    master.gain.value = 1.05;
+
+    const compressor = offline.createDynamicsCompressor();
+    compressor.threshold.value = -14;
+    compressor.knee.value = 16;
+    compressor.ratio.value = 3.5;
+    compressor.attack.value = 0.004;
+    compressor.release.value = 0.14;
+    master.connect(compressor);
+    compressor.connect(offline.destination);
+
+    const noiseBuf = createDeterministicNoiseBuffer(offline, 1.0);
+    const styleKey = resolveSoundtrackStyleKey(styleId);
+    scheduleOfflineSoundtrack(offline, master, noiseBuf, totalSec, [{ timeSec: 0, styleKey }], 1.55);
 
     const rendered = await offline.startRendering();
     const left = rendered.getChannelData(0);

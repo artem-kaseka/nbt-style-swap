@@ -30,6 +30,7 @@ export interface StyleSwapBridge {
   }>;
   clearAudioLog(): void;
   renderRecordedAudioWav(durationSec?: number): Promise<string>;
+  renderSoundtrackWav(styleId: string, durationSec?: number): Promise<string>;
   registerPipeline(adapter: StylePipelineAdapter): void;
 }
 
@@ -170,6 +171,7 @@ function bootstrap(): void {
 
   // Sync audio clock directly to engine simulation clock so OfflineAudioContext export is frame-exact!
   synth.setVirtualClockProvider(() => engine.getSnapshot().elapsedMs / 1000);
+  synth.setActiveStyle(bootPack.id, bootPack.synth);
 
   // Initial UI render
   const bootSnap = engine.getSnapshot();
@@ -358,6 +360,10 @@ function bootstrap(): void {
     clearAudioLog: () => synth.clearEventLog(),
     renderRecordedAudioWav: async (durationSec?: number) => {
       const wavBytes = await synth.renderRecordedAudioWav(durationSec);
+      return `data:audio/wav;base64,${uint8ToBase64(wavBytes)}`;
+    },
+    renderSoundtrackWav: async (styleId: string, durationSec?: number) => {
+      const wavBytes = await synth.renderSoundtrackWav(styleId, durationSec);
       return `data:audio/wav;base64,${uint8ToBase64(wavBytes)}`;
     },
     registerPipeline: (adapter) => registerStylePipeline(adapter),
