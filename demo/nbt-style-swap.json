@@ -1,7 +1,7 @@
 {
   "path": "/home/artem/.t3/projects/nbt-style-swap/demo/nbt-style-swap.mp4",
-  "sizeBytes": 40153513,
-  "sizeMB": 38.29,
+  "sizeBytes": 40437177,
+  "sizeMB": 38.56,
   "crf": 20,
   "durationSec": 26.92,
   "width": 1920,
@@ -12,8 +12,8 @@
   "vProfile": "High",
   "aCodec": "aac",
   "audioVolume": {
-    "meanVolumeDb": -28.3,
-    "maxVolumeDb": -3.1
+    "meanVolumeDb": -20.0,
+    "maxVolumeDb": -0.7
   },
   "captureMeta": {
     "styles": {
@@ -318,6 +318,60 @@
         "tag": "Stage clear",
         "text": "5 styles \u00b7 10 live swaps \u00b7 1 run",
         "accent": "#18181B"
+      }
+    ]
+  },
+  "soundtrack": {
+    "bpm": 128,
+    "styles": 5,
+    "morphTimeline": [
+      {
+        "timeSec": 0.0,
+        "styleId": "ballpoint-doodle"
+      },
+      {
+        "timeSec": 0.633,
+        "styleId": "delft-porcelain"
+      },
+      {
+        "timeSec": 2.333,
+        "styleId": "comic-halftone"
+      },
+      {
+        "timeSec": 4.083,
+        "styleId": "felt-patch"
+      },
+      {
+        "timeSec": 6.0,
+        "styleId": "desk-platformer"
+      },
+      {
+        "timeSec": 8.233,
+        "styleId": "ballpoint-doodle"
+      },
+      {
+        "timeSec": 10.367,
+        "styleId": "delft-porcelain"
+      },
+      {
+        "timeSec": 12.5,
+        "styleId": "comic-halftone"
+      },
+      {
+        "timeSec": 14.75,
+        "styleId": "felt-patch"
+      },
+      {
+        "timeSec": 17.067,
+        "styleId": "desk-platformer"
+      },
+      {
+        "timeSec": 19.133,
+        "styleId": "delft-porcelain"
+      },
+      {
+        "timeSec": 23.717,
+        "styleId": "comic-halftone"
       }
     ]
   }

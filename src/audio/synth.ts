@@ -51,7 +51,7 @@ export class StyleSynthEngine {
   private masterGain: GainNode | null = null;
   private noiseBuffer: AudioBuffer | null = null;
   private muted = false;
-  private volume = 0.72;
+  private volume = 0.86;
   private stepCounter = 0;
   private readonly eventLog: AudioEventRecord[] = [];
   private readonly styleTimeline: SoundtrackTimelineEntry[] = [];
@@ -255,7 +255,7 @@ export class StyleSynthEngine {
           }))
         : [{ timeSec: 0, styleKey: this.soundtrack.getStyleKey() }];
 
-    scheduleOfflineSoundtrack(offline, master, noiseBuf, totalSec, normalizedTimeline, 0.68);
+    scheduleOfflineSoundtrack(offline, master, noiseBuf, totalSec, normalizedTimeline, 1.28);
 
     for (const evt of this.eventLog) {
       const start = Math.max(0.01, evt.timeSec - minTime);
@@ -309,7 +309,48 @@ export class StyleSynthEngine {
 
     const noiseBuf = createDeterministicNoiseBuffer(offline, 1.0);
     const styleKey = resolveSoundtrackStyleKey(styleId);
-    scheduleOfflineSoundtrack(offline, master, noiseBuf, totalSec, [{ timeSec: 0, styleKey }], 1.55);
+    scheduleOfflineSoundtrack(offline, master, noiseBuf, totalSec, [{ timeSec: 0, styleKey }], 1.45);
+
+    const rendered = await offline.startRendering();
+    const left = rendered.getChannelData(0);
+    const right = rendered.numberOfChannels > 1 ? rendered.getChannelData(1) : left;
+    return encodeWavPcm16([left, right], sampleRate);
+  }
+
+  /**
+   * Renders a custom multi-style adaptive soundtrack timeline into a stereo 16-bit WAV
+   * (used for remixing/muxing the exact morphing score into demo videos).
+   */
+  async renderTimelineSoundtrackWav(
+    timeline: Array<{ timeSec: number; styleId: string }>,
+    durationSec: number,
+    sampleRate = 48000,
+  ): Promise<Uint8Array> {
+    if (typeof OfflineAudioContext === 'undefined') {
+      return encodeWavPcm16([new Float32Array(sampleRate)], sampleRate);
+    }
+
+    const totalSec = Math.max(1.0, durationSec);
+    const offline = new OfflineAudioContext(2, Math.ceil(totalSec * sampleRate), sampleRate);
+
+    const master = offline.createGain();
+    master.gain.value = 1.0;
+
+    const compressor = offline.createDynamicsCompressor();
+    compressor.threshold.value = -13;
+    compressor.knee.value = 16;
+    compressor.ratio.value = 3.5;
+    compressor.attack.value = 0.004;
+    compressor.release.value = 0.14;
+    master.connect(compressor);
+    compressor.connect(offline.destination);
+
+    const noiseBuf = createDeterministicNoiseBuffer(offline, 1.0);
+    const resolved: SoundtrackTimelineEntry[] = timeline.map((entry) => ({
+      timeSec: Math.max(0, entry.timeSec),
+      styleKey: resolveSoundtrackStyleKey(entry.styleId),
+    }));
+    scheduleOfflineSoundtrack(offline, master, noiseBuf, totalSec, resolved, 1.38);
 
     const rendered = await offline.startRendering();
     const left = rendered.getChannelData(0);

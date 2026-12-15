@@ -31,6 +31,10 @@ export interface StyleSwapBridge {
   clearAudioLog(): void;
   renderRecordedAudioWav(durationSec?: number): Promise<string>;
   renderSoundtrackWav(styleId: string, durationSec?: number): Promise<string>;
+  renderTimelineSoundtrackWav(
+    timeline: Array<{ timeSec: number; styleId: string }>,
+    durationSec: number,
+  ): Promise<string>;
   registerPipeline(adapter: StylePipelineAdapter): void;
 }
 
@@ -364,6 +368,13 @@ function bootstrap(): void {
     },
     renderSoundtrackWav: async (styleId: string, durationSec?: number) => {
       const wavBytes = await synth.renderSoundtrackWav(styleId, durationSec);
+      return `data:audio/wav;base64,${uint8ToBase64(wavBytes)}`;
+    },
+    renderTimelineSoundtrackWav: async (
+      timeline: Array<{ timeSec: number; styleId: string }>,
+      durationSec: number,
+    ) => {
+      const wavBytes = await synth.renderTimelineSoundtrackWav(timeline, durationSec);
       return `data:audio/wav;base64,${uint8ToBase64(wavBytes)}`;
     },
     registerPipeline: (adapter) => registerStylePipeline(adapter),

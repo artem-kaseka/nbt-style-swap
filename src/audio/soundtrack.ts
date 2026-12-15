@@ -267,7 +267,7 @@ export class LiveSoundtrackSequencer {
     if (this.ctx === ctx) return;
     this.ctx = ctx;
     this.noiseBuffer = noiseBuffer;
-    this.bus = createMusicBus(ctx, destination, 0.72);
+    this.bus = createMusicBus(ctx, destination, 1.32);
   }
 
   setStyle(styleIdOrPreset: string, profile?: StyleSynthProfile): void {
@@ -333,14 +333,19 @@ function scheduleBallpointStep(
   h: BarHarmony,
   melody: number | null,
 ): void {
+  // Warm sustained sketchbook chord pad on beat 1 so the mix always feels full
+  if (step === 0) {
+    playWarmPadChord(ctx, bus, t, h.chord, STEP_SEC * 15.2, 0.042, 1150, 'triangle');
+  }
+
   // Bouncy acoustic upright bass
   if (step === 0 || step === 6 || step === 8 || step === 14) {
     const midi = step === 0 ? h.bassRoot : step === 6 ? h.bassFifth : step === 8 ? h.bassRoot + 12 : h.bassWalk;
     playPluckVoice(ctx, bus, t, midiToHz(midi), {
       osc: 'triangle',
-      filterHz: 780,
-      decay: 0.22,
-      gain: 0.26,
+      filterHz: 840,
+      decay: 0.24,
+      gain: 0.28,
       pan: -0.08,
     });
   }
@@ -352,10 +357,10 @@ function scheduleBallpointStep(
       const order = dir > 0 ? idx : h.chord.length - 1 - idx;
       playPluckVoice(ctx, bus, t + order * 0.011, midiToHz(m + 12), {
         osc: 'sawtooth',
-        filterHz: 1900,
+        filterHz: 2050,
         q: 1.4,
-        decay: 0.14,
-        gain: 0.055,
+        decay: 0.15,
+        gain: 0.062,
         pan: -0.25 + idx * 0.16,
       });
     });
@@ -363,18 +368,18 @@ function scheduleBallpointStep(
 
   // Cheerful whistled / sketchbook flute lead
   if (melody !== null) {
-    playWhistleLead(ctx, bus, noise, t, midiToHz(melody), STEP_SEC * 1.85, 0.14, 0.12);
+    playWhistleLead(ctx, bus, noise, t, midiToHz(melody), STEP_SEC * 1.9, 0.165, 0.12);
   }
 
-  // Tactile notebook percussion: desk-thump kick, pen-click rim, paper brush hat
+  // Tactile notebook percussion + turnaround fill on bars 3 & 7
   if (step === 0 || step === 10 || (bar % 2 === 1 && step === 7)) {
-    playKick(ctx, bus, t, 128, 46, 0.11, 0.24);
+    playKick(ctx, bus, t, 132, 46, 0.115, 0.27);
   }
-  if (step === 4 || step === 12) {
-    playPenClickRim(ctx, bus, noise, t, 0.16, 0.15);
+  if (step === 4 || step === 12 || ((bar === 3 || bar === 7) && (step === 14 || step === 15))) {
+    playPenClickRim(ctx, bus, noise, t, step >= 14 ? 0.13 : 0.17, step === 15 ? -0.18 : 0.16);
   }
   if (step % 2 === 0 || step === 15) {
-    playHat(ctx, bus, noise, t, step % 4 === 2 ? 0.055 : 0.028, 4800, step === 15 ? 0.07 : 0.045, -0.2);
+    playHat(ctx, bus, noise, t, step % 4 === 2 ? 0.055 : 0.028, 4800, step === 15 ? 0.075 : 0.05, -0.2);
   }
 }
 
@@ -393,6 +398,11 @@ function scheduleDelftStep(
   h: BarHarmony,
   melody: number | null,
 ): void {
+  // Lush chamber string swell on beat 1 of each bar
+  if (step === 0) {
+    playWarmPadChord(ctx, bus, t, h.chord, STEP_SEC * 15.4, 0.048, 1650, 'sawtooth');
+  }
+
   // Baroque pizzicato cello walking eighth-notes
   if (step % 2 === 0) {
     const pattern = [h.bassRoot, h.bassRoot + 12, h.bassFifth, h.bassRoot + 12, h.bassRoot, h.bassFifth, h.bassWalk, h.bassFifth];
@@ -444,6 +454,11 @@ function scheduleComicStep(
   h: BarHarmony,
   melody: number | null,
 ): void {
+  // Punchy silver-age organ/brass bed on beat 1
+  if (step === 0) {
+    playWarmPadChord(ctx, bus, t, h.chord, STEP_SEC * 14.5, 0.036, 1500, 'sawtooth');
+  }
+
   // Funky syncopated slap bass
   if (step === 0 || step === 3 || step === 6 || step === 8 || step === 11 || step === 14) {
     const isPop = step === 3 || step === 11 || step === 14;
@@ -470,9 +485,9 @@ function scheduleComicStep(
   }
   if (step === 4 || step === 12) {
     playSnare(ctx, bus, noise, t, 0.14, 0.24);
-  } else if (step === 9 || step === 15) {
-    // Crisp ghost snare
-    playSnare(ctx, bus, noise, t, 0.065, 0.085);
+  } else if (step === 9 || step === 15 || ((bar === 3 || bar === 7) && (step === 13 || step === 14))) {
+    // Crisp ghost snare & funky turnaround fill
+    playSnare(ctx, bus, noise, t, 0.075, step >= 13 ? 0.16 : 0.085);
   }
   playHat(ctx, bus, noise, t, step === 14 ? 0.095 : 0.032, step === 14 ? 5400 : 7200, step % 2 === 0 ? 0.07 : 0.04, 0.18);
 }
@@ -492,6 +507,11 @@ function scheduleFeltStep(
   h: BarHarmony,
   melody: number | null,
 ): void {
+  // Warm plush wool pad swell on beat 1
+  if (step === 0) {
+    playWarmPadChord(ctx, bus, t, h.chord, STEP_SEC * 15.5, 0.052, 880, 'sine');
+  }
+
   // Warm wooly bass
   if (step === 0 || step === 6 || step === 8 || step === 12) {
     const midi = step === 0 || step === 8 ? h.bassRoot : step === 6 ? h.bassFifth : h.bassWalk;
@@ -542,6 +562,11 @@ function scheduleDeskStep(
   h: BarHarmony,
   melody: number | null,
 ): void {
+  // Warm coffee-shop lo-fi pad bed on beat 1
+  if (step === 0) {
+    playWarmPadChord(ctx, bus, t, h.chord, STEP_SEC * 15.2, 0.045, 1100, 'triangle');
+  }
+
   // Smooth lo-fi jazz-hop electric bass with chromatic pickup
   if (step === 0 || step === 5 || step === 8 || step === 14 || (bar % 2 === 1 && step === 15)) {
     const midi =
@@ -603,6 +628,46 @@ function createPannedDest(ctx: BaseAudioContext, bus: AudioNode, pan: number): A
     return panner;
   }
   return bus;
+}
+
+function playWarmPadChord(
+  ctx: BaseAudioContext,
+  bus: AudioNode,
+  t: number,
+  chordMidi: readonly number[],
+  dur: number,
+  levelPerVoice: number,
+  cutoffHz: number,
+  oscType: OscillatorType,
+): void {
+  const filter = ctx.createBiquadFilter();
+  filter.type = 'lowpass';
+  filter.frequency.setValueAtTime(cutoffHz * 0.72, t);
+  filter.frequency.linearRampToValueAtTime(cutoffHz, t + dur * 0.35);
+  filter.frequency.linearRampToValueAtTime(cutoffHz * 0.65, t + dur);
+  filter.Q.value = 0.7;
+
+  const gain = ctx.createGain();
+  gain.gain.setValueAtTime(0.0001, t);
+  gain.gain.linearRampToValueAtTime(1.0, t + Math.min(0.24, dur * 0.2));
+  gain.gain.setValueAtTime(0.9, t + dur * 0.72);
+  gain.gain.exponentialRampToValueAtTime(0.0001, t + dur);
+
+  filter.connect(gain);
+  gain.connect(bus);
+
+  chordMidi.slice(0, 3).forEach((midi, idx) => {
+    const osc = ctx.createOscillator();
+    const vg = ctx.createGain();
+    osc.type = oscType;
+    osc.frequency.setValueAtTime(midiToHz(midi + 12), t);
+    osc.detune.value = (idx - 1) * 5;
+    vg.gain.value = levelPerVoice;
+    osc.connect(vg);
+    vg.connect(filter);
+    osc.start(t);
+    osc.stop(t + dur + 0.03);
+  });
 }
 
 function playPluckVoice(
